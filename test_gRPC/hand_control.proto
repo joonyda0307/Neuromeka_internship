@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package hand_control;
+
+// 제어 모드
+enum ControlMode {
+    POSITION = 0;
+    VOLTAGE = 1;
+}
+
+// 서보 상태
+enum ServoStatus {
+    OFF = 0;
+    ON = 1;
+}
+
+// 서버 측 State (Server-driven state machine)
+enum ServerState {
+    MODE_SELECT_IDLE = 0;
+    MOTION_MODE_INIT = 1;
+    INDIVIDUAL_MODE_INIT = 2;
+    LEARN_MODE_INIT = 3;
+    MOTION_READY = 4;
+    MOTION_COMPLETE = 5;
+    INDIVIDUAL_MOVING = 6;
+    LEARN_MOTION = 7;
+    MOTION_SAVED = 8;
+}
+
+// 클라이언트 → 서버: 사용자 입력만 전달
+message UserInput {
+    // 사용자 액션 (메뉴 선택, Enter, Exit 등)
+    string action = 1;
+    
+    // 추가 데이터 (모션 이름, 손가락 ID, 각도 등)
+    map<string, string> parameters = 2;
+}
+
+// 서버 → 클라이언트: 상태 및 안내 메시지
+message ServerResponse {
+    // 현재 서버 상태
+    ServerState current_state = 1;
+    
+    // 사용자에게 표시할 메시지 (Description)
+    string display_message = 2;
+    
+    // 사용자 입력 대기 여부
+    bool waiting_for_input = 3;
+    
+    // 현재 위치 (피드백)
+    map<int32, MotorPositions> current_positions = 4;
+    
+    // 수렴 여부
+    bool converged = 5;
+    
+    // 에러 메시지
+    string error_message = 6;
+    
+    // 비상 정지
+    bool emergency_stop = 7;
+}
+
+message MotorPositions {
+    repeated int32 positions = 1; // 4개 모터 위치
+}
+
+// 양방향 스트리밍 서비스
+service HandControlService {
+    rpc ControlStream(stream UserInput) returns (stream ServerResponse);
+}

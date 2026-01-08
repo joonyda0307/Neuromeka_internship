@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-import Hand_pb2 as Hand__pb2
+import hand_control_pb2 as hand__control__pb2
 
 GRPC_GENERATED_VERSION = '1.76.0'
 GRPC_VERSION = grpc.__version__
@@ -18,15 +18,16 @@ except ImportError:
 if _version_not_supported:
     raise RuntimeError(
         f'The grpc package installed is at version {GRPC_VERSION},'
-        + ' but the generated code in Hand_pb2_grpc.py depends on'
+        + ' but the generated code in hand_control_pb2_grpc.py depends on'
         + f' grpcio>={GRPC_GENERATED_VERSION}.'
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
     )
 
 
-class HandStub(object):
-    """Missing associated documentation comment in .proto file."""
+class HandControlServiceStub(object):
+    """양방향 스트리밍 서비스
+    """
 
     def __init__(self, channel):
         """Constructor.
@@ -34,43 +35,45 @@ class HandStub(object):
         Args:
             channel: A grpc.Channel.
         """
-        self.Gesture = channel.unary_unary(
-                '/hand_control.Hand/Gesture',
-                request_serializer=Hand__pb2.GestureRequest.SerializeToString,
-                response_deserializer=Hand__pb2.GestureResponse.FromString,
+        self.ControlStream = channel.stream_stream(
+                '/hand_control.HandControlService/ControlStream',
+                request_serializer=hand__control__pb2.UserInput.SerializeToString,
+                response_deserializer=hand__control__pb2.ServerResponse.FromString,
                 _registered_method=True)
 
 
-class HandServicer(object):
-    """Missing associated documentation comment in .proto file."""
+class HandControlServiceServicer(object):
+    """양방향 스트리밍 서비스
+    """
 
-    def Gesture(self, request, context):
+    def ControlStream(self, request_iterator, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
 
-def add_HandServicer_to_server(servicer, server):
+def add_HandControlServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
-            'Gesture': grpc.unary_unary_rpc_method_handler(
-                    servicer.Gesture,
-                    request_deserializer=Hand__pb2.GestureRequest.FromString,
-                    response_serializer=Hand__pb2.GestureResponse.SerializeToString,
+            'ControlStream': grpc.stream_stream_rpc_method_handler(
+                    servicer.ControlStream,
+                    request_deserializer=hand__control__pb2.UserInput.FromString,
+                    response_serializer=hand__control__pb2.ServerResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
-            'hand_control.Hand', rpc_method_handlers)
+            'hand_control.HandControlService', rpc_method_handlers)
     server.add_generic_rpc_handlers((generic_handler,))
-    server.add_registered_method_handlers('hand_control.Hand', rpc_method_handlers)
+    server.add_registered_method_handlers('hand_control.HandControlService', rpc_method_handlers)
 
 
  # This class is part of an EXPERIMENTAL API.
-class Hand(object):
-    """Missing associated documentation comment in .proto file."""
+class HandControlService(object):
+    """양방향 스트리밍 서비스
+    """
 
     @staticmethod
-    def Gesture(request,
+    def ControlStream(request_iterator,
             target,
             options=(),
             channel_credentials=None,
@@ -80,12 +83,12 @@ class Hand(object):
             wait_for_ready=None,
             timeout=None,
             metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
+        return grpc.experimental.stream_stream(
+            request_iterator,
             target,
-            '/hand_control.Hand/Gesture',
-            Hand__pb2.GestureRequest.SerializeToString,
-            Hand__pb2.GestureResponse.FromString,
+            '/hand_control.HandControlService/ControlStream',
+            hand__control__pb2.UserInput.SerializeToString,
+            hand__control__pb2.ServerResponse.FromString,
             options,
             channel_credentials,
             insecure,
