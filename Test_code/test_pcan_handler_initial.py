@@ -43,12 +43,11 @@ def test_read_positions():
     try:
         print("\n=== Joint Position Reading Test ===")
         print("Setting hand ON with voltage control mode...")
-        pcan.set_hand_status(ServoStatus.ON, ControlMode.VOLTAGE)
+        pcan.set_hand_status(ServoStatus.OFF, ControlMode.VOLTAGE)
         time.sleep(1)
 
         # Receive buf를 초기화
         while pcan.receive_frame(timeout=.01): pass
-        input("\nPress Enter to send voltage 0 to all joints and read positions...")
 
         # 각 손가락별로 voltage 0 보내고 바로 포지션 읽기
         print("\nSending voltage 0 and reading positions for each finger:")
@@ -74,6 +73,128 @@ def test_read_positions():
 
     except Exception as e:
         print(f"\nError during test: {e}")
+
+
+def test_mode_change():
+    # Initialize PCAN
+    pcan = PCANHandler()
+    if not pcan.is_connected():
+        print("Failed to connect to PCAN")
+        return
+
+    try:
+        print("\n=== Joint Position Reading Test ===")
+        
+        # 1. 포지션 모드로 시작
+        print("\n[1] Setting Servo ON with POSITION mode...")
+        pcan.set_hand_status(ServoStatus.OFF, ControlMode.POSITION)
+        time.sleep(1)
+
+        
+        
+        input("\nPress Enter to send position 0 to all joints and read feedback...")
+        pcan.set_hand_status(ServoStatus.ON, ControlMode.POSITION)
+
+        # Receive buf를 초기화
+        while pcan.receive_frame(timeout=0.01): 
+            pass
+
+        # 각 손가락별로 position 0 보내고 바로 포지션 읽기
+        print("\n[POSITION MODE] Sending position 0 and reading positions:")
+        for can_id in range(2, 6):
+            # position 0 보내기
+            pcan.set_target_values(can_id, [0, 0, 0, 0])
+            time.sleep(0.5)
+
+            # 바로 응답 읽기
+            response = pcan.receive_frame(timeout=1.0)
+            if response and 'positions' in response:
+                finger_name = {
+                    2: "Thumb",
+                    3: "Index",
+                    4: "Middle",
+                    5: "Ring/Little"
+                }[can_id]
+                print(f"  {finger_name} (CAN {can_id}): {response['positions']}")
+            else:
+                print(f"  No response for CAN ID {can_id}")
+
+        
+        # 2. 볼테이지 모드로 전환
+        input("\nPress Enter to switch to VOLTAGE mode...")
+        
+        input("\n[2] Servo OFF...")
+        pcan.set_hand_status(ServoStatus.OFF, ControlMode.POSITION)
+        time.sleep(0.5)
+        
+        input("[3] Mode change to VOLTAGE (while OFF)...")
+        pcan.set_hand_status(ServoStatus.OFF, ControlMode.VOLTAGE)
+        time.sleep(0.5)
+        
+        input("[4] Sending voltage 0 to all joints...")
+        for can_id in range(2, 6):
+            pcan.set_target_values(can_id, [0, 0, 0, 0])
+        time.sleep(0.5)
+        
+        input("[5] Servo ON with VOLTAGE mode...")
+        pcan.set_hand_status(ServoStatus.ON, ControlMode.VOLTAGE)
+        time.sleep(1)
+        
+        input("\nPress Enter to read positions in VOLTAGE mode...")
+        
+        # 볼테이지 모드에서 현재 위치 읽기
+        input("\n[VOLTAGE MODE] Reading current positions:")
+        while pcan.receive_frame(timeout=0.01): 
+            pass
+
+        for can_id in range(2, 6):
+            pcan.set_target_values(can_id, [0, 0, 0, 0])
+            time.sleep(0.5)
+            # 볼테이지 모드에서는 명령 없이 바로 읽기 시도
+            response = pcan.receive_frame(timeout=1.0)
+            if response and 'positions' in response:
+                finger_name = {
+                    2: "Thumb",
+                    3: "Index",
+                    4: "Middle",
+                    5: "Ring/Little"
+                }[can_id]
+                print(f"  {finger_name} (CAN {can_id}): {response['positions']}")
+            else:
+                print(f"  No response for CAN ID {can_id}")
+        
+        # 3. 다시 포지션 모드로 복귀
+        input("\nPress Enter to switch back to POSITION mode...")
+        
+        input("\n[6] Servo OFF...")
+        pcan.set_hand_status(ServoStatus.OFF, ControlMode.VOLTAGE)
+        time.sleep(0.5)
+        
+        input("[7] Mode change to POSITION (while OFF)...")
+        pcan.set_hand_status(ServoStatus.OFF, ControlMode.POSITION)
+        time.sleep(0.5)
+        
+        input("[8] Sending position 0 to all joints...")
+        for can_id in range(2, 6):
+            pcan.set_target_values(can_id, [0, 0, 0, 0])
+        time.sleep(0.5)
+        
+        input("[9] Servo ON with POSITION mode...")
+        pcan.set_hand_status(ServoStatus.ON, ControlMode.POSITION)
+        time.sleep(1)
+        
+        input("\n✅ Mode transition test completed")
+
+    except KeyboardInterrupt:
+        print("\n\n⚠️ Test interrupted by user")
+    except Exception as e:
+        print(f"\n❌ Error during test: {e}")
+    finally:
+        print("\nCleaning up...")
+        pcan.set_hand_status(ServoStatus.OFF, ControlMode.POSITION)
+        print("Servo OFF")
+
+
 
 def test_rock_paper_scissors():
     # Initialize PCAN
@@ -292,6 +413,110 @@ def test_rock_paper_scissors():
         pcan.close()
         print("Test completed")
 
+
+def apply_lpf():
+    # Calculate Low Pass Filtered Values and Total error
+    total_error = 0
+
+    for can_id in range(2, 6):
+        for i in range(4):
+            filtered_positions[can_id][i] = (
+                alpha * target_positions[can_id][i] +
+                (1 - alpha) * filtered_positions[can_id][i]
+            )
+            error = abs(target_positions[can_id][i] - 
+                        current_positions[can_id][i])
+            # error = abs(self.target_positions[can_id][i] - 
+            #           self.filtered_positions[can_id][i])
+
+            total_error += error
+    
+    converged = (total_error < threshold)
+    
+    return total_error
+
+
+
+def read_feedback(self, can_id):
+    feedback = self.pcan.receive_frame(timeout=0.001)
+
+    if feedback and 'positions' in feedback:
+        self.current_positions[can_id] = feedback['positions']
+        # print(f"feedback = {self.current_positions[can_id]}") # for debug
+    else:
+        # 피드백 없으면 필터링된 값 사용
+        print(f"No Feedback from Finger: {can_id}")
+        self.current_positions[can_id] = [
+            int(p) for p in self.filtered_positions[can_id]]
+
+
+
+def debug(self, total_error):
+    self.loop_count += 1
+    if self.loop_count % self.sampling_freq == 0:
+        state_name = ["IDLE", "READY", "ACTION", "COMPLETED"][self.current_state]
+        print(f"[{state_name}] Error: {total_error:.1f}, Converged: {self.converged}")
+
+def time_idling(self, t_start):
+    elapsed = time.perf_counter() - t_start
+    sleep_time = max(0, (1.0 / self.sampling_freq) - elapsed)
+    time.sleep(sleep_time)
+
+
+def test_Voltage_Control():
+    # Initialize PCAN
+    pcan = PCANHandler()
+    if not pcan.is_connected():
+        print("Failed to connect to PCAN")
+        return
+
+    try:
+        print("\n=== Joint Position Reading Test ===")
+        print("Setting hand ON with voltage control mode...")
+        pcan.set_hand_status(ServoStatus.OFF, ControlMode.VOLTAGE)
+        time.sleep(1)
+
+        # Receive buf를 초기화
+        while pcan.receive_frame(timeout=.01): pass
+        
+        print(f"▶ Control loop started ")
+        while True:
+            t_start = time.perf_counter()
+            
+            try:
+                # LPF
+                total_error = apply_lpf()
+
+                # CAN I/O
+                for can_id in range(2, 6):
+                    cmd_values = [int(p) for p in filtered_positions[can_id]]
+                    pcan.set_target_values(can_id, cmd_values)
+                    time.sleep(0.001) # for bus stable
+                    # print(f"cmd = {cmd_values}")
+                                            
+                    read_feedback(can_id)
+                
+                # Debug print / [1s]
+                debug(total_error)
+                
+            except Exception as e:
+                print(f"✗ Control loop error: {e}")
+                break
+            
+            # time ideling
+            time_idling(t_start)
+            # print(f"time = {time.perf_counter()-t_start}")
+        
+        print("■ Control loop stopped")
+
+    except Exception as e:
+        print(f"\nError during test: {e}")
+
+
+
+
+
 if __name__ == "__main__":
     test_read_positions()
     # test_rock_paper_scissors()
+    # test_mode_change()
