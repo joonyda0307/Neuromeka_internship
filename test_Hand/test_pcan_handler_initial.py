@@ -43,7 +43,7 @@ def test_read_positions():
     try:
         print("\n=== Joint Position Reading Test ===")
         print("Setting hand ON with voltage control mode...")
-        pcan.set_hand_status(ServoStatus.OFF, ControlMode.VOLTAGE)
+        pcan.set_hand_status(ServoStatus.ON, ControlMode.POSITION)
         time.sleep(1)
 
         # Receive buf를 초기화
@@ -51,9 +51,13 @@ def test_read_positions():
 
         # 각 손가락별로 voltage 0 보내고 바로 포지션 읽기
         print("\nSending voltage 0 and reading positions for each finger:")
-        for can_id in range(2, 6):
+        for can_id in range(3, 6):
             # voltage 0 보내기
-            pcan.set_target_values(can_id, [0, 0, 0, 0])
+            if can_id == 5:
+                pcan.set_target_values(can_id, [0, 0, 0, 0])
+            else:
+                pcan.set_target_values(can_id, [0, 0, 0, 0])
+            
             time.sleep(1)
 
             # 바로 응답 읽기
@@ -414,20 +418,54 @@ def test_rock_paper_scissors():
         print("Test completed")
 
 
+
+
+
+
+# LPF 파라미터
+alpha = 0.03
+threshold = 1000.0
+sampling_freq = 100
+target_voltage = {id: [0.0, 0.0, 0.0, 0.0] for id in range(2, 6)}
+filtered_voltage = {id: [0.0, 0.0, 0.0, 0.0] for id in range(2, 6)}
+target_position = {id: [0, 1000, 1000, 1000] for id in range(2, 6)}
+current_positions = {id: [0, 0, 0, 0] for id in range(2, 6)}
+converged = None
+loop_count = 0 
+
 def apply_lpf():
+    global converged
+    global target_voltage
+    global current_positions
+    global target_position
+
     # Calculate Low Pass Filtered Values and Total error
     total_error = 0
+    KP = 1.2
+    MAX_VOLT = 1000
 
-    for can_id in range(2, 6):
+    for can_id in range(3, 6):
         for i in range(4):
-            filtered_positions[can_id][i] = (
-                alpha * target_positions[can_id][i] +
-                (1 - alpha) * filtered_positions[can_id][i]
-            )
-            error = abs(target_positions[can_id][i] - 
+            error = - 0.25 * (target_position[can_id][i] - 
                         current_positions[can_id][i])
-            # error = abs(self.target_positions[can_id][i] - 
-            #           self.filtered_positions[can_id][i])
+
+            target_voltage[can_id][i] = int( (4 - i ) * error * KP)
+            target_voltage[can_id][i] = max(-MAX_VOLT, min(MAX_VOLT, target_voltage[can_id][i]))
+
+            # if 500 > abs(target_voltage[can_id][i]) > 100:
+            #     if target_voltage[can_id][i] < 0:
+            #         target_voltage[can_id][i] = -MAX_VOLT
+            #     else:
+            #         target_voltage[can_id][i] = MAX_VOLT
+            
+
+            filtered_voltage[can_id][i] = (
+                alpha * target_voltage[can_id][i] +
+                (1 - alpha) * filtered_voltage[can_id][i]
+            )
+            
+            # error = abs(self.target_position[can_id][i] - 
+            #           self.filtered_voltage[can_id][i])
 
             total_error += error
     
@@ -436,34 +474,24 @@ def apply_lpf():
     return total_error
 
 
+def debug(total_error, cmd_values):
+    global converged
+    global loop_count
+    loop_count += 1
+    if loop_count % sampling_freq == 0:
+        print(f"Error: {total_error:.1f}, CMD = {cmd_values},  Converged: {converged}")
 
-def read_feedback(self, can_id):
-    feedback = self.pcan.receive_frame(timeout=0.001)
-
-    if feedback and 'positions' in feedback:
-        self.current_positions[can_id] = feedback['positions']
-        # print(f"feedback = {self.current_positions[can_id]}") # for debug
-    else:
-        # 피드백 없으면 필터링된 값 사용
-        print(f"No Feedback from Finger: {can_id}")
-        self.current_positions[can_id] = [
-            int(p) for p in self.filtered_positions[can_id]]
-
-
-
-def debug(self, total_error):
-    self.loop_count += 1
-    if self.loop_count % self.sampling_freq == 0:
-        state_name = ["IDLE", "READY", "ACTION", "COMPLETED"][self.current_state]
-        print(f"[{state_name}] Error: {total_error:.1f}, Converged: {self.converged}")
-
-def time_idling(self, t_start):
+def time_idling(t_start):
     elapsed = time.perf_counter() - t_start
-    sleep_time = max(0, (1.0 / self.sampling_freq) - elapsed)
+    sleep_time = max(0, (1.0 / sampling_freq) - elapsed)
     time.sleep(sleep_time)
 
 
 def test_Voltage_Control():
+    global target_voltage
+    global current_positions
+    global target_position
+
     # Initialize PCAN
     pcan = PCANHandler()
     if not pcan.is_connected():
@@ -473,8 +501,15 @@ def test_Voltage_Control():
     try:
         print("\n=== Joint Position Reading Test ===")
         print("Setting hand ON with voltage control mode...")
-        pcan.set_hand_status(ServoStatus.OFF, ControlMode.VOLTAGE)
+        pcan.set_hand_status(ServoStatus.ON, ControlMode.VOLTAGE)
         time.sleep(1)
+
+        for can_id in range(2, 6):
+            # voltage 0 보내기
+            pcan.set_target_values(can_id, [0, 0, 0, 0])
+            time.sleep(0.1)
+        
+        # time.sleep(5)
 
         # Receive buf를 초기화
         while pcan.receive_frame(timeout=.01): pass
@@ -488,16 +523,22 @@ def test_Voltage_Control():
                 total_error = apply_lpf()
 
                 # CAN I/O
-                for can_id in range(2, 6):
-                    cmd_values = [int(p) for p in filtered_positions[can_id]]
+                for can_id in range(3, 6):
+                    cmd_values = [int(p) for p in target_voltage[can_id]]
                     pcan.set_target_values(can_id, cmd_values)
                     time.sleep(0.001) # for bus stable
                     # print(f"cmd = {cmd_values}")
-                                            
-                    read_feedback(can_id)
+                    
+                    feedback = pcan.receive_frame(timeout = 0.001)
+                    
+                    if feedback and 'positions' in feedback:
+                        current_positions[can_id] = feedback['positions']
+                    else:
+                        print(f"No Feedback from Finger: {can_id}")
+
                 
                 # Debug print / [1s]
-                debug(total_error)
+                debug(total_error, cmd_values)
                 
             except Exception as e:
                 print(f"✗ Control loop error: {e}")
@@ -513,10 +554,8 @@ def test_Voltage_Control():
         print(f"\nError during test: {e}")
 
 
-
-
-
 if __name__ == "__main__":
     test_read_positions()
     # test_rock_paper_scissors()
     # test_mode_change()
+    # test_Voltage_Control()
