@@ -2,18 +2,23 @@ import grpc
 from concurrent import futures
 import time
 import threading
+import copy
 from collections import deque
 from pcan_handler import PCANHandler, ServoStatus, ControlMode
 from read_gesture import GestureManager
 import hand_control_pb2
 import hand_control_pb2_grpc
 
-
-
 class ServerState:
-    IDLE = 0           # 대기 (Initial 자세)
-    READY = 1          # Ready 자세로 이동 중
-    COMPLETED = 2      # 동작 완료
+    MODE_SELECT         = 0           # 대기 (Initial 자세)
+
+    MOTION_IDLE         = 1
+    MOTION_READY        = 2         # Ready 자세로 이동 중
+    MOTION_COMPLETED    = 3         # 동작 완료
+
+    MANUAL_READY    = 4
+    MANUAL_COMPLETE = 5
+
 
 class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
     def __init__(self):
@@ -23,13 +28,14 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
         self.gm = GestureManager('gestures.json')
         self.gesture_list = list(self.gm.gestures.keys())
         
-        # LPF 파라미터
-        self.alpha = 0.1
-        self.threshold = 1000.0
+        # 파라미터
+        self.alpha = 0.03
+        self.threshold = 1200.0
         self.sampling_freq = 100
-        
+        self.joint_limit = 1000
+
         # 상태 변수
-        self.current_state = ServerState.IDLE
+        self.current_state = ServerState.MODE_SELECT
         self.selected_gesture = None
         
         # 위치 데이터
@@ -37,6 +43,7 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
         self.target_positions = {id: [0, 0, 0, 0] for id in range(2, 6)}
         self.current_positions = {id: [0, 0, 0, 0] for id in range(2, 6)}
         self.converged = False
+        
         
         # 제어 루프
         self.control_running = False
@@ -48,26 +55,51 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
         # Current State notice message
         if self.converged:
 
-            if self.current_state == ServerState.IDLE:
+            if self.current_state == ServerState.MODE_SELECT:
+                return (
+                    "[ MODE SELECT ]\n"
+                    "  • MOTION MODE [1] : Action Saved Motion\n"
+                    "  • MANUAL MODE [2]: Set Individual finger by CMD value"
+                )
+
+            elif self.current_state == ServerState.MOTION_IDLE:
                 motion_menu = ", ".join([f"{i+1}. {name}" for i, name in enumerate(self.gesture_list)])
                 return (
-                    "[ IDLE 상태 ]\n"
+                    "[ MOTION MODE ]\n"
                     f"사용 가능한 모션:\n{motion_menu}\n"
                     "모션 이름 또는 번호를 입력하세요."
                 )
-            elif self.current_state == ServerState.READY:
+            
+            elif self.current_state == ServerState.MOTION_READY:
                 return (
-                    "[ READY 상태 ]\n"
+                    "[ MOTION_READY ]\n"
                     "  • 'A'(action) : 선택 모션 동작\n"
-                    "  • 'E'(exit) : IDLE로 복귀"
+                    "  • 'E'(exit) : Back to 'MODE SELECT' "
                 )
 
-            elif self.current_state == ServerState.COMPLETED:
+            elif self.current_state == ServerState.MOTION_COMPLETED:
                 return (
-                    f"[ COMPLETED 상태 ]\n"
+                    f"[ MOTION_COMPLETED ]\n"
                     f"'{self.selected_gesture}' 완료!\n"
-                    "  • 'R'(repeat) : 같은 모션 반복\n"
-                    "  • 'E'(exit) : IDLE로 복귀"
+                    "  • 'R'(repeat) : Repeat Same Motion\n"
+                    "  • 'C'(Choice) : Select another Motion\n"
+                    "  • 'E'(exit) : Back to 'MODE SELECT' "
+                )
+            
+            elif self.current_state == ServerState.MANUAL_READY:
+                return (
+                    f"[ MANUAL_READY ]\n"
+                    " Command structure: ' Finger ID, joint_1, joint_2, joint_3, joint_4 ' \n"
+                    " Finger ID : [2~5] ,  joint : [-8100, 8100] \n"
+                    "  • Command   : Set selected finger CMD value\n"
+                    "  • 'E'(exit) : Back to 'MODE SELECT' "
+                ) 
+            
+            elif self.current_state == ServerState.MANUAL_COMPLETE:
+                return (
+                    f"[ MANUAL_COMPLETE ]\n"
+                    "  • 'R'(repeat)\n"
+                    "  • 'E'(exit) : Back to 'MODE SELECT' "
                 )
         
 
@@ -82,7 +114,7 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
             self.pcan.set_hand_status(ServoStatus.ON, ControlMode.POSITION)
             time.sleep(2)
 
-            self.target_positions = self.gm.gestures['Initial']['set']
+            self.target_positions = copy.deepcopy(self.gm.gestures['Initial']['set'])
 
             # Clear Buffer
             while self.pcan.receive_frame(timeout=0.01):
@@ -103,14 +135,23 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
         with self.lock:
             for can_id in range(2, 6):
                 for i in range(4):
+
+                    error = abs(self.target_positions[can_id][i] - 
+                              self.current_positions[can_id][i])
+                    
+                    # error = abs(self.target_positions[can_id][i] - 
+                    #           self.filtered_positions[can_id][i])
+
+                    # if error > 2000:
+                    #     self.alpha = 0.1
+                    # else:
+                    #     self.alpha = 0.05
+
                     self.filtered_positions[can_id][i] = (
                         self.alpha * self.target_positions[can_id][i] +
                         (1 - self.alpha) * self.filtered_positions[can_id][i]
                     )
-                    error = abs(self.target_positions[can_id][i] - 
-                              self.current_positions[can_id][i])
-                    # error = abs(self.target_positions[can_id][i] - 
-                    #           self.filtered_positions[can_id][i])
+                    
 
                     total_error += error
             
@@ -128,7 +169,7 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
             # print(f"feedback = {self.current_positions[can_id]}") # for debug
         else:
             # 피드백 없으면 필터링된 값 사용
-            print(f"No Feedback from Finger: {can_id}")
+            # print(f"No Feedback from Finger: {can_id}")
             self.current_positions[can_id] = [
                 int(p) for p in self.filtered_positions[can_id]]
     
@@ -137,7 +178,15 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
     def debug(self, total_error):
         self.loop_count += 1
         if self.loop_count % self.sampling_freq == 0:
-            state_name = ["IDLE", "READY", "ACTION", "COMPLETED"][self.current_state]
+            state_names = {
+                ServerState.MODE_SELECT: "MODE_SELECT",
+                ServerState.MOTION_IDLE: "MOTION_IDLE",
+                ServerState.MOTION_READY: "MOTION_READY",
+                ServerState.MOTION_COMPLETED: "MOTION_COMPLETED",
+                ServerState.MANUAL_READY: "MANUAL_READY",
+                ServerState.MANUAL_COMPLETE: "MANUAL_COMPLETE"
+            }
+            state_name = state_names.get(self.current_state, "UNKNOWN")
             print(f"[{state_name}] Error: {total_error:.1f}, Converged: {self.converged}")
     
 
@@ -182,74 +231,143 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
             # print(f"time = {time.perf_counter()-t_start}")
         
         print("■ Control loop stopped")
-        self.current_state = ServerState.IDLE
+        self.current_state = ServerState.MODE_SELECT
 
 
 
-    def process_user_input(self, user_input):
-        action = user_input.action.lower().strip()
+    def Update_state(self, user_input):
+        cmd = user_input.action.lower().strip()
         
         with self.lock:
+        
+            if self.current_state == ServerState.MODE_SELECT:
 
-            # 1. IDLE State 
-            if self.current_state == ServerState.IDLE:
+                if self.converged:
+                    
+                    # Program Finish
+                    if cmd == 'q':
+                        print("프로그램 종료 'q' 수신.")
+                        self.control_running = False
+                        return
+                    
+                    elif cmd == '1':
+                        self.current_state = ServerState.MOTION_IDLE
+                    
+                    elif cmd == '2':
+                        self.current_state = ServerState.MANUAL_READY
 
-                # Program Finish
-                if action == 'q':
-                    print("프로그램 종료 'q' 수신.")
-                    self.control_running = False
-                    return
 
-                # Update Input motion
-                for i, gesture in enumerate(self.gesture_list):
-                    if (gesture.lower() == action) or (str(i + 1) == action):
-                        self.selected_gesture = gesture
-                        self.current_state = ServerState.READY
+            # MOTION IDLE State 
+            elif self.current_state == ServerState.MOTION_IDLE:
 
+                if self.converged:
+                    # Update Input motion
+                    if cmd == 'e':
+                        self.selected_gesture = None
+                        # Update State
+                        self.current_state = ServerState.MODE_SELECT
                         # Update target positions
-                        if 'ready' in self.gm.gestures[self.selected_gesture]:
-                            self.target_positions = self.gm.gestures[self.selected_gesture]['ready']
+                        self.target_positions = copy.deepcopy(self.gm.gestures['Initial']['set'])
+                    
+                    else:
+                        for i, gesture in enumerate(self.gesture_list):
+                            if (gesture.lower() == cmd) or (str(i + 1) == cmd):
+                                self.selected_gesture = gesture
+                                self.current_state = ServerState.MOTION_READY
 
-                        else:
-                            # if not exist 'ready', skip 'Ready State'
-                            self.current_state = ServerState.IDLE
-                            self.target_positions = self.gm.gestures['Initial']['set']
+                                # Update target positions
+                                if 'ready' in self.gm.gestures[self.selected_gesture]:
+                                    self.target_positions = copy.deepcopy(self.gm.gestures[self.selected_gesture]['ready'])
+
+                                else:
+                                    # if not exist 'ready', maintain initial motion
+                                    print("Not exist 'ready motion'")
+                    
             
-            # 2. Ready State
-            elif self.current_state == ServerState.READY:
+            # MOTION Ready State
+            elif self.current_state == ServerState.MOTION_READY:
                 
                 if self.converged:
-                    # Action Flag
-                    if action == 'a':
+                    # cmd Flag
+                    if cmd == 'a':
                         print(f"동작 승인: '{self.selected_gesture}' Action 시작")
                         # Update State and Gesture
-                        self.current_state = ServerState.COMPLETED
+                        self.current_state = ServerState.MOTION_COMPLETED
                         # Update target positions
-                        self.target_positions = self.gm.gestures[self.selected_gesture]['set']
+                        self.target_positions = copy.deepcopy(self.gm.gestures[self.selected_gesture]['set'])
 
-                    elif action == 'e':
+                    elif cmd == 'e':
                         self.selected_gesture = None
                         # Update State
-                        self.current_state = ServerState.IDLE
+                        self.current_state = ServerState.MODE_SELECT
                         # Update target positions
-                        self.target_positions = self.gm.gestures['Initial']['set']
+                        self.target_positions = copy.deepcopy(self.gm.gestures['Initial']['set'])
 
-            # 3. COMPLETED State
-            elif self.current_state == ServerState.COMPLETED:
+            # MOTION COMPLETED State
+            elif self.current_state == ServerState.MOTION_COMPLETED:
                 
                 if self.converged:
-                    if action == 'r':
+                    if cmd == 'r':
                         # Update State
-                        self.current_state = ServerState.READY
+                        self.current_state = ServerState.MOTION_READY
                         # Update target positions
-                        self.target_positions = self.gm.gestures[self.selected_gesture]['ready']
-                        
-                    elif action == 'e':
+                        self.target_positions = copy.deepcopy(self.gm.gestures[self.selected_gesture]['ready'])
+                    
+                    elif cmd == 'c':
+                        # Update State
+                        self.current_state = ServerState.MOTION_IDLE
+                        # Update target positions
+                        self.target_positions = copy.deepcopy(self.gm.gestures['Initial']['set'])
+
+                    elif cmd == 'e':
                         self.selected_gesture = None
                         # Update State
-                        self.current_state = ServerState.IDLE
+                        self.current_state = ServerState.MODE_SELECT
                         # Update target positions
-                        self.target_positions = self.gm.gestures['Initial']['set']
+                        self.target_positions = copy.deepcopy(self.gm.gestures['Initial']['set'])
+        
+
+            elif self.current_state == ServerState.MANUAL_READY:
+
+                if ',' in cmd:
+                    parts = cmd.split(',')
+
+                    if len(parts) == 5: # check CMD lenght
+                        self.current_state = ServerState.MANUAL_COMPLETE
+
+                        joints = [max(-self.joint_limit, min(self.joint_limit, int(parts[i]))) for i in range(1, 5)]
+                        
+                        if int(parts[0]) in range(2,6):
+                            self.target_positions[int(parts[0])] = joints
+                            print(f"target value  = {self.target_positions}")
+                        else:
+                            print("[Error] Input finger ID is wrong!")
+                                
+                    else:
+                        print("[Error] Command Structure ID is wrong!")
+                
+                elif cmd == 'e':
+                        self.selected_gesture = None
+                        # Update State
+                        self.current_state = ServerState.MODE_SELECT
+                        # Update target positions
+                        self.target_positions = copy.deepcopy(self.gm.gestures['Initial']['set'])
+
+
+            elif self.current_state == ServerState.MANUAL_COMPLETE:
+
+                if self.converged:
+
+                    if cmd == 'r':
+                        # Update State
+                        self.current_state = ServerState.MANUAL_READY
+
+                    elif cmd == 'e':
+                        self.selected_gesture = None
+                        # Update State
+                        self.current_state = ServerState.MODE_SELECT
+                        # Update target positions
+                        self.target_positions = copy.deepcopy(self.gm.gestures['Initial']['set'])
             
 
     
@@ -282,7 +400,7 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
             try:
                 for request in request_iterator:
                     # self.user_input_buffer.append(request)
-                    self.process_user_input(request) 
+                    self.Update_state(request) 
                     self.converged = False
             except Exception: pass
 
@@ -328,14 +446,13 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
 def serve(port=50051):
     # GRPC Server ON
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
-    hand_control_pb2_grpc.add_HandControlServiceServicer_to_server(
-        HandControlServicer(), server
-    )
+    hand_control_pb2_grpc.add_HandControlServiceServicer_to_server(HandControlServicer(), server)
+    
     server.add_insecure_port(f'[::]:{port}')
     server.start()
     
     print("\n" + "="*60)
-    print(f"{'Simple Motion Control Server':^60}")
+    print(f"{'Motion Control Server':^60}")
     print("="*60)
     print(f"  Port: {port}")
     print(f"  Mode: Motion Only (Position Mode)")
