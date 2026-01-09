@@ -116,8 +116,6 @@ GESTURES = {
     # }, # 검지만 갈고리 모양
 }
 
-
-
 # for Emergency stop
 def emergency_reset(pcan, target_positions, filtered_positions):
     print("\n!!! EMERGENCY STOP ACTIVATED !!!")

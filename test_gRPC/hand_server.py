@@ -32,7 +32,7 @@ class HandControlServicer(hand_control_pb2_grpc.HandControlServiceServicer):
         self.alpha = 0.03
         self.threshold = 1200.0
         self.sampling_freq = 100
-        self.joint_limit = 1000
+        self.joint_limit = 7000
 
         # 상태 변수
         self.current_state = ServerState.MODE_SELECT

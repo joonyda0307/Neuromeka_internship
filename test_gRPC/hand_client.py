@@ -22,7 +22,7 @@ class HandControlClient:
             if user_input.lower() in ['q', 'quit', 'exit']:
                 print("종료 중...\n")
                 self.channel.close()
-                # 프로세스 즉시 종료
+                # 2. 프로세스 즉시 종료
                 sys.exit(0)
             
             # 서버로 전송
@@ -54,6 +54,7 @@ class HandControlClient:
                 if response.emergency_stop:
                     print("\nEmergency Stop")
                     break
+                
         
         except grpc.RpcError as e:
             print(f"\n✗ 연결 오류: {e.details()}")
