@@ -1,96 +1,178 @@
-# Neuromeka_internship
-for Neromeka Internship Projects
+# Robot HAND Control System
 
-# Intern_2025_winter
+2025 Neuromeka Internship Project - KISTAR Hand Control with GRPC
 
+## Overview
 
+This project provides a comprehensive control system for KISTAR robotic hand using gRPC-based client-server communication and CAN bus protocol. It supports both pre-defined gestures and individual finger control through multiple motion execution modes.
 
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/neuromeka-group/nrmkb/intern_2025_winter.git
-git branch -M main
-git push -uf origin main
+Robot_HAND/
+├── test_GRPC/                    # gRPC server implementation (verified through testing)
+│   ├── hand_server.py            # Main gRPC server
+│   ├── hand_server_Voltage.py    # Voltage control mode variant
+│   ├── hand_client.py            # gRPC client example
+│   ├── hand_control.proto        # gRPC service definition
+│   ├── pcan_handler.py           # CAN communication handler
+│   ├── read_gesture.py           # Gesture management
+│   ├── debug.py                  # Debugging utilities
+│   ├── gestures.json             # Gesture database
+│   └── StateTable.png            # State machine diagram
+│
+├── test_Hand/                    # Local state machine control (CAN-based)
+│   ├── StateMachine_Hand.py      # Main state machine implementation
+│   ├── pcan_handler.py           # CAN communication handler
+│   ├── read_gesture.py           # Gesture management
+│   ├── test_pcan_handler.py      # CAN communication test
+│   └── gestures.json             # Gesture database
+│
+├── JoyStick/                     # Joystick control support (completed)
+│   ├── End_effect/
+│   └── Joystick_Test/
+│
+├── Robot_Hand_BaisicMotion.pdf   # Basic hand motion documentation
+└── README.md                      # This file
 ```
 
-## Integrate with your tools
+## Hardware Components
 
-* [Set up project integrations](https://gitlab.com/neuromeka-group/nrmkb/intern_2025_winter/-/settings/integrations)
+- KISTAR HAND robotic hand
+- 16 motors (4 fingers x 4 joints per finger)
+- PCAN-USB interface for CAN communication
 
-## Collaborate with your team
+## Software Requirements
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```bash
+pip install python-can
+pip install grpcio
+pip install grpcio-tools
+pip install keyboard
+```
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Option 1: gRPC Server (Recommended)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+cd test_GRPC
+python hand_server.py
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Connect client from another terminal:
+```bash
+python hand_client.py
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Option 2: Local State Machine Control
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```bash
+cd test_Hand
+python StateMachine_Hand.py
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Controls:
+- 1-N: Select gesture
+- Enter: Execute motion / Repeat
+- r: Return to initial position
+- Esc: Emergency stop
+- 0: Exit program
 
-## License
-For open source projects, say how it is licensed.
+<p align="center">
+<img src="./StateTable.png", height="400x", width="800px">
+<p>
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Gesture System
+
+The system includes 7+ pre-defined gestures:
+- Initial (default open position)
+- Side Grasp
+- Top Grasp
+- Pinch 2-point
+- Pinch 3-point
+- Card Grasp
+- Push
+- Hook
+
+Each gesture includes optional "ready" pose (preparation position) and "set" pose (final position).
+
+Gestures are stored in JSON format with motor positions for each finger:
+```json
+{
+  "gesture_name": {
+    "ready": { "2": [...], "3": [...], "4": [...], "5": [...] },
+    "set": { "2": [...], "3": [...], "4": [...], "5": [...] }
+  }
+}
+```
+
+Motor IDs: 2=Thumb, 3=Index, 4=Middle, 5=Ring
+
+## Architecture
+
+### test_GRPC
+- Server-driven state machine with bidirectional streaming
+- gRPC for distributed control
+- Tested and validated motion implementation
+
+### test_Hand
+- Local control via state machine
+- Direct CAN communication
+- Keyboard-based interaction
+
+Both implementations support:
+- Low-pass filtering for smooth motion
+- Convergence detection
+- Emergency stop functionality
+- CAN bus communication with PCAN interface
+
+## Important Cautions
+
+### 1. Mode Switching Protocol: Servo OFF & Input Buffer Clear
+
+**Problem:** When switching from Position mode to Voltage mode, residual values in the input buffer can be directly applied to the motors. If MAX Voltage is commanded, the hand may jerk violently or suffer permanent damage.
+
+**Solution:**
+1. Send servo OFF command
+2. Clear input buffer
+3. Switch control mode
+4. Enable servo and execute new mode commands
+
+**Critical:** Always follow this exact sequence, especially when transitioning to Voltage control mode. Failure to clear the buffer is a leading cause of hardware failure.
+
+### 2. Feedback Data Limitation
+
+**Current Implementation:** The hand firmware returns **Position feedback only** after each command execution.
+
+**Missing Feedback Parameters:**
+- Angular velocity (각속도)
+- Current/torque (전류)
+- Other sensor readings
+
+**Action Required:** Request firmware enhancement from Dr. Park Sung-woo (KIST) to enable continuous feedback of velocity, current, and additional sensor data alongside position feedback.
+
+### 3. Joint 1 Disturbance Application - Handle with Extreme Care
+
+**Warning:** Joint 1 (base joint) has significantly higher moment of inertia and load capacity than other joints. Disturbance application can cause rapid damage.
+
+**Recommended Practices:**
+- Apply disturbance forces gradually (start with small magnitudes)
+- Monitor for unusual vibration or audible signs of stress
+- Stop immediately if abnormal behavior is detected
+- Joint 1 is more susceptible to mechanical failure under load than other joints
+
+## Documentation
+
+Refer to `Robot_Hand_BaisicMotion.pdf` for detailed information on basic hand motions including grasp, pinch, and other manipulation primitives.
+
+## Current Status
+
+- test_GRPC: Complete
+- test_Hand: Complete
+- JoyStick support: Complete
+- Documentation: Basic
+
+## Authors
+
+2025 Neuromeka Internship Kim Yejoon
