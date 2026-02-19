@@ -59,27 +59,4 @@
 - NRMK IO + GSA56
 - 추천 사용 상황: 빠른 로그 확인, 기본 링크 상태 점검
 
-## CMake에서 main 전환 방법
-`CMakelists.txt`의 `SOURCES`에서 원하는 `main_*.cpp`만 활성화합니다.
 
-예시:
-
-```cmake
-set(SOURCES
-    # ${PROJECT_SOURCE_DIR}/main.cpp
-    # ${PROJECT_SOURCE_DIR}/main_gsa56_test.cpp
-    ${PROJECT_SOURCE_DIR}/main_pdo_monitor.cpp
-    ${PROJECT_SOURCE_DIR}/ECS-Synapticon-JD.cpp
-    ${PROJECT_SOURCE_DIR}/ECS-ET-3AxisController.cpp
-    ${PROJECT_SOURCE_DIR}/ECS-NRMK-IOModule.cpp
-    ${PROJECT_SOURCE_DIR}/SCurveProfile.cpp
-)
-```
-
-필요한 테스트용 `main`으로 바꿀 때는:
-- 사용할 `main_*.cpp` 한 줄만 주석 해제
-- 기존 활성 `main` 라인은 주석 처리
-
-## 비고
-- Eclipse 빌드 폴더(`Debug_*`)에는 과거 테스트 타깃 산출물이 함께 남아 있을 수 있습니다.
-- 실제 현재 기본 타깃은 CMake 설정(`CMakelists.txt`)을 기준으로 판단하는 것이 안전합니다.
