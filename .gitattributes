@@ -1,3 +1,5 @@
-3Axis_Endtool[[:space:]]firmware/** filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.pdf !text !filter !merge !diff
+*.md !text !filter !merge !diff
 **/* !text !filter !merge !diff
 **/*.zip filter=lfs diff=lfs merge=lfs -text
