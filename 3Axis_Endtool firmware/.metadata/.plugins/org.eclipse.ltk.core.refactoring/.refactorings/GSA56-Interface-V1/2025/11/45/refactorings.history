@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;GSA56-Interface-V1/uwr_gripper.h&apos; to &apos;command_def.h&apos;" description="Rename resource &apos;uwr_gripper.h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="uwr_gripper.h" name="command_def.h" stamp="1762251767895" updateReferences="true"/>
+</session>

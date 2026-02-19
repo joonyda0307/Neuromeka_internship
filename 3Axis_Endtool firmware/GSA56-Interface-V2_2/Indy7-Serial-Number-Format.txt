@@ -1,0 +1,47 @@
+
+Hello, Dr Ho
+
+ 
+
+As you know S/N format is changed in July 2018. I want you memory space & API should follow lately revised format.
+
+ 
+
+However, below picture shows old S/N format. 
+
+As a matter of fact, we could not trace all the robots with old format and change to new one.
+
+So I decide to keep out products made in the past with old S/N format and apply new format from July on.  
+
+ 
+
+### New format is as belows,
+
+* Serial No. : AABBCCDDDEEE ................ Total 12 ciphers
+
+- AA : Factory ........................................... Ex) P1 : Pohang SCRC 
+
+- BB : Year of Production ........................... Ex) 18 : 2018년
+
+- CC : Week of Production ......................... Ex) 01 : 01주차
+
+- DDD : Product Code ............................... Ex) I07 : Indy7, T05 : OPTi05, D65 : LASER650
+
+- EEE : Number of Production ..................... Ex) 001 : 2018년 01주차에 생산된 첫번째 로봇
+
+ 
+
+### Old format is as belows, 
+
+* Serial No. : AABBCCDDEEE ................ Total 11 ciphers
+
+- AA : Factory ........................................... Ex) P1 : Pohang SCRC 
+
+- BB : Year of Production ........................... Ex) 18 : 2018년
+
+- CC : Week of Production ......................... Ex) 01 : 01주차
+
+- DD : Product Code ............................... Ex) I07 : Indy7, T05 : OPTi05, D65 : LASER650
+
+
+- EEE : Number of Production ..................... Ex) 001 : 2018년 01주차에 생산된 첫번째 로봇

@@ -1,0 +1,13 @@
+
+Revision B: R0.xx
+	R0.04: support SDO data saving 
+	R0.05: LED default blinking, add erase data
+
+Revision C: R1.xx
+	R1.00: support N and P grippper control
+	R1.01: default blinking
+	R1.02: switch N,P gripper control
+	R1.03: add erase data
+
+Revision V4_1: R2.xx (CiA402 + DI/DO)
+	R2.00: Add DI/DO PDO mapping for button/LED control

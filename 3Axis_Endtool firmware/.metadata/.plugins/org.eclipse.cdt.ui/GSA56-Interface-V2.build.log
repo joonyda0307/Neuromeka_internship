@@ -1,0 +1,11 @@
+08:26:48 **** Incremental Build of configuration Debug for project GSA56-Interface-V2 ****
+"\"C:\\Infineon\\Tools\\DAVE IDE\\4.5.0.202105191637\\eclipse\\ARM-GCC-49\\bin\\make\"" --output-sync -j8 all 
+'Building file: ../Startup/startup_XMC4800.S'
+'Invoking: ARM-GCC Assembler'
+"C:/Infineon/Tools/DAVE IDE/4.5.0.202105191637/eclipse/ARM-GCC-49/bin/arm-none-eabi-gcc" -MMD -MT "Startup/startup_XMC4800.o" -x assembler-with-cpp -DXMC4800_E196x2048 -D_BOARD_Rev_C -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2/Libraries/XMCLib/inc" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2/Dave/Generated" -Wall -Wa,-adhlns="Startup/startup_XMC4800.o.lst" -mfloat-abi=softfp -c -fmessage-length=0 -MMD -MP -MF"Startup/startup_XMC4800.d" -MT"Startup/startup_XMC4800.d Startup/startup_XMC4800.o" -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mthumb -g -gdwarf-2 -o "Startup/startup_XMC4800.o" "../Startup/startup_XMC4800.S" 
+'Finished building: ../Startup/startup_XMC4800.S'
+
+Command canceled
+
+08:26:51 Build Cancelled (took 2s.437ms)
+

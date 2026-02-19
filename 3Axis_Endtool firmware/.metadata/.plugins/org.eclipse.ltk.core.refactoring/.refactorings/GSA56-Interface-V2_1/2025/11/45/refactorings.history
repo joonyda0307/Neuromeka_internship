@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;GSA56-Interface-V2_1/SSC/Src/eeprom.h&apos; to &apos;eeprom_old.h&apos;" description="Rename resource &apos;eeprom.h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="SSC/Src/eeprom.h" name="eeprom_old.h" stamp="1762606500845" updateReferences="true"/>
+</session>

@@ -1,0 +1,29 @@
+09:08:33 **** Incremental Build of configuration Release for project GSA56-Interface-V2_1 ****
+"\"C:\\Infineon\\Tools\\DAVE IDE\\4.5.0.202105191637\\eclipse\\ARM-GCC-49\\bin\\make\"" --output-sync -j8 all 
+'Building file: ../main.c'
+'Invoking: ARM-GCC C Compiler'
+"C:/Infineon/Tools/DAVE IDE/4.5.0.202105191637/eclipse/ARM-GCC-49/bin/arm-none-eabi-gcc" -MMD -MT "main.o" -DXMC4800_E196x2048 -D_BOARD_Rev_C -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/Libraries/XMCLib/inc" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/SSC/Src" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/Libraries/CMSIS/Include" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/Libraries/CMSIS/Infineon/XMC4800_series/Include" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/Dave/Generated" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/Libraries" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/Dave/Generated/CAN_NODE" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/Dave/Generated/SEGGER_RTT" -I"C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V2_1/Dave/Generated/INTERRUPT" -Os -ffunction-sections -fdata-sections -Wall -std=gnu99 -mfloat-abi=softfp -Wa,-adhlns="main.o.lst" -pipe -c -fmessage-length=0 -MMD -MP -MF"main.d" -MT"main.d main.o" -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mthumb -o "main.o" "../main.c" 
+'Finished building: ../main.c'
+
+'Building target: GSA56-Interface-V2_1.elf'
+'Invoking: ARM-GCC C Linker'
+"C:/Infineon/Tools/DAVE IDE/4.5.0.202105191637/eclipse/ARM-GCC-49/bin/arm-none-eabi-gcc" -T"../linker_script_IAP.ld" -nostartfiles -Xlinker --gc-sections -specs=nano.specs -specs=nosys.specs -u _printf_float -Wl,-Map,"GSA56-Interface-V2_1.map" -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -mthumb -o "GSA56-Interface-V2_1.elf" "@objects.rsp"  -lm
+'Finished building target: GSA56-Interface-V2_1.elf'
+
+'Invoking: ARM-GCC Print Size'
+"C:/Infineon/Tools/DAVE IDE/4.5.0.202105191637/eclipse/ARM-GCC-49/bin/arm-none-eabi-size" --format=berkeley "GSA56-Interface-V2_1.elf"
+   text	   data	    bss	    dec	    hex	filename
+  46948	   4104	  15564	  66616	  10438	GSA56-Interface-V2_1.elf
+'Finished building: GSA56-Interface-V2_1.siz'
+
+'Invoking: ARM-GCC Create Listing'
+"C:/Infineon/Tools/DAVE IDE/4.5.0.202105191637/eclipse/ARM-GCC-49/bin/arm-none-eabi-objdump" -h -S "GSA56-Interface-V2_1.elf" > "GSA56-Interface-V2_1.lst"
+'Finished building: GSA56-Interface-V2_1.lst'
+
+'Invoking: ARM-GCC Create Flash Image'
+"C:/Infineon/Tools/DAVE IDE/4.5.0.202105191637/eclipse/ARM-GCC-49/bin/arm-none-eabi-objcopy" -O binary "GSA56-Interface-V2_1.elf" firmware.bin & "../Utilities/srecord-1.63-win32/srec_cat" "@../Utilities/pad.srec" & "../Utilities/srecord-1.63-win32/srec_cat" "@../Utilities/crc.srec" & "../Utilities/srecord-1.63-win32/srec_cat" "@../Utilities/swap.srec"
+'Finished building: GSA56-Interface-V2_1.bin'
+
+
+09:08:37 Build Finished (took 3s.634ms)
+

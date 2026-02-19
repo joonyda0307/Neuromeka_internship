@@ -1,0 +1,1745 @@
+   1              	 .syntax unified
+   2              	 .cpu cortex-m4
+   3              	 .eabi_attribute 27,3
+   4              	 .fpu fpv4-sp-d16
+   5              	 .eabi_attribute 20,1
+   6              	 .eabi_attribute 21,1
+   7              	 .eabi_attribute 23,3
+   8              	 .eabi_attribute 24,1
+   9              	 .eabi_attribute 25,1
+  10              	 .eabi_attribute 26,1
+  11              	 .eabi_attribute 30,6
+  12              	 .eabi_attribute 34,1
+  13              	 .eabi_attribute 18,4
+  14              	 .thumb
+  15              	 .file "SEGGER_RTT_printf.c"
+  16              	 .text
+  17              	.Ltext0:
+  18              	 .cfi_sections .debug_frame
+  19              	 .section .text._StoreChar,"ax",%progbits
+  20              	 .align 2
+  21              	 .thumb
+  22              	 .thumb_func
+  24              	_StoreChar:
+  25              	.LFB0:
+  26              	 .file 1 "../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c"
+   1:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+   2:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                    SEGGER Microcontroller GmbH                     *
+   3:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                        The Embedded Experts                        *
+   4:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+   5:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+   6:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *            (c) 1995 - 2019 SEGGER Microcontroller GmbH             *
+   7:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+   8:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       www.segger.com     Support: support@segger.com               *
+   9:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  10:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+  11:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  12:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       SEGGER RTT * Real Time Transfer for embedded targets         *
+  13:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  14:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+  15:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  16:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * All rights reserved.                                               *
+  17:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  18:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * SEGGER strongly recommends to not make any changes                 *
+  19:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * to or modify the source code of this software in order to stay     *
+  20:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * compatible with the RTT protocol and J-Link.                       *
+  21:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  22:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * Redistribution and use in source and binary forms, with or         *
+  23:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * without modification, are permitted provided that the following    *
+  24:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * condition is met:                                                  *
+  25:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  26:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * o Redistributions of source code must retain the above copyright   *
+  27:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *   notice, this condition and the following disclaimer.             *
+  28:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  29:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND             *
+  30:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,        *
+  31:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF           *
+  32:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE           *
+  33:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * DISCLAIMED. IN NO EVENT SHALL SEGGER Microcontroller BE LIABLE FOR *
+  34:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR           *
+  35:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT  *
+  36:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;    *
+  37:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF      *
+  38:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT          *
+  39:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE  *
+  40:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH   *
+  41:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** * DAMAGE.                                                            *
+  42:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  43:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+  44:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  45:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       RTT version: 6.94                                           *
+  46:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *                                                                    *
+  47:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+  48:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  49:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** ---------------------------END-OF-HEADER------------------------------
+  50:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** File    : SEGGER_RTT_printf.c
+  51:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** Purpose : Replacement for printf to write formatted data via RTT
+  52:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** Revision: $Rev: 17697 $
+  53:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** ----------------------------------------------------------------------
+  54:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+  55:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #include "SEGGER_RTT.h"
+  56:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #include "SEGGER_RTT_Conf.h"
+  57:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  58:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+  59:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+  60:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       Defines, configurable
+  61:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+  62:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+  63:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+  64:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  65:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #ifndef SEGGER_RTT_PRINTF_BUFFER_SIZE
+  66:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   #define SEGGER_RTT_PRINTF_BUFFER_SIZE (64)
+  67:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #endif
+  68:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  69:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #include <stdlib.h>
+  70:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #include <stdarg.h>
+  71:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  72:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  73:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #define FORMAT_FLAG_LEFT_JUSTIFY   (1u << 0)
+  74:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #define FORMAT_FLAG_PAD_ZERO       (1u << 1)
+  75:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #define FORMAT_FLAG_PRINT_SIGN     (1u << 2)
+  76:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** #define FORMAT_FLAG_ALTERNATE      (1u << 3)
+  77:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  78:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+  79:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+  80:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       Types
+  81:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+  82:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+  83:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+  84:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  85:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** typedef struct {
+  86:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   char*     pBuffer;
+  87:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned  BufferSize;
+  88:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned  Cnt;
+  89:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  90:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   int   ReturnValue;
+  91:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  92:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned RTTBufferIndex;
+  93:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** } SEGGER_RTT_PRINTF_DESC;
+  94:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+  95:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+  96:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+  97:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       Function prototypes
+  98:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+  99:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+ 100:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+ 101:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 102:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+ 103:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 104:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       Static code
+ 105:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 106:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+ 107:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+ 108:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+ 109:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 110:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       _StoreChar
+ 111:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+ 112:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** static void _StoreChar(SEGGER_RTT_PRINTF_DESC * p, char c) {
+  27              	 .loc 1 112 0
+  28              	 .cfi_startproc
+  29              	 
+  30              	 
+  31 0000 80B5     	 push {r7,lr}
+  32              	.LCFI0:
+  33              	 .cfi_def_cfa_offset 8
+  34              	 .cfi_offset 7,-8
+  35              	 .cfi_offset 14,-4
+  36 0002 84B0     	 sub sp,sp,#16
+  37              	.LCFI1:
+  38              	 .cfi_def_cfa_offset 24
+  39 0004 00AF     	 add r7,sp,#0
+  40              	.LCFI2:
+  41              	 .cfi_def_cfa_register 7
+  42 0006 7860     	 str r0,[r7,#4]
+  43 0008 0B46     	 mov r3,r1
+  44 000a FB70     	 strb r3,[r7,#3]
+ 113:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned Cnt;
+ 114:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 115:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   Cnt = p->Cnt;
+  45              	 .loc 1 115 0
+  46 000c 7B68     	 ldr r3,[r7,#4]
+  47 000e 9B68     	 ldr r3,[r3,#8]
+  48 0010 FB60     	 str r3,[r7,#12]
+ 116:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if ((Cnt + 1u) <= p->BufferSize) {
+  49              	 .loc 1 116 0
+  50 0012 FB68     	 ldr r3,[r7,#12]
+  51 0014 5A1C     	 adds r2,r3,#1
+  52 0016 7B68     	 ldr r3,[r7,#4]
+  53 0018 5B68     	 ldr r3,[r3,#4]
+  54 001a 9A42     	 cmp r2,r3
+  55 001c 0ED8     	 bhi .L2
+ 117:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     *(p->pBuffer + Cnt) = c;
+  56              	 .loc 1 117 0
+  57 001e 7B68     	 ldr r3,[r7,#4]
+  58 0020 1A68     	 ldr r2,[r3]
+  59 0022 FB68     	 ldr r3,[r7,#12]
+  60 0024 1344     	 add r3,r3,r2
+  61 0026 FA78     	 ldrb r2,[r7,#3]
+  62 0028 1A70     	 strb r2,[r3]
+ 118:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     p->Cnt = Cnt + 1u;
+  63              	 .loc 1 118 0
+  64 002a FB68     	 ldr r3,[r7,#12]
+  65 002c 5A1C     	 adds r2,r3,#1
+  66 002e 7B68     	 ldr r3,[r7,#4]
+  67 0030 9A60     	 str r2,[r3,#8]
+ 119:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     p->ReturnValue++;
+  68              	 .loc 1 119 0
+  69 0032 7B68     	 ldr r3,[r7,#4]
+  70 0034 DB68     	 ldr r3,[r3,#12]
+  71 0036 5A1C     	 adds r2,r3,#1
+  72 0038 7B68     	 ldr r3,[r7,#4]
+  73 003a DA60     	 str r2,[r3,#12]
+  74              	.L2:
+ 120:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 121:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 122:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   // Write part of string, when the buffer is full
+ 123:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 124:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if (p->Cnt == p->BufferSize) {
+  75              	 .loc 1 124 0
+  76 003c 7B68     	 ldr r3,[r7,#4]
+  77 003e 9A68     	 ldr r2,[r3,#8]
+  78 0040 7B68     	 ldr r3,[r7,#4]
+  79 0042 5B68     	 ldr r3,[r3,#4]
+  80 0044 9A42     	 cmp r2,r3
+  81 0046 17D1     	 bne .L1
+ 125:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if (SEGGER_RTT_Write(p->RTTBufferIndex, p->pBuffer, p->Cnt) != p->Cnt) {
+  82              	 .loc 1 125 0
+  83 0048 7B68     	 ldr r3,[r7,#4]
+  84 004a 1969     	 ldr r1,[r3,#16]
+  85 004c 7B68     	 ldr r3,[r7,#4]
+  86 004e 1A68     	 ldr r2,[r3]
+  87 0050 7B68     	 ldr r3,[r7,#4]
+  88 0052 9B68     	 ldr r3,[r3,#8]
+  89 0054 0846     	 mov r0,r1
+  90 0056 1146     	 mov r1,r2
+  91 0058 1A46     	 mov r2,r3
+  92 005a FFF7FEFF 	 bl SEGGER_RTT_Write
+  93 005e 0246     	 mov r2,r0
+  94 0060 7B68     	 ldr r3,[r7,#4]
+  95 0062 9B68     	 ldr r3,[r3,#8]
+  96 0064 9A42     	 cmp r2,r3
+  97 0066 04D0     	 beq .L4
+ 126:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       p->ReturnValue = -1;
+  98              	 .loc 1 126 0
+  99 0068 7B68     	 ldr r3,[r7,#4]
+ 100 006a 4FF0FF32 	 mov r2,#-1
+ 101 006e DA60     	 str r2,[r3,#12]
+ 102 0070 02E0     	 b .L1
+ 103              	.L4:
+ 127:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     } else {
+ 128:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       p->Cnt = 0u;
+ 104              	 .loc 1 128 0
+ 105 0072 7B68     	 ldr r3,[r7,#4]
+ 106 0074 0022     	 movs r2,#0
+ 107 0076 9A60     	 str r2,[r3,#8]
+ 108              	.L1:
+ 129:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 130:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 131:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** }
+ 109              	 .loc 1 131 0
+ 110 0078 1037     	 adds r7,r7,#16
+ 111              	.LCFI3:
+ 112              	 .cfi_def_cfa_offset 8
+ 113 007a BD46     	 mov sp,r7
+ 114              	.LCFI4:
+ 115              	 .cfi_def_cfa_register 13
+ 116              	 
+ 117 007c 80BD     	 pop {r7,pc}
+ 118              	 .cfi_endproc
+ 119              	.LFE0:
+ 121 007e 00BF     	 .section .text._PrintUnsigned,"ax",%progbits
+ 122              	 .align 2
+ 123              	 .thumb
+ 124              	 .thumb_func
+ 126              	_PrintUnsigned:
+ 127              	.LFB1:
+ 132:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 133:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+ 134:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 135:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       _PrintUnsigned
+ 136:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+ 137:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** static void _PrintUnsigned(SEGGER_RTT_PRINTF_DESC * pBufferDesc, unsigned v, unsigned Base, unsigne
+ 128              	 .loc 1 137 0
+ 129              	 .cfi_startproc
+ 130              	 
+ 131              	 
+ 132 0000 80B5     	 push {r7,lr}
+ 133              	.LCFI5:
+ 134              	 .cfi_def_cfa_offset 8
+ 135              	 .cfi_offset 7,-8
+ 136              	 .cfi_offset 14,-4
+ 137 0002 8AB0     	 sub sp,sp,#40
+ 138              	.LCFI6:
+ 139              	 .cfi_def_cfa_offset 48
+ 140 0004 00AF     	 add r7,sp,#0
+ 141              	.LCFI7:
+ 142              	 .cfi_def_cfa_register 7
+ 143 0006 F860     	 str r0,[r7,#12]
+ 144 0008 B960     	 str r1,[r7,#8]
+ 145 000a 7A60     	 str r2,[r7,#4]
+ 146 000c 3B60     	 str r3,[r7]
+ 138:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   static const char _aV2C[16] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', '
+ 139:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned Div;
+ 140:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned Digit;
+ 141:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned Number;
+ 142:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned Width;
+ 143:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   char c;
+ 144:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 145:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   Number = v;
+ 147              	 .loc 1 145 0
+ 148 000e BB68     	 ldr r3,[r7,#8]
+ 149 0010 3B62     	 str r3,[r7,#32]
+ 146:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   Digit = 1u;
+ 150              	 .loc 1 146 0
+ 151 0012 0123     	 movs r3,#1
+ 152 0014 7B62     	 str r3,[r7,#36]
+ 147:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 148:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   // Get actual field width
+ 149:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 150:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   Width = 1u;
+ 153              	 .loc 1 150 0
+ 154 0016 0123     	 movs r3,#1
+ 155 0018 FB61     	 str r3,[r7,#28]
+ 151:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   while (Number >= Base) {
+ 156              	 .loc 1 151 0
+ 157 001a 07E0     	 b .L6
+ 158              	.L7:
+ 152:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     Number = (Number / Base);
+ 159              	 .loc 1 152 0
+ 160 001c 3A6A     	 ldr r2,[r7,#32]
+ 161 001e 7B68     	 ldr r3,[r7,#4]
+ 162 0020 B2FBF3F3 	 udiv r3,r2,r3
+ 163 0024 3B62     	 str r3,[r7,#32]
+ 153:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     Width++;
+ 164              	 .loc 1 153 0
+ 165 0026 FB69     	 ldr r3,[r7,#28]
+ 166 0028 0133     	 adds r3,r3,#1
+ 167 002a FB61     	 str r3,[r7,#28]
+ 168              	.L6:
+ 151:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   while (Number >= Base) {
+ 169              	 .loc 1 151 0
+ 170 002c 3A6A     	 ldr r2,[r7,#32]
+ 171 002e 7B68     	 ldr r3,[r7,#4]
+ 172 0030 9A42     	 cmp r2,r3
+ 173 0032 F3D2     	 bcs .L7
+ 154:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 155:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if (NumDigits > Width) {
+ 174              	 .loc 1 155 0
+ 175 0034 3A68     	 ldr r2,[r7]
+ 176 0036 FB69     	 ldr r3,[r7,#28]
+ 177 0038 9A42     	 cmp r2,r3
+ 178 003a 01D9     	 bls .L8
+ 156:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     Width = NumDigits;
+ 179              	 .loc 1 156 0
+ 180 003c 3B68     	 ldr r3,[r7]
+ 181 003e FB61     	 str r3,[r7,#28]
+ 182              	.L8:
+ 157:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 158:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 159:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   // Print leading chars if necessary
+ 160:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 161:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if ((FormatFlags & FORMAT_FLAG_LEFT_JUSTIFY) == 0u) {
+ 183              	 .loc 1 161 0
+ 184 0040 7B6B     	 ldr r3,[r7,#52]
+ 185 0042 03F00103 	 and r3,r3,#1
+ 186 0046 002B     	 cmp r3,#0
+ 187 0048 24D1     	 bne .L9
+ 162:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if (FieldWidth != 0u) {
+ 188              	 .loc 1 162 0
+ 189 004a 3B6B     	 ldr r3,[r7,#48]
+ 190 004c 002B     	 cmp r3,#0
+ 191 004e 21D0     	 beq .L9
+ 163:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       if (((FormatFlags & FORMAT_FLAG_PAD_ZERO) == FORMAT_FLAG_PAD_ZERO) && (NumDigits == 0u)) {
+ 192              	 .loc 1 163 0
+ 193 0050 7B6B     	 ldr r3,[r7,#52]
+ 194 0052 03F00203 	 and r3,r3,#2
+ 195 0056 002B     	 cmp r3,#0
+ 196 0058 05D0     	 beq .L10
+ 197              	 .loc 1 163 0 is_stmt 0 discriminator 1
+ 198 005a 3B68     	 ldr r3,[r7]
+ 199 005c 002B     	 cmp r3,#0
+ 200 005e 02D1     	 bne .L10
+ 164:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         c = '0';
+ 201              	 .loc 1 164 0 is_stmt 1
+ 202 0060 3023     	 movs r3,#48
+ 203 0062 FB76     	 strb r3,[r7,#27]
+ 204 0064 01E0     	 b .L11
+ 205              	.L10:
+ 165:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       } else {
+ 166:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         c = ' ';
+ 206              	 .loc 1 166 0
+ 207 0066 2023     	 movs r3,#32
+ 208 0068 FB76     	 strb r3,[r7,#27]
+ 209              	.L11:
+ 167:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 168:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       while ((FieldWidth != 0u) && (Width < FieldWidth)) {
+ 210              	 .loc 1 168 0
+ 211 006a 0CE0     	 b .L12
+ 212              	.L13:
+ 169:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         FieldWidth--;
+ 213              	 .loc 1 169 0
+ 214 006c 3B6B     	 ldr r3,[r7,#48]
+ 215 006e 013B     	 subs r3,r3,#1
+ 216 0070 3B63     	 str r3,[r7,#48]
+ 170:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _StoreChar(pBufferDesc, c);
+ 217              	 .loc 1 170 0
+ 218 0072 FB7E     	 ldrb r3,[r7,#27]
+ 219 0074 F868     	 ldr r0,[r7,#12]
+ 220 0076 1946     	 mov r1,r3
+ 221 0078 FFF7FEFF 	 bl _StoreChar
+ 171:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         if (pBufferDesc->ReturnValue < 0) {
+ 222              	 .loc 1 171 0
+ 223 007c FB68     	 ldr r3,[r7,#12]
+ 224 007e DB68     	 ldr r3,[r3,#12]
+ 225 0080 002B     	 cmp r3,#0
+ 226 0082 00DA     	 bge .L12
+ 172:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           break;
+ 227              	 .loc 1 172 0
+ 228 0084 06E0     	 b .L9
+ 229              	.L12:
+ 168:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         FieldWidth--;
+ 230              	 .loc 1 168 0
+ 231 0086 3B6B     	 ldr r3,[r7,#48]
+ 232 0088 002B     	 cmp r3,#0
+ 233 008a 03D0     	 beq .L9
+ 168:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         FieldWidth--;
+ 234              	 .loc 1 168 0 is_stmt 0 discriminator 1
+ 235 008c FA69     	 ldr r2,[r7,#28]
+ 236 008e 3B6B     	 ldr r3,[r7,#48]
+ 237 0090 9A42     	 cmp r2,r3
+ 238 0092 EBD3     	 bcc .L13
+ 239              	.L9:
+ 173:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 174:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 175:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 176:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 177:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if (pBufferDesc->ReturnValue >= 0) {
+ 240              	 .loc 1 177 0 is_stmt 1
+ 241 0094 FB68     	 ldr r3,[r7,#12]
+ 242 0096 DB68     	 ldr r3,[r3,#12]
+ 243 0098 002B     	 cmp r3,#0
+ 244 009a 53DB     	 blt .L5
+ 245              	.L18:
+ 178:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     //
+ 179:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     // Compute Digit.
+ 180:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     // Loop until Digit has the value of the highest digit required.
+ 181:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     // Example: If the output is 345 (Base 10), loop 2 times until Digit is 100.
+ 182:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     //
+ 183:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     while (1) {
+ 184:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       if (NumDigits > 1u) {       // User specified a min number of digits to print? => Make sure w
+ 246              	 .loc 1 184 0
+ 247 009c 3B68     	 ldr r3,[r7]
+ 248 009e 012B     	 cmp r3,#1
+ 249 00a0 03D9     	 bls .L15
+ 185:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         NumDigits--;
+ 250              	 .loc 1 185 0
+ 251 00a2 3B68     	 ldr r3,[r7]
+ 252 00a4 013B     	 subs r3,r3,#1
+ 253 00a6 3B60     	 str r3,[r7]
+ 254 00a8 09E0     	 b .L16
+ 255              	.L15:
+ 186:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       } else {
+ 187:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         Div = v / Digit;
+ 256              	 .loc 1 187 0
+ 257 00aa BA68     	 ldr r2,[r7,#8]
+ 258 00ac 7B6A     	 ldr r3,[r7,#36]
+ 259 00ae B2FBF3F3 	 udiv r3,r2,r3
+ 260 00b2 7B61     	 str r3,[r7,#20]
+ 188:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         if (Div < Base) {        // Is our divider big enough to extract the highest digit from val
+ 261              	 .loc 1 188 0
+ 262 00b4 7A69     	 ldr r2,[r7,#20]
+ 263 00b6 7B68     	 ldr r3,[r7,#4]
+ 264 00b8 9A42     	 cmp r2,r3
+ 265 00ba 00D2     	 bcs .L16
+ 189:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           break;
+ 266              	 .loc 1 189 0
+ 267 00bc 05E0     	 b .L17
+ 268              	.L16:
+ 190:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 191:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 192:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       Digit *= Base;
+ 269              	 .loc 1 192 0
+ 270 00be 7B6A     	 ldr r3,[r7,#36]
+ 271 00c0 7A68     	 ldr r2,[r7,#4]
+ 272 00c2 02FB03F3 	 mul r3,r2,r3
+ 273 00c6 7B62     	 str r3,[r7,#36]
+ 193:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 274              	 .loc 1 193 0
+ 275 00c8 E8E7     	 b .L18
+ 276              	.L17:
+ 194:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     //
+ 195:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     // Output digits
+ 196:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     //
+ 197:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     do {
+ 198:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       Div = v / Digit;
+ 277              	 .loc 1 198 0
+ 278 00ca BA68     	 ldr r2,[r7,#8]
+ 279 00cc 7B6A     	 ldr r3,[r7,#36]
+ 280 00ce B2FBF3F3 	 udiv r3,r2,r3
+ 281 00d2 7B61     	 str r3,[r7,#20]
+ 199:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       v -= Div * Digit;
+ 282              	 .loc 1 199 0
+ 283 00d4 7B69     	 ldr r3,[r7,#20]
+ 284 00d6 7A6A     	 ldr r2,[r7,#36]
+ 285 00d8 02FB03F3 	 mul r3,r2,r3
+ 286 00dc BA68     	 ldr r2,[r7,#8]
+ 287 00de D31A     	 subs r3,r2,r3
+ 288 00e0 BB60     	 str r3,[r7,#8]
+ 200:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       _StoreChar(pBufferDesc, _aV2C[Div]);
+ 289              	 .loc 1 200 0
+ 290 00e2 1A4A     	 ldr r2,.L23
+ 291 00e4 7B69     	 ldr r3,[r7,#20]
+ 292 00e6 1344     	 add r3,r3,r2
+ 293 00e8 1B78     	 ldrb r3,[r3]
+ 294 00ea F868     	 ldr r0,[r7,#12]
+ 295 00ec 1946     	 mov r1,r3
+ 296 00ee FFF7FEFF 	 bl _StoreChar
+ 201:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       if (pBufferDesc->ReturnValue < 0) {
+ 297              	 .loc 1 201 0
+ 298 00f2 FB68     	 ldr r3,[r7,#12]
+ 299 00f4 DB68     	 ldr r3,[r3,#12]
+ 300 00f6 002B     	 cmp r3,#0
+ 301 00f8 00DA     	 bge .L19
+ 202:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 302              	 .loc 1 202 0
+ 303 00fa 07E0     	 b .L20
+ 304              	.L19:
+ 203:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 204:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       Digit /= Base;
+ 305              	 .loc 1 204 0
+ 306 00fc 7A6A     	 ldr r2,[r7,#36]
+ 307 00fe 7B68     	 ldr r3,[r7,#4]
+ 308 0100 B2FBF3F3 	 udiv r3,r2,r3
+ 309 0104 7B62     	 str r3,[r7,#36]
+ 205:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     } while (Digit);
+ 310              	 .loc 1 205 0
+ 311 0106 7B6A     	 ldr r3,[r7,#36]
+ 312 0108 002B     	 cmp r3,#0
+ 313 010a DED1     	 bne .L17
+ 314              	.L20:
+ 206:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     //
+ 207:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     // Print trailing spaces if necessary
+ 208:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     //
+ 209:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if ((FormatFlags & FORMAT_FLAG_LEFT_JUSTIFY) == FORMAT_FLAG_LEFT_JUSTIFY) {
+ 315              	 .loc 1 209 0
+ 316 010c 7B6B     	 ldr r3,[r7,#52]
+ 317 010e 03F00103 	 and r3,r3,#1
+ 318 0112 002B     	 cmp r3,#0
+ 319 0114 16D0     	 beq .L5
+ 210:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       if (FieldWidth != 0u) {
+ 320              	 .loc 1 210 0
+ 321 0116 3B6B     	 ldr r3,[r7,#48]
+ 322 0118 002B     	 cmp r3,#0
+ 323 011a 13D0     	 beq .L5
+ 211:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         while ((FieldWidth != 0u) && (Width < FieldWidth)) {
+ 324              	 .loc 1 211 0
+ 325 011c 0BE0     	 b .L21
+ 326              	.L22:
+ 212:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           FieldWidth--;
+ 327              	 .loc 1 212 0
+ 328 011e 3B6B     	 ldr r3,[r7,#48]
+ 329 0120 013B     	 subs r3,r3,#1
+ 330 0122 3B63     	 str r3,[r7,#48]
+ 213:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           _StoreChar(pBufferDesc, ' ');
+ 331              	 .loc 1 213 0
+ 332 0124 F868     	 ldr r0,[r7,#12]
+ 333 0126 2021     	 movs r1,#32
+ 334 0128 FFF7FEFF 	 bl _StoreChar
+ 214:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           if (pBufferDesc->ReturnValue < 0) {
+ 335              	 .loc 1 214 0
+ 336 012c FB68     	 ldr r3,[r7,#12]
+ 337 012e DB68     	 ldr r3,[r3,#12]
+ 338 0130 002B     	 cmp r3,#0
+ 339 0132 00DA     	 bge .L21
+ 215:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             break;
+ 340              	 .loc 1 215 0
+ 341 0134 06E0     	 b .L5
+ 342              	.L21:
+ 211:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           FieldWidth--;
+ 343              	 .loc 1 211 0
+ 344 0136 3B6B     	 ldr r3,[r7,#48]
+ 345 0138 002B     	 cmp r3,#0
+ 346 013a 03D0     	 beq .L5
+ 211:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           FieldWidth--;
+ 347              	 .loc 1 211 0 is_stmt 0 discriminator 1
+ 348 013c FA69     	 ldr r2,[r7,#28]
+ 349 013e 3B6B     	 ldr r3,[r7,#48]
+ 350 0140 9A42     	 cmp r2,r3
+ 351 0142 ECD3     	 bcc .L22
+ 352              	.L5:
+ 216:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           }
+ 217:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 218:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 219:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 220:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 221:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** }
+ 353              	 .loc 1 221 0 is_stmt 1
+ 354 0144 2837     	 adds r7,r7,#40
+ 355              	.LCFI8:
+ 356              	 .cfi_def_cfa_offset 8
+ 357 0146 BD46     	 mov sp,r7
+ 358              	.LCFI9:
+ 359              	 .cfi_def_cfa_register 13
+ 360              	 
+ 361 0148 80BD     	 pop {r7,pc}
+ 362              	.L24:
+ 363 014a 00BF     	 .align 2
+ 364              	.L23:
+ 365 014c 00000000 	 .word _aV2C.4818
+ 366              	 .cfi_endproc
+ 367              	.LFE1:
+ 369              	 .section .text._PrintInt,"ax",%progbits
+ 370              	 .align 2
+ 371              	 .thumb
+ 372              	 .thumb_func
+ 374              	_PrintInt:
+ 375              	.LFB2:
+ 222:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 223:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+ 224:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 225:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       _PrintInt
+ 226:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+ 227:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** static void _PrintInt(SEGGER_RTT_PRINTF_DESC * pBufferDesc, int v, unsigned Base, unsigned NumDigit
+ 376              	 .loc 1 227 0
+ 377              	 .cfi_startproc
+ 378              	 
+ 379              	 
+ 380 0000 80B5     	 push {r7,lr}
+ 381              	.LCFI10:
+ 382              	 .cfi_def_cfa_offset 8
+ 383              	 .cfi_offset 7,-8
+ 384              	 .cfi_offset 14,-4
+ 385 0002 88B0     	 sub sp,sp,#32
+ 386              	.LCFI11:
+ 387              	 .cfi_def_cfa_offset 40
+ 388 0004 02AF     	 add r7,sp,#8
+ 389              	.LCFI12:
+ 390              	 .cfi_def_cfa 7,32
+ 391 0006 F860     	 str r0,[r7,#12]
+ 392 0008 B960     	 str r1,[r7,#8]
+ 393 000a 7A60     	 str r2,[r7,#4]
+ 394 000c 3B60     	 str r3,[r7]
+ 228:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned Width;
+ 229:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   int Number;
+ 230:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 231:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   Number = (v < 0) ? -v : v;
+ 395              	 .loc 1 231 0
+ 396 000e BB68     	 ldr r3,[r7,#8]
+ 397 0010 002B     	 cmp r3,#0
+ 398 0012 B8BF     	 it lt
+ 399 0014 5B42     	 rsblt r3,r3,#0
+ 400 0016 3B61     	 str r3,[r7,#16]
+ 232:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 233:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 234:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   // Get actual field width
+ 235:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 236:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   Width = 1u;
+ 401              	 .loc 1 236 0
+ 402 0018 0123     	 movs r3,#1
+ 403 001a 7B61     	 str r3,[r7,#20]
+ 237:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   while (Number >= (int)Base) {
+ 404              	 .loc 1 237 0
+ 405 001c 07E0     	 b .L26
+ 406              	.L27:
+ 238:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     Number = (Number / (int)Base);
+ 407              	 .loc 1 238 0
+ 408 001e 7B68     	 ldr r3,[r7,#4]
+ 409 0020 3A69     	 ldr r2,[r7,#16]
+ 410 0022 92FBF3F3 	 sdiv r3,r2,r3
+ 411 0026 3B61     	 str r3,[r7,#16]
+ 239:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     Width++;
+ 412              	 .loc 1 239 0
+ 413 0028 7B69     	 ldr r3,[r7,#20]
+ 414 002a 0133     	 adds r3,r3,#1
+ 415 002c 7B61     	 str r3,[r7,#20]
+ 416              	.L26:
+ 237:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   while (Number >= (int)Base) {
+ 417              	 .loc 1 237 0
+ 418 002e 7A68     	 ldr r2,[r7,#4]
+ 419 0030 3B69     	 ldr r3,[r7,#16]
+ 420 0032 9A42     	 cmp r2,r3
+ 421 0034 F3DD     	 ble .L27
+ 240:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 241:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if (NumDigits > Width) {
+ 422              	 .loc 1 241 0
+ 423 0036 3A68     	 ldr r2,[r7]
+ 424 0038 7B69     	 ldr r3,[r7,#20]
+ 425 003a 9A42     	 cmp r2,r3
+ 426 003c 01D9     	 bls .L28
+ 242:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     Width = NumDigits;
+ 427              	 .loc 1 242 0
+ 428 003e 3B68     	 ldr r3,[r7]
+ 429 0040 7B61     	 str r3,[r7,#20]
+ 430              	.L28:
+ 243:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 244:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if ((FieldWidth > 0u) && ((v < 0) || ((FormatFlags & FORMAT_FLAG_PRINT_SIGN) == FORMAT_FLAG_PRINT
+ 431              	 .loc 1 244 0
+ 432 0042 3B6A     	 ldr r3,[r7,#32]
+ 433 0044 002B     	 cmp r3,#0
+ 434 0046 0AD0     	 beq .L29
+ 435              	 .loc 1 244 0 is_stmt 0 discriminator 1
+ 436 0048 BB68     	 ldr r3,[r7,#8]
+ 437 004a 002B     	 cmp r3,#0
+ 438 004c 04DB     	 blt .L30
+ 439              	 .loc 1 244 0 discriminator 2
+ 440 004e 7B6A     	 ldr r3,[r7,#36]
+ 441 0050 03F00403 	 and r3,r3,#4
+ 442 0054 002B     	 cmp r3,#0
+ 443 0056 02D0     	 beq .L29
+ 444              	.L30:
+ 245:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     FieldWidth--;
+ 445              	 .loc 1 245 0 is_stmt 1
+ 446 0058 3B6A     	 ldr r3,[r7,#32]
+ 447 005a 013B     	 subs r3,r3,#1
+ 448 005c 3B62     	 str r3,[r7,#32]
+ 449              	.L29:
+ 246:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 247:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 248:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 249:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   // Print leading spaces if necessary
+ 250:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 251:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if ((((FormatFlags & FORMAT_FLAG_PAD_ZERO) == 0u) || (NumDigits != 0u)) && ((FormatFlags & FORMAT
+ 450              	 .loc 1 251 0
+ 451 005e 7B6A     	 ldr r3,[r7,#36]
+ 452 0060 03F00203 	 and r3,r3,#2
+ 453 0064 002B     	 cmp r3,#0
+ 454 0066 02D0     	 beq .L31
+ 455              	 .loc 1 251 0 is_stmt 0 discriminator 2
+ 456 0068 3B68     	 ldr r3,[r7]
+ 457 006a 002B     	 cmp r3,#0
+ 458 006c 1BD0     	 beq .L32
+ 459              	.L31:
+ 460              	 .loc 1 251 0 discriminator 3
+ 461 006e 7B6A     	 ldr r3,[r7,#36]
+ 462 0070 03F00103 	 and r3,r3,#1
+ 463 0074 002B     	 cmp r3,#0
+ 464 0076 16D1     	 bne .L32
+ 252:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if (FieldWidth != 0u) {
+ 465              	 .loc 1 252 0 is_stmt 1
+ 466 0078 3B6A     	 ldr r3,[r7,#32]
+ 467 007a 002B     	 cmp r3,#0
+ 468 007c 13D0     	 beq .L32
+ 253:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       while ((FieldWidth != 0u) && (Width < FieldWidth)) {
+ 469              	 .loc 1 253 0
+ 470 007e 0BE0     	 b .L33
+ 471              	.L34:
+ 254:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         FieldWidth--;
+ 472              	 .loc 1 254 0
+ 473 0080 3B6A     	 ldr r3,[r7,#32]
+ 474 0082 013B     	 subs r3,r3,#1
+ 475 0084 3B62     	 str r3,[r7,#32]
+ 255:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _StoreChar(pBufferDesc, ' ');
+ 476              	 .loc 1 255 0
+ 477 0086 F868     	 ldr r0,[r7,#12]
+ 478 0088 2021     	 movs r1,#32
+ 479 008a FFF7FEFF 	 bl _StoreChar
+ 256:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         if (pBufferDesc->ReturnValue < 0) {
+ 480              	 .loc 1 256 0
+ 481 008e FB68     	 ldr r3,[r7,#12]
+ 482 0090 DB68     	 ldr r3,[r3,#12]
+ 483 0092 002B     	 cmp r3,#0
+ 484 0094 00DA     	 bge .L33
+ 257:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           break;
+ 485              	 .loc 1 257 0
+ 486 0096 06E0     	 b .L32
+ 487              	.L33:
+ 253:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         FieldWidth--;
+ 488              	 .loc 1 253 0
+ 489 0098 3B6A     	 ldr r3,[r7,#32]
+ 490 009a 002B     	 cmp r3,#0
+ 491 009c 03D0     	 beq .L32
+ 253:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         FieldWidth--;
+ 492              	 .loc 1 253 0 is_stmt 0 discriminator 1
+ 493 009e 7A69     	 ldr r2,[r7,#20]
+ 494 00a0 3B6A     	 ldr r3,[r7,#32]
+ 495 00a2 9A42     	 cmp r2,r3
+ 496 00a4 ECD3     	 bcc .L34
+ 497              	.L32:
+ 258:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 259:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 260:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 261:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 262:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 263:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   // Print sign if necessary
+ 264:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   //
+ 265:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if (pBufferDesc->ReturnValue >= 0) {
+ 498              	 .loc 1 265 0 is_stmt 1
+ 499 00a6 FB68     	 ldr r3,[r7,#12]
+ 500 00a8 DB68     	 ldr r3,[r3,#12]
+ 501 00aa 002B     	 cmp r3,#0
+ 502 00ac 4ADB     	 blt .L25
+ 266:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if (v < 0) {
+ 503              	 .loc 1 266 0
+ 504 00ae BB68     	 ldr r3,[r7,#8]
+ 505 00b0 002B     	 cmp r3,#0
+ 506 00b2 07DA     	 bge .L36
+ 267:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       v = -v;
+ 507              	 .loc 1 267 0
+ 508 00b4 BB68     	 ldr r3,[r7,#8]
+ 509 00b6 5B42     	 negs r3,r3
+ 510 00b8 BB60     	 str r3,[r7,#8]
+ 268:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       _StoreChar(pBufferDesc, '-');
+ 511              	 .loc 1 268 0
+ 512 00ba F868     	 ldr r0,[r7,#12]
+ 513 00bc 2D21     	 movs r1,#45
+ 514 00be FFF7FEFF 	 bl _StoreChar
+ 515 00c2 08E0     	 b .L37
+ 516              	.L36:
+ 269:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     } else if ((FormatFlags & FORMAT_FLAG_PRINT_SIGN) == FORMAT_FLAG_PRINT_SIGN) {
+ 517              	 .loc 1 269 0
+ 518 00c4 7B6A     	 ldr r3,[r7,#36]
+ 519 00c6 03F00403 	 and r3,r3,#4
+ 520 00ca 002B     	 cmp r3,#0
+ 521 00cc 03D0     	 beq .L37
+ 270:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       _StoreChar(pBufferDesc, '+');
+ 522              	 .loc 1 270 0
+ 523 00ce F868     	 ldr r0,[r7,#12]
+ 524 00d0 2B21     	 movs r1,#43
+ 525 00d2 FFF7FEFF 	 bl _StoreChar
+ 526              	.L37:
+ 271:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     } else {
+ 272:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 273:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 274:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if (pBufferDesc->ReturnValue >= 0) {
+ 527              	 .loc 1 274 0
+ 528 00d6 FB68     	 ldr r3,[r7,#12]
+ 529 00d8 DB68     	 ldr r3,[r3,#12]
+ 530 00da 002B     	 cmp r3,#0
+ 531 00dc 32DB     	 blt .L25
+ 275:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 276:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       // Print leading zeros if necessary
+ 277:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 278:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       if (((FormatFlags & FORMAT_FLAG_PAD_ZERO) == FORMAT_FLAG_PAD_ZERO) && ((FormatFlags & FORMAT_
+ 532              	 .loc 1 278 0
+ 533 00de 7B6A     	 ldr r3,[r7,#36]
+ 534 00e0 03F00203 	 and r3,r3,#2
+ 535 00e4 002B     	 cmp r3,#0
+ 536 00e6 1ED0     	 beq .L38
+ 537              	 .loc 1 278 0 is_stmt 0 discriminator 1
+ 538 00e8 7B6A     	 ldr r3,[r7,#36]
+ 539 00ea 03F00103 	 and r3,r3,#1
+ 540 00ee 002B     	 cmp r3,#0
+ 541 00f0 19D1     	 bne .L38
+ 542              	 .loc 1 278 0 discriminator 2
+ 543 00f2 3B68     	 ldr r3,[r7]
+ 544 00f4 002B     	 cmp r3,#0
+ 545 00f6 16D1     	 bne .L38
+ 279:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         if (FieldWidth != 0u) {
+ 546              	 .loc 1 279 0 is_stmt 1
+ 547 00f8 3B6A     	 ldr r3,[r7,#32]
+ 548 00fa 002B     	 cmp r3,#0
+ 549 00fc 13D0     	 beq .L38
+ 280:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           while ((FieldWidth != 0u) && (Width < FieldWidth)) {
+ 550              	 .loc 1 280 0
+ 551 00fe 0BE0     	 b .L39
+ 552              	.L40:
+ 281:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             FieldWidth--;
+ 553              	 .loc 1 281 0
+ 554 0100 3B6A     	 ldr r3,[r7,#32]
+ 555 0102 013B     	 subs r3,r3,#1
+ 556 0104 3B62     	 str r3,[r7,#32]
+ 282:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             _StoreChar(pBufferDesc, '0');
+ 557              	 .loc 1 282 0
+ 558 0106 F868     	 ldr r0,[r7,#12]
+ 559 0108 3021     	 movs r1,#48
+ 560 010a FFF7FEFF 	 bl _StoreChar
+ 283:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             if (pBufferDesc->ReturnValue < 0) {
+ 561              	 .loc 1 283 0
+ 562 010e FB68     	 ldr r3,[r7,#12]
+ 563 0110 DB68     	 ldr r3,[r3,#12]
+ 564 0112 002B     	 cmp r3,#0
+ 565 0114 00DA     	 bge .L39
+ 284:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****               break;
+ 566              	 .loc 1 284 0
+ 567 0116 06E0     	 b .L38
+ 568              	.L39:
+ 280:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             FieldWidth--;
+ 569              	 .loc 1 280 0
+ 570 0118 3B6A     	 ldr r3,[r7,#32]
+ 571 011a 002B     	 cmp r3,#0
+ 572 011c 03D0     	 beq .L38
+ 280:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             FieldWidth--;
+ 573              	 .loc 1 280 0 is_stmt 0 discriminator 1
+ 574 011e 7A69     	 ldr r2,[r7,#20]
+ 575 0120 3B6A     	 ldr r3,[r7,#32]
+ 576 0122 9A42     	 cmp r2,r3
+ 577 0124 ECD3     	 bcc .L40
+ 578              	.L38:
+ 285:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             }
+ 286:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           }
+ 287:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 288:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 289:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       if (pBufferDesc->ReturnValue >= 0) {
+ 579              	 .loc 1 289 0 is_stmt 1
+ 580 0126 FB68     	 ldr r3,[r7,#12]
+ 581 0128 DB68     	 ldr r3,[r3,#12]
+ 582 012a 002B     	 cmp r3,#0
+ 583 012c 0ADB     	 blt .L25
+ 290:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         //
+ 291:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         // Print number without sign
+ 292:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         //
+ 293:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintUnsigned(pBufferDesc, (unsigned)v, Base, NumDigits, FieldWidth, FormatFlags);
+ 584              	 .loc 1 293 0
+ 585 012e BA68     	 ldr r2,[r7,#8]
+ 586 0130 3B6A     	 ldr r3,[r7,#32]
+ 587 0132 0093     	 str r3,[sp]
+ 588 0134 7B6A     	 ldr r3,[r7,#36]
+ 589 0136 0193     	 str r3,[sp,#4]
+ 590 0138 F868     	 ldr r0,[r7,#12]
+ 591 013a 1146     	 mov r1,r2
+ 592 013c 7A68     	 ldr r2,[r7,#4]
+ 593 013e 3B68     	 ldr r3,[r7]
+ 594 0140 FFF7FEFF 	 bl _PrintUnsigned
+ 595              	.L25:
+ 294:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 295:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 296:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 297:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** }
+ 596              	 .loc 1 297 0
+ 597 0144 1837     	 adds r7,r7,#24
+ 598              	.LCFI13:
+ 599              	 .cfi_def_cfa_offset 8
+ 600 0146 BD46     	 mov sp,r7
+ 601              	.LCFI14:
+ 602              	 .cfi_def_cfa_register 13
+ 603              	 
+ 604 0148 80BD     	 pop {r7,pc}
+ 605              	 .cfi_endproc
+ 606              	.LFE2:
+ 608              	 .section .text.SEGGER_RTT_vprintf,"ax",%progbits
+ 609              	 .align 2
+ 610              	 .global SEGGER_RTT_vprintf
+ 611              	 .thumb
+ 612              	 .thumb_func
+ 614              	SEGGER_RTT_vprintf:
+ 615              	.LFB3:
+ 298:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 299:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+ 300:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 301:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       Public code
+ 302:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 303:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** **********************************************************************
+ 304:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+ 305:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+ 306:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 307:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       SEGGER_RTT_vprintf
+ 308:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 309:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *  Function description
+ 310:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    Stores a formatted string in SEGGER RTT control block.
+ 311:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    This data is read by the host.
+ 312:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 313:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *  Parameters
+ 314:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    BufferIndex  Index of "Up"-buffer to be used. (e.g. 0 for "Terminal")
+ 315:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    sFormat      Pointer to format string
+ 316:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    pParamList   Pointer to the list of arguments for the format string
+ 317:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 318:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *  Return values
+ 319:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    >= 0:  Number of bytes which have been stored in the "Up"-buffer.
+ 320:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *     < 0:  Error
+ 321:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+ 322:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** int SEGGER_RTT_vprintf(unsigned BufferIndex, const char * sFormat, va_list * pParamList) {
+ 616              	 .loc 1 322 0
+ 617              	 .cfi_startproc
+ 618              	 
+ 619              	 
+ 620 0000 80B5     	 push {r7,lr}
+ 621              	.LCFI15:
+ 622              	 .cfi_def_cfa_offset 8
+ 623              	 .cfi_offset 7,-8
+ 624              	 .cfi_offset 14,-4
+ 625 0002 A2B0     	 sub sp,sp,#136
+ 626              	.LCFI16:
+ 627              	 .cfi_def_cfa_offset 144
+ 628 0004 02AF     	 add r7,sp,#8
+ 629              	.LCFI17:
+ 630              	 .cfi_def_cfa 7,136
+ 631 0006 F860     	 str r0,[r7,#12]
+ 632 0008 B960     	 str r1,[r7,#8]
+ 633 000a 7A60     	 str r2,[r7,#4]
+ 323:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   char c;
+ 324:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   SEGGER_RTT_PRINTF_DESC BufferDesc;
+ 325:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   int v;
+ 326:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned NumDigits;
+ 327:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned FormatFlags;
+ 328:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   unsigned FieldWidth;
+ 329:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   char acBuffer[SEGGER_RTT_PRINTF_BUFFER_SIZE];
+ 330:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 331:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   BufferDesc.pBuffer        = acBuffer;
+ 634              	 .loc 1 331 0
+ 635 000c 07F11003 	 add r3,r7,#16
+ 636 0010 3B65     	 str r3,[r7,#80]
+ 332:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   BufferDesc.BufferSize     = SEGGER_RTT_PRINTF_BUFFER_SIZE;
+ 637              	 .loc 1 332 0
+ 638 0012 4023     	 movs r3,#64
+ 639 0014 7B65     	 str r3,[r7,#84]
+ 333:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   BufferDesc.Cnt            = 0u;
+ 640              	 .loc 1 333 0
+ 641 0016 0023     	 movs r3,#0
+ 642 0018 BB65     	 str r3,[r7,#88]
+ 334:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   BufferDesc.RTTBufferIndex = BufferIndex;
+ 643              	 .loc 1 334 0
+ 644 001a FB68     	 ldr r3,[r7,#12]
+ 645 001c 3B66     	 str r3,[r7,#96]
+ 335:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   BufferDesc.ReturnValue    = 0;
+ 646              	 .loc 1 335 0
+ 647 001e 0023     	 movs r3,#0
+ 648 0020 FB65     	 str r3,[r7,#92]
+ 649              	.L75:
+ 336:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 337:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   do {
+ 338:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     c = *sFormat;
+ 650              	 .loc 1 338 0
+ 651 0022 BB68     	 ldr r3,[r7,#8]
+ 652 0024 1B78     	 ldrb r3,[r3]
+ 653 0026 87F87F30 	 strb r3,[r7,#127]
+ 339:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     sFormat++;
+ 654              	 .loc 1 339 0
+ 655 002a BB68     	 ldr r3,[r7,#8]
+ 656 002c 0133     	 adds r3,r3,#1
+ 657 002e BB60     	 str r3,[r7,#8]
+ 340:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if (c == 0u) {
+ 658              	 .loc 1 340 0
+ 659 0030 97F87F30 	 ldrb r3,[r7,#127]
+ 660 0034 002B     	 cmp r3,#0
+ 661 0036 00D1     	 bne .L42
+ 341:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       break;
+ 662              	 .loc 1 341 0
+ 663 0038 65E1     	 b .L43
+ 664              	.L42:
+ 342:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 343:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if (c == '%') {
+ 665              	 .loc 1 343 0
+ 666 003a 97F87F30 	 ldrb r3,[r7,#127]
+ 667 003e 252B     	 cmp r3,#37
+ 668 0040 40F05581 	 bne .L44
+ 344:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 345:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       // Filter out flags
+ 346:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 347:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       FormatFlags = 0u;
+ 669              	 .loc 1 347 0
+ 670 0044 0023     	 movs r3,#0
+ 671 0046 3B67     	 str r3,[r7,#112]
+ 348:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       v = 1;
+ 672              	 .loc 1 348 0
+ 673 0048 0123     	 movs r3,#1
+ 674 004a BB67     	 str r3,[r7,#120]
+ 675              	.L52:
+ 349:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       do {
+ 350:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         c = *sFormat;
+ 676              	 .loc 1 350 0
+ 677 004c BB68     	 ldr r3,[r7,#8]
+ 678 004e 1B78     	 ldrb r3,[r3]
+ 679 0050 87F87F30 	 strb r3,[r7,#127]
+ 351:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         switch (c) {
+ 680              	 .loc 1 351 0
+ 681 0054 97F87F30 	 ldrb r3,[r7,#127]
+ 682 0058 233B     	 subs r3,r3,#35
+ 683 005a 0D2B     	 cmp r3,#13
+ 684 005c 3ED8     	 bhi .L45
+ 685 005e 01A2     	 adr r2,.L47
+ 686 0060 52F823F0 	 ldr pc,[r2,r3,lsl#2]
+ 687              	 .p2align 2
+ 688              	.L47:
+ 689 0064 CD000000 	 .word .L46+1
+ 690 0068 DD000000 	 .word .L45+1
+ 691 006c DD000000 	 .word .L45+1
+ 692 0070 DD000000 	 .word .L45+1
+ 693 0074 DD000000 	 .word .L45+1
+ 694 0078 DD000000 	 .word .L45+1
+ 695 007c DD000000 	 .word .L45+1
+ 696 0080 DD000000 	 .word .L45+1
+ 697 0084 BD000000 	 .word .L48+1
+ 698 0088 DD000000 	 .word .L45+1
+ 699 008c 9D000000 	 .word .L49+1
+ 700 0090 DD000000 	 .word .L45+1
+ 701 0094 DD000000 	 .word .L45+1
+ 702 0098 AD000000 	 .word .L50+1
+ 703              	 .p2align 1
+ 704              	.L49:
+ 352:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         case '-': FormatFlags |= FORMAT_FLAG_LEFT_JUSTIFY; sFormat++; break;
+ 705              	 .loc 1 352 0
+ 706 009c 3B6F     	 ldr r3,[r7,#112]
+ 707 009e 43F00103 	 orr r3,r3,#1
+ 708 00a2 3B67     	 str r3,[r7,#112]
+ 709 00a4 BB68     	 ldr r3,[r7,#8]
+ 710 00a6 0133     	 adds r3,r3,#1
+ 711 00a8 BB60     	 str r3,[r7,#8]
+ 712 00aa 1AE0     	 b .L51
+ 713              	.L50:
+ 353:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         case '0': FormatFlags |= FORMAT_FLAG_PAD_ZERO;     sFormat++; break;
+ 714              	 .loc 1 353 0
+ 715 00ac 3B6F     	 ldr r3,[r7,#112]
+ 716 00ae 43F00203 	 orr r3,r3,#2
+ 717 00b2 3B67     	 str r3,[r7,#112]
+ 718 00b4 BB68     	 ldr r3,[r7,#8]
+ 719 00b6 0133     	 adds r3,r3,#1
+ 720 00b8 BB60     	 str r3,[r7,#8]
+ 721 00ba 12E0     	 b .L51
+ 722              	.L48:
+ 354:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         case '+': FormatFlags |= FORMAT_FLAG_PRINT_SIGN;   sFormat++; break;
+ 723              	 .loc 1 354 0
+ 724 00bc 3B6F     	 ldr r3,[r7,#112]
+ 725 00be 43F00403 	 orr r3,r3,#4
+ 726 00c2 3B67     	 str r3,[r7,#112]
+ 727 00c4 BB68     	 ldr r3,[r7,#8]
+ 728 00c6 0133     	 adds r3,r3,#1
+ 729 00c8 BB60     	 str r3,[r7,#8]
+ 730 00ca 0AE0     	 b .L51
+ 731              	.L46:
+ 355:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         case '#': FormatFlags |= FORMAT_FLAG_ALTERNATE;    sFormat++; break;
+ 732              	 .loc 1 355 0
+ 733 00cc 3B6F     	 ldr r3,[r7,#112]
+ 734 00ce 43F00803 	 orr r3,r3,#8
+ 735 00d2 3B67     	 str r3,[r7,#112]
+ 736 00d4 BB68     	 ldr r3,[r7,#8]
+ 737 00d6 0133     	 adds r3,r3,#1
+ 738 00d8 BB60     	 str r3,[r7,#8]
+ 739 00da 02E0     	 b .L51
+ 740              	.L45:
+ 356:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         default:  v = 0; break;
+ 741              	 .loc 1 356 0
+ 742 00dc 0023     	 movs r3,#0
+ 743 00de BB67     	 str r3,[r7,#120]
+ 744 00e0 00BF     	 nop
+ 745              	.L51:
+ 357:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 358:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       } while (v);
+ 746              	 .loc 1 358 0
+ 747 00e2 BB6F     	 ldr r3,[r7,#120]
+ 748 00e4 002B     	 cmp r3,#0
+ 749 00e6 B1D1     	 bne .L52
+ 359:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 360:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       // filter out field with
+ 361:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 362:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       FieldWidth = 0u;
+ 750              	 .loc 1 362 0
+ 751 00e8 0023     	 movs r3,#0
+ 752 00ea FB66     	 str r3,[r7,#108]
+ 753              	.L54:
+ 363:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       do {
+ 364:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         c = *sFormat;
+ 754              	 .loc 1 364 0
+ 755 00ec BB68     	 ldr r3,[r7,#8]
+ 756 00ee 1B78     	 ldrb r3,[r3]
+ 757 00f0 87F87F30 	 strb r3,[r7,#127]
+ 365:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         if ((c < '0') || (c > '9')) {
+ 758              	 .loc 1 365 0
+ 759 00f4 97F87F30 	 ldrb r3,[r7,#127]
+ 760 00f8 2F2B     	 cmp r3,#47
+ 761 00fa 12D9     	 bls .L53
+ 762              	 .loc 1 365 0 is_stmt 0 discriminator 1
+ 763 00fc 97F87F30 	 ldrb r3,[r7,#127]
+ 764 0100 392B     	 cmp r3,#57
+ 765 0102 0ED8     	 bhi .L53
+ 366:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           break;
+ 367:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 368:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         sFormat++;
+ 766              	 .loc 1 368 0 is_stmt 1
+ 767 0104 BB68     	 ldr r3,[r7,#8]
+ 768 0106 0133     	 adds r3,r3,#1
+ 769 0108 BB60     	 str r3,[r7,#8]
+ 369:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         FieldWidth = (FieldWidth * 10u) + ((unsigned)c - '0');
+ 770              	 .loc 1 369 0
+ 771 010a FA6E     	 ldr r2,[r7,#108]
+ 772 010c 1346     	 mov r3,r2
+ 773 010e 9B00     	 lsls r3,r3,#2
+ 774 0110 1344     	 add r3,r3,r2
+ 775 0112 5B00     	 lsls r3,r3,#1
+ 776 0114 1A46     	 mov r2,r3
+ 777 0116 97F87F30 	 ldrb r3,[r7,#127]
+ 778 011a 1344     	 add r3,r3,r2
+ 779 011c 303B     	 subs r3,r3,#48
+ 780 011e FB66     	 str r3,[r7,#108]
+ 370:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       } while (1);
+ 781              	 .loc 1 370 0
+ 782 0120 E4E7     	 b .L54
+ 783              	.L53:
+ 371:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 372:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 373:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       // Filter out precision (number of digits to display)
+ 374:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 375:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       NumDigits = 0u;
+ 784              	 .loc 1 375 0
+ 785 0122 0023     	 movs r3,#0
+ 786 0124 7B67     	 str r3,[r7,#116]
+ 376:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       c = *sFormat;
+ 787              	 .loc 1 376 0
+ 788 0126 BB68     	 ldr r3,[r7,#8]
+ 789 0128 1B78     	 ldrb r3,[r3]
+ 790 012a 87F87F30 	 strb r3,[r7,#127]
+ 377:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       if (c == '.') {
+ 791              	 .loc 1 377 0
+ 792 012e 97F87F30 	 ldrb r3,[r7,#127]
+ 793 0132 2E2B     	 cmp r3,#46
+ 794 0134 1DD1     	 bne .L55
+ 378:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         sFormat++;
+ 795              	 .loc 1 378 0
+ 796 0136 BB68     	 ldr r3,[r7,#8]
+ 797 0138 0133     	 adds r3,r3,#1
+ 798 013a BB60     	 str r3,[r7,#8]
+ 799              	.L56:
+ 379:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         do {
+ 380:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           c = *sFormat;
+ 800              	 .loc 1 380 0
+ 801 013c BB68     	 ldr r3,[r7,#8]
+ 802 013e 1B78     	 ldrb r3,[r3]
+ 803 0140 87F87F30 	 strb r3,[r7,#127]
+ 381:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           if ((c < '0') || (c > '9')) {
+ 804              	 .loc 1 381 0
+ 805 0144 97F87F30 	 ldrb r3,[r7,#127]
+ 806 0148 2F2B     	 cmp r3,#47
+ 807 014a 12D9     	 bls .L55
+ 808              	 .loc 1 381 0 is_stmt 0 discriminator 1
+ 809 014c 97F87F30 	 ldrb r3,[r7,#127]
+ 810 0150 392B     	 cmp r3,#57
+ 811 0152 0ED8     	 bhi .L55
+ 382:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             break;
+ 383:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           }
+ 384:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           sFormat++;
+ 812              	 .loc 1 384 0 is_stmt 1
+ 813 0154 BB68     	 ldr r3,[r7,#8]
+ 814 0156 0133     	 adds r3,r3,#1
+ 815 0158 BB60     	 str r3,[r7,#8]
+ 385:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           NumDigits = NumDigits * 10u + ((unsigned)c - '0');
+ 816              	 .loc 1 385 0
+ 817 015a 7A6F     	 ldr r2,[r7,#116]
+ 818 015c 1346     	 mov r3,r2
+ 819 015e 9B00     	 lsls r3,r3,#2
+ 820 0160 1344     	 add r3,r3,r2
+ 821 0162 5B00     	 lsls r3,r3,#1
+ 822 0164 1A46     	 mov r2,r3
+ 823 0166 97F87F30 	 ldrb r3,[r7,#127]
+ 824 016a 1344     	 add r3,r3,r2
+ 825 016c 303B     	 subs r3,r3,#48
+ 826 016e 7B67     	 str r3,[r7,#116]
+ 386:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         } while (1);
+ 827              	 .loc 1 386 0
+ 828 0170 E4E7     	 b .L56
+ 829              	.L55:
+ 387:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 388:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 389:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       // Filter out length modifier
+ 390:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 391:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       c = *sFormat;
+ 830              	 .loc 1 391 0
+ 831 0172 BB68     	 ldr r3,[r7,#8]
+ 832 0174 1B78     	 ldrb r3,[r3]
+ 833 0176 87F87F30 	 strb r3,[r7,#127]
+ 834              	.L59:
+ 392:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       do {
+ 393:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         if ((c == 'l') || (c == 'h')) {
+ 835              	 .loc 1 393 0
+ 836 017a 97F87F30 	 ldrb r3,[r7,#127]
+ 837 017e 6C2B     	 cmp r3,#108
+ 838 0180 03D0     	 beq .L57
+ 839              	 .loc 1 393 0 is_stmt 0 discriminator 1
+ 840 0182 97F87F30 	 ldrb r3,[r7,#127]
+ 841 0186 682B     	 cmp r3,#104
+ 842 0188 07D1     	 bne .L58
+ 843              	.L57:
+ 394:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           sFormat++;
+ 844              	 .loc 1 394 0 is_stmt 1
+ 845 018a BB68     	 ldr r3,[r7,#8]
+ 846 018c 0133     	 adds r3,r3,#1
+ 847 018e BB60     	 str r3,[r7,#8]
+ 395:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           c = *sFormat;
+ 848              	 .loc 1 395 0
+ 849 0190 BB68     	 ldr r3,[r7,#8]
+ 850 0192 1B78     	 ldrb r3,[r3]
+ 851 0194 87F87F30 	 strb r3,[r7,#127]
+ 396:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         } else {
+ 397:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           break;
+ 398:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 399:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       } while (1);
+ 852              	 .loc 1 399 0
+ 853 0198 EFE7     	 b .L59
+ 854              	.L58:
+ 400:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 401:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       // Handle specifiers
+ 402:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       //
+ 403:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       switch (c) {
+ 855              	 .loc 1 403 0
+ 856 019a 97F87F30 	 ldrb r3,[r7,#127]
+ 857 019e 642B     	 cmp r3,#100
+ 858 01a0 28D0     	 beq .L61
+ 859 01a2 642B     	 cmp r3,#100
+ 860 01a4 07DC     	 bgt .L62
+ 861 01a6 582B     	 cmp r3,#88
+ 862 01a8 4DD0     	 beq .L63
+ 863 01aa 632B     	 cmp r3,#99
+ 864 01ac 0FD0     	 beq .L64
+ 865 01ae 252B     	 cmp r3,#37
+ 866 01b0 00F09280 	 beq .L65
+ 404:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'c': {
+ 405:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         char c0;
+ 406:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         v = va_arg(*pParamList, int);
+ 407:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         c0 = (char)v;
+ 408:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _StoreChar(&BufferDesc, c0);
+ 409:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 410:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 411:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'd':
+ 412:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         v = va_arg(*pParamList, int);
+ 413:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintInt(&BufferDesc, v, 10u, NumDigits, FieldWidth, FormatFlags);
+ 414:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 415:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'u':
+ 416:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         v = va_arg(*pParamList, int);
+ 417:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintUnsigned(&BufferDesc, (unsigned)v, 10u, NumDigits, FieldWidth, FormatFlags);
+ 418:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 419:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'x':
+ 420:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'X':
+ 421:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         v = va_arg(*pParamList, int);
+ 422:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintUnsigned(&BufferDesc, (unsigned)v, 16u, NumDigits, FieldWidth, FormatFlags);
+ 423:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 424:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 's':
+ 425:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         {
+ 426:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           const char * s = va_arg(*pParamList, const char *);
+ 427:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           do {
+ 428:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             c = *s;
+ 429:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             s++;
+ 430:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             if (c == '\0') {
+ 431:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****               break;
+ 432:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             }
+ 433:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****            _StoreChar(&BufferDesc, c);
+ 434:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           } while (BufferDesc.ReturnValue >= 0);
+ 435:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 436:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 437:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'p':
+ 438:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         v = va_arg(*pParamList, int);
+ 439:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintUnsigned(&BufferDesc, (unsigned)v, 16u, 8u, 8u, 0u);
+ 440:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 441:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case '%':
+ 442:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _StoreChar(&BufferDesc, '%');
+ 443:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 444:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       default:
+ 445:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 867              	 .loc 1 445 0
+ 868 01b4 97E0     	 b .L70
+ 869              	.L62:
+ 403:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'c': {
+ 870              	 .loc 1 403 0
+ 871 01b6 732B     	 cmp r3,#115
+ 872 01b8 5AD0     	 beq .L66
+ 873 01ba 732B     	 cmp r3,#115
+ 874 01bc 02DC     	 bgt .L67
+ 875 01be 702B     	 cmp r3,#112
+ 876 01c0 75D0     	 beq .L68
+ 877              	 .loc 1 445 0
+ 878 01c2 90E0     	 b .L70
+ 879              	.L67:
+ 403:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'c': {
+ 880              	 .loc 1 403 0
+ 881 01c4 752B     	 cmp r3,#117
+ 882 01c6 29D0     	 beq .L69
+ 883 01c8 782B     	 cmp r3,#120
+ 884 01ca 3CD0     	 beq .L63
+ 885              	 .loc 1 445 0
+ 886 01cc 8BE0     	 b .L70
+ 887              	.L64:
+ 888              	.LBB2:
+ 406:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         c0 = (char)v;
+ 889              	 .loc 1 406 0
+ 890 01ce 7B68     	 ldr r3,[r7,#4]
+ 891 01d0 1B68     	 ldr r3,[r3]
+ 892 01d2 191D     	 adds r1,r3,#4
+ 893 01d4 7A68     	 ldr r2,[r7,#4]
+ 894 01d6 1160     	 str r1,[r2]
+ 895 01d8 1B68     	 ldr r3,[r3]
+ 896 01da BB67     	 str r3,[r7,#120]
+ 407:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _StoreChar(&BufferDesc, c0);
+ 897              	 .loc 1 407 0
+ 898 01dc BB6F     	 ldr r3,[r7,#120]
+ 899 01de 87F86730 	 strb r3,[r7,#103]
+ 408:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 900              	 .loc 1 408 0
+ 901 01e2 07F15002 	 add r2,r7,#80
+ 902 01e6 97F86730 	 ldrb r3,[r7,#103]
+ 903 01ea 1046     	 mov r0,r2
+ 904 01ec 1946     	 mov r1,r3
+ 905 01ee FFF7FEFF 	 bl _StoreChar
+ 409:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 906              	 .loc 1 409 0
+ 907 01f2 78E0     	 b .L70
+ 908              	.L61:
+ 909              	.LBE2:
+ 412:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintInt(&BufferDesc, v, 10u, NumDigits, FieldWidth, FormatFlags);
+ 910              	 .loc 1 412 0
+ 911 01f4 7B68     	 ldr r3,[r7,#4]
+ 912 01f6 1B68     	 ldr r3,[r3]
+ 913 01f8 191D     	 adds r1,r3,#4
+ 914 01fa 7A68     	 ldr r2,[r7,#4]
+ 915 01fc 1160     	 str r1,[r2]
+ 916 01fe 1B68     	 ldr r3,[r3]
+ 917 0200 BB67     	 str r3,[r7,#120]
+ 413:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 918              	 .loc 1 413 0
+ 919 0202 07F15002 	 add r2,r7,#80
+ 920 0206 FB6E     	 ldr r3,[r7,#108]
+ 921 0208 0093     	 str r3,[sp]
+ 922 020a 3B6F     	 ldr r3,[r7,#112]
+ 923 020c 0193     	 str r3,[sp,#4]
+ 924 020e 1046     	 mov r0,r2
+ 925 0210 B96F     	 ldr r1,[r7,#120]
+ 926 0212 0A22     	 movs r2,#10
+ 927 0214 7B6F     	 ldr r3,[r7,#116]
+ 928 0216 FFF7FEFF 	 bl _PrintInt
+ 414:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'u':
+ 929              	 .loc 1 414 0
+ 930 021a 64E0     	 b .L70
+ 931              	.L69:
+ 416:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintUnsigned(&BufferDesc, (unsigned)v, 10u, NumDigits, FieldWidth, FormatFlags);
+ 932              	 .loc 1 416 0
+ 933 021c 7B68     	 ldr r3,[r7,#4]
+ 934 021e 1B68     	 ldr r3,[r3]
+ 935 0220 191D     	 adds r1,r3,#4
+ 936 0222 7A68     	 ldr r2,[r7,#4]
+ 937 0224 1160     	 str r1,[r2]
+ 938 0226 1B68     	 ldr r3,[r3]
+ 939 0228 BB67     	 str r3,[r7,#120]
+ 417:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 940              	 .loc 1 417 0
+ 941 022a BA6F     	 ldr r2,[r7,#120]
+ 942 022c 07F15001 	 add r1,r7,#80
+ 943 0230 FB6E     	 ldr r3,[r7,#108]
+ 944 0232 0093     	 str r3,[sp]
+ 945 0234 3B6F     	 ldr r3,[r7,#112]
+ 946 0236 0193     	 str r3,[sp,#4]
+ 947 0238 0846     	 mov r0,r1
+ 948 023a 1146     	 mov r1,r2
+ 949 023c 0A22     	 movs r2,#10
+ 950 023e 7B6F     	 ldr r3,[r7,#116]
+ 951 0240 FFF7FEFF 	 bl _PrintUnsigned
+ 418:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'x':
+ 952              	 .loc 1 418 0
+ 953 0244 4FE0     	 b .L70
+ 954              	.L63:
+ 421:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintUnsigned(&BufferDesc, (unsigned)v, 16u, NumDigits, FieldWidth, FormatFlags);
+ 955              	 .loc 1 421 0
+ 956 0246 7B68     	 ldr r3,[r7,#4]
+ 957 0248 1B68     	 ldr r3,[r3]
+ 958 024a 191D     	 adds r1,r3,#4
+ 959 024c 7A68     	 ldr r2,[r7,#4]
+ 960 024e 1160     	 str r1,[r2]
+ 961 0250 1B68     	 ldr r3,[r3]
+ 962 0252 BB67     	 str r3,[r7,#120]
+ 422:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 963              	 .loc 1 422 0
+ 964 0254 BA6F     	 ldr r2,[r7,#120]
+ 965 0256 07F15001 	 add r1,r7,#80
+ 966 025a FB6E     	 ldr r3,[r7,#108]
+ 967 025c 0093     	 str r3,[sp]
+ 968 025e 3B6F     	 ldr r3,[r7,#112]
+ 969 0260 0193     	 str r3,[sp,#4]
+ 970 0262 0846     	 mov r0,r1
+ 971 0264 1146     	 mov r1,r2
+ 972 0266 1022     	 movs r2,#16
+ 973 0268 7B6F     	 ldr r3,[r7,#116]
+ 974 026a FFF7FEFF 	 bl _PrintUnsigned
+ 423:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 's':
+ 975              	 .loc 1 423 0
+ 976 026e 3AE0     	 b .L70
+ 977              	.L66:
+ 978              	.LBB3:
+ 426:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           do {
+ 979              	 .loc 1 426 0
+ 980 0270 7B68     	 ldr r3,[r7,#4]
+ 981 0272 1B68     	 ldr r3,[r3]
+ 982 0274 191D     	 adds r1,r3,#4
+ 983 0276 7A68     	 ldr r2,[r7,#4]
+ 984 0278 1160     	 str r1,[r2]
+ 985 027a 1B68     	 ldr r3,[r3]
+ 986 027c BB66     	 str r3,[r7,#104]
+ 987              	.L73:
+ 428:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             s++;
+ 988              	 .loc 1 428 0
+ 989 027e BB6E     	 ldr r3,[r7,#104]
+ 990 0280 1B78     	 ldrb r3,[r3]
+ 991 0282 87F87F30 	 strb r3,[r7,#127]
+ 429:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             if (c == '\0') {
+ 992              	 .loc 1 429 0
+ 993 0286 BB6E     	 ldr r3,[r7,#104]
+ 994 0288 0133     	 adds r3,r3,#1
+ 995 028a BB66     	 str r3,[r7,#104]
+ 430:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****               break;
+ 996              	 .loc 1 430 0
+ 997 028c 97F87F30 	 ldrb r3,[r7,#127]
+ 998 0290 002B     	 cmp r3,#0
+ 999 0292 00D1     	 bne .L71
+ 431:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****             }
+ 1000              	 .loc 1 431 0
+ 1001 0294 0AE0     	 b .L72
+ 1002              	.L71:
+ 433:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****           } while (BufferDesc.ReturnValue >= 0);
+ 1003              	 .loc 1 433 0
+ 1004 0296 07F15002 	 add r2,r7,#80
+ 1005 029a 97F87F30 	 ldrb r3,[r7,#127]
+ 1006 029e 1046     	 mov r0,r2
+ 1007 02a0 1946     	 mov r1,r3
+ 1008 02a2 FFF7FEFF 	 bl _StoreChar
+ 434:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         }
+ 1009              	 .loc 1 434 0
+ 1010 02a6 FB6D     	 ldr r3,[r7,#92]
+ 1011 02a8 002B     	 cmp r3,#0
+ 1012 02aa E8DA     	 bge .L73
+ 1013              	.L72:
+ 1014              	.LBE3:
+ 436:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case 'p':
+ 1015              	 .loc 1 436 0 discriminator 1
+ 1016 02ac 1BE0     	 b .L70
+ 1017              	.L68:
+ 438:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         _PrintUnsigned(&BufferDesc, (unsigned)v, 16u, 8u, 8u, 0u);
+ 1018              	 .loc 1 438 0
+ 1019 02ae 7B68     	 ldr r3,[r7,#4]
+ 1020 02b0 1B68     	 ldr r3,[r3]
+ 1021 02b2 191D     	 adds r1,r3,#4
+ 1022 02b4 7A68     	 ldr r2,[r7,#4]
+ 1023 02b6 1160     	 str r1,[r2]
+ 1024 02b8 1B68     	 ldr r3,[r3]
+ 1025 02ba BB67     	 str r3,[r7,#120]
+ 439:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 1026              	 .loc 1 439 0
+ 1027 02bc BA6F     	 ldr r2,[r7,#120]
+ 1028 02be 07F15001 	 add r1,r7,#80
+ 1029 02c2 0823     	 movs r3,#8
+ 1030 02c4 0093     	 str r3,[sp]
+ 1031 02c6 0023     	 movs r3,#0
+ 1032 02c8 0193     	 str r3,[sp,#4]
+ 1033 02ca 0846     	 mov r0,r1
+ 1034 02cc 1146     	 mov r1,r2
+ 1035 02ce 1022     	 movs r2,#16
+ 1036 02d0 0823     	 movs r3,#8
+ 1037 02d2 FFF7FEFF 	 bl _PrintUnsigned
+ 440:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       case '%':
+ 1038              	 .loc 1 440 0
+ 1039 02d6 06E0     	 b .L70
+ 1040              	.L65:
+ 442:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****         break;
+ 1041              	 .loc 1 442 0
+ 1042 02d8 07F15003 	 add r3,r7,#80
+ 1043 02dc 1846     	 mov r0,r3
+ 1044 02de 2521     	 movs r1,#37
+ 1045 02e0 FFF7FEFF 	 bl _StoreChar
+ 443:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       default:
+ 1046              	 .loc 1 443 0
+ 1047 02e4 00BF     	 nop
+ 1048              	.L70:
+ 446:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       }
+ 447:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       sFormat++;
+ 1049              	 .loc 1 447 0
+ 1050 02e6 BB68     	 ldr r3,[r7,#8]
+ 1051 02e8 0133     	 adds r3,r3,#1
+ 1052 02ea BB60     	 str r3,[r7,#8]
+ 1053 02ec 07E0     	 b .L74
+ 1054              	.L44:
+ 448:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     } else {
+ 449:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       _StoreChar(&BufferDesc, c);
+ 1055              	 .loc 1 449 0
+ 1056 02ee 07F15002 	 add r2,r7,#80
+ 1057 02f2 97F87F30 	 ldrb r3,[r7,#127]
+ 1058 02f6 1046     	 mov r0,r2
+ 1059 02f8 1946     	 mov r1,r3
+ 1060 02fa FFF7FEFF 	 bl _StoreChar
+ 1061              	.L74:
+ 450:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 451:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   } while (BufferDesc.ReturnValue >= 0);
+ 1062              	 .loc 1 451 0
+ 1063 02fe FB6D     	 ldr r3,[r7,#92]
+ 1064 0300 002B     	 cmp r3,#0
+ 1065 0302 BFF68EAE 	 bge .L75
+ 1066              	.L43:
+ 452:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 453:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   if (BufferDesc.ReturnValue > 0) {
+ 1067              	 .loc 1 453 0
+ 1068 0306 FB6D     	 ldr r3,[r7,#92]
+ 1069 0308 002B     	 cmp r3,#0
+ 1070 030a 0EDD     	 ble .L76
+ 454:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     //
+ 455:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     // Write remaining data, if any
+ 456:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     //
+ 457:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     if (BufferDesc.Cnt != 0u) {
+ 1071              	 .loc 1 457 0
+ 1072 030c BB6D     	 ldr r3,[r7,#88]
+ 1073 030e 002B     	 cmp r3,#0
+ 1074 0310 07D0     	 beq .L77
+ 458:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****       SEGGER_RTT_Write(BufferIndex, acBuffer, BufferDesc.Cnt);
+ 1075              	 .loc 1 458 0
+ 1076 0312 BB6D     	 ldr r3,[r7,#88]
+ 1077 0314 07F11002 	 add r2,r7,#16
+ 1078 0318 F868     	 ldr r0,[r7,#12]
+ 1079 031a 1146     	 mov r1,r2
+ 1080 031c 1A46     	 mov r2,r3
+ 1081 031e FFF7FEFF 	 bl SEGGER_RTT_Write
+ 1082              	.L77:
+ 459:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     }
+ 460:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****     BufferDesc.ReturnValue += (int)BufferDesc.Cnt;
+ 1083              	 .loc 1 460 0
+ 1084 0322 FB6D     	 ldr r3,[r7,#92]
+ 1085 0324 BA6D     	 ldr r2,[r7,#88]
+ 1086 0326 1344     	 add r3,r3,r2
+ 1087 0328 FB65     	 str r3,[r7,#92]
+ 1088              	.L76:
+ 461:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   }
+ 462:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   return BufferDesc.ReturnValue;
+ 1089              	 .loc 1 462 0
+ 1090 032a FB6D     	 ldr r3,[r7,#92]
+ 463:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** }
+ 1091              	 .loc 1 463 0
+ 1092 032c 1846     	 mov r0,r3
+ 1093 032e 8037     	 adds r7,r7,#128
+ 1094              	.LCFI18:
+ 1095              	 .cfi_def_cfa_offset 8
+ 1096 0330 BD46     	 mov sp,r7
+ 1097              	.LCFI19:
+ 1098              	 .cfi_def_cfa_register 13
+ 1099              	 
+ 1100 0332 80BD     	 pop {r7,pc}
+ 1101              	 .cfi_endproc
+ 1102              	.LFE3:
+ 1104              	 .section .text.SEGGER_RTT_printf,"ax",%progbits
+ 1105              	 .align 2
+ 1106              	 .global SEGGER_RTT_printf
+ 1107              	 .thumb
+ 1108              	 .thumb_func
+ 1110              	SEGGER_RTT_printf:
+ 1111              	.LFB4:
+ 464:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 465:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** /*********************************************************************
+ 466:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 467:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *       SEGGER_RTT_printf
+ 468:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 469:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *  Function description
+ 470:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    Stores a formatted string in SEGGER RTT control block.
+ 471:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    This data is read by the host.
+ 472:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 473:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *  Parameters
+ 474:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    BufferIndex  Index of "Up"-buffer to be used. (e.g. 0 for "Terminal")
+ 475:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    sFormat      Pointer to format string, followed by the arguments for conversion
+ 476:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 477:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *  Return values
+ 478:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    >= 0:  Number of bytes which have been stored in the "Up"-buffer.
+ 479:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *     < 0:  Error
+ 480:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *
+ 481:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *  Notes
+ 482:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    (1) Conversion specifications have following syntax:
+ 483:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          %[flags][FieldWidth][.Precision]ConversionSpecifier
+ 484:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *    (2) Supported flags:
+ 485:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          -: Left justify within the field width
+ 486:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          +: Always print sign extension for signed conversions
+ 487:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          0: Pad with 0 instead of spaces. Ignored when using '-'-flag or precision
+ 488:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *        Supported conversion specifiers:
+ 489:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          c: Print the argument as one char
+ 490:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          d: Print the argument as a signed integer
+ 491:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          u: Print the argument as an unsigned integer
+ 492:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          x: Print the argument as an hexadecimal integer
+ 493:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          s: Print the string pointed to by the argument
+ 494:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** *          p: Print the argument as an 8-digit hexadecimal integer. (Argument shall be a pointer to
+ 495:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** */
+ 496:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** int SEGGER_RTT_printf(unsigned BufferIndex, const char * sFormat, ...) {
+ 1112              	 .loc 1 496 0
+ 1113              	 .cfi_startproc
+ 1114              	 
+ 1115              	 
+ 1116 0000 0EB4     	 push {r1,r2,r3}
+ 1117              	.LCFI20:
+ 1118              	 .cfi_def_cfa_offset 12
+ 1119              	 .cfi_offset 1,-12
+ 1120              	 .cfi_offset 2,-8
+ 1121              	 .cfi_offset 3,-4
+ 1122 0002 80B5     	 push {r7,lr}
+ 1123              	.LCFI21:
+ 1124              	 .cfi_def_cfa_offset 20
+ 1125              	 .cfi_offset 7,-20
+ 1126              	 .cfi_offset 14,-16
+ 1127 0004 85B0     	 sub sp,sp,#20
+ 1128              	.LCFI22:
+ 1129              	 .cfi_def_cfa_offset 40
+ 1130 0006 00AF     	 add r7,sp,#0
+ 1131              	.LCFI23:
+ 1132              	 .cfi_def_cfa_register 7
+ 1133 0008 7860     	 str r0,[r7,#4]
+ 497:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   int r;
+ 498:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   va_list ParamList;
+ 499:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** 
+ 500:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   va_start(ParamList, sFormat);
+ 1134              	 .loc 1 500 0
+ 1135 000a 07F12003 	 add r3,r7,#32
+ 1136 000e BB60     	 str r3,[r7,#8]
+ 501:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   r = SEGGER_RTT_vprintf(BufferIndex, sFormat, &ParamList);
+ 1137              	 .loc 1 501 0
+ 1138 0010 07F10803 	 add r3,r7,#8
+ 1139 0014 7868     	 ldr r0,[r7,#4]
+ 1140 0016 F969     	 ldr r1,[r7,#28]
+ 1141 0018 1A46     	 mov r2,r3
+ 1142 001a FFF7FEFF 	 bl SEGGER_RTT_vprintf
+ 1143 001e F860     	 str r0,[r7,#12]
+ 502:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   va_end(ParamList);
+ 503:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c ****   return r;
+ 1144              	 .loc 1 503 0
+ 1145 0020 FB68     	 ldr r3,[r7,#12]
+ 504:../Dave/Generated/SEGGER_RTT/SEGGER_RTT_printf.c **** }
+ 1146              	 .loc 1 504 0
+ 1147 0022 1846     	 mov r0,r3
+ 1148 0024 1437     	 adds r7,r7,#20
+ 1149              	.LCFI24:
+ 1150              	 .cfi_def_cfa_offset 20
+ 1151 0026 BD46     	 mov sp,r7
+ 1152              	.LCFI25:
+ 1153              	 .cfi_def_cfa_register 13
+ 1154              	 
+ 1155 0028 BDE88040 	 pop {r7,lr}
+ 1156              	.LCFI26:
+ 1157              	 .cfi_restore 14
+ 1158              	 .cfi_restore 7
+ 1159              	 .cfi_def_cfa_offset 12
+ 1160 002c 03B0     	 add sp,sp,#12
+ 1161              	.LCFI27:
+ 1162              	 .cfi_restore 3
+ 1163              	 .cfi_restore 2
+ 1164              	 .cfi_restore 1
+ 1165              	 .cfi_def_cfa_offset 0
+ 1166 002e 7047     	 bx lr
+ 1167              	 .cfi_endproc
+ 1168              	.LFE4:
+ 1170              	 .section .rodata._aV2C.4818,"a",%progbits
+ 1171              	 .align 2
+ 1174              	_aV2C.4818:
+ 1175 0000 30       	 .byte 48
+ 1176 0001 31       	 .byte 49
+ 1177 0002 32       	 .byte 50
+ 1178 0003 33       	 .byte 51
+ 1179 0004 34       	 .byte 52
+ 1180 0005 35       	 .byte 53
+ 1181 0006 36       	 .byte 54
+ 1182 0007 37       	 .byte 55
+ 1183 0008 38       	 .byte 56
+ 1184 0009 39       	 .byte 57
+ 1185 000a 41       	 .byte 65
+ 1186 000b 42       	 .byte 66
+ 1187 000c 43       	 .byte 67
+ 1188 000d 44       	 .byte 68
+ 1189 000e 45       	 .byte 69
+ 1190 000f 46       	 .byte 70
+ 1191              	 .text
+ 1192              	.Letext0:
+ 1193              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\lib\\gcc\\arm-none-eabi\\4.9.3\\include\\stdarg.h"
+ 1194              	 .file 3 "<built-in>"
+DEFINED SYMBOLS
+                            *ABS*:00000000 SEGGER_RTT_printf.c
+    {standard input}:20     .text._StoreChar:00000000 $t
+    {standard input}:24     .text._StoreChar:00000000 _StoreChar
+    {standard input}:122    .text._PrintUnsigned:00000000 $t
+    {standard input}:126    .text._PrintUnsigned:00000000 _PrintUnsigned
+    {standard input}:365    .text._PrintUnsigned:0000014c $d
+    {standard input}:1174   .rodata._aV2C.4818:00000000 _aV2C.4818
+    {standard input}:370    .text._PrintInt:00000000 $t
+    {standard input}:374    .text._PrintInt:00000000 _PrintInt
+    {standard input}:609    .text.SEGGER_RTT_vprintf:00000000 $t
+    {standard input}:614    .text.SEGGER_RTT_vprintf:00000000 SEGGER_RTT_vprintf
+    {standard input}:689    .text.SEGGER_RTT_vprintf:00000064 $d
+    {standard input}:703    .text.SEGGER_RTT_vprintf:0000009c $t
+    {standard input}:1105   .text.SEGGER_RTT_printf:00000000 $t
+    {standard input}:1110   .text.SEGGER_RTT_printf:00000000 SEGGER_RTT_printf
+    {standard input}:1171   .rodata._aV2C.4818:00000000 $d
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+SEGGER_RTT_Write

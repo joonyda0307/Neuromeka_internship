@@ -1,0 +1,859 @@
+   1              	 .syntax unified
+   2              	 .cpu cortex-m4
+   3              	 .eabi_attribute 27,3
+   4              	 .fpu fpv4-sp-d16
+   5              	 .eabi_attribute 20,1
+   6              	 .eabi_attribute 21,1
+   7              	 .eabi_attribute 23,3
+   8              	 .eabi_attribute 24,1
+   9              	 .eabi_attribute 25,1
+  10              	 .eabi_attribute 26,1
+  11              	 .eabi_attribute 30,6
+  12              	 .eabi_attribute 34,1
+  13              	 .eabi_attribute 18,4
+  14              	 .thumb
+  15              	 .file "foeappl.c"
+  16              	 .text
+  17              	.Ltext0:
+  18              	 .cfi_sections .debug_frame
+  19              	 .comm nFileSize,4,4
+  20              	 .comm nFileWriteOffset,4,4
+  21              	 .comm aFileName,16,4
+  22              	 .comm aFileData,384,4
+  23              	 .global aFirmwareDownloadHeader
+  24              	 .section .rodata.aFirmwareDownloadHeader,"a",%progbits
+  25              	 .align 2
+  28              	aFirmwareDownloadHeader:
+  29 0000 4543     	 .short 17221
+  30 0002 4154     	 .short 21569
+  31 0004 4657     	 .short 22342
+  32 0006 5F5F     	 .short 24415
+  33              	 .section .text.FOE_Read,"ax",%progbits
+  34              	 .align 2
+  35              	 .global FOE_Read
+  36              	 .thumb
+  37              	 .thumb_func
+  39              	FOE_Read:
+  40              	.LFB175:
+  41              	 .file 1 "../SSC/Src/foeappl.c"
+   1:../SSC/Src/foeappl.c **** /**
+   2:../SSC/Src/foeappl.c **** \addtogroup FoE FileTransfer over EtherCAT
+   3:../SSC/Src/foeappl.c **** @{
+   4:../SSC/Src/foeappl.c **** */
+   5:../SSC/Src/foeappl.c **** 
+   6:../SSC/Src/foeappl.c **** /**
+   7:../SSC/Src/foeappl.c **** \file foeappl.c
+   8:../SSC/Src/foeappl.c **** \author EthercatSSC@beckhoff.com
+   9:../SSC/Src/foeappl.c **** \brief Implementation
+  10:../SSC/Src/foeappl.c **** This file contains an example how to use the FoE services
+  11:../SSC/Src/foeappl.c **** 
+  12:../SSC/Src/foeappl.c **** \version 5.11
+  13:../SSC/Src/foeappl.c **** 
+  14:../SSC/Src/foeappl.c **** <br>Changes to version V5.10:<br>
+  15:../SSC/Src/foeappl.c **** V5.11 FOE2: FoE_Read() check File name buffer before store the requested file name, add string term
+  16:../SSC/Src/foeappl.c **** V5.11 TEST5: send a FoE busy on a FoE read request<br>
+  17:../SSC/Src/foeappl.c **** V5.11 TEST9: "add behaviour 0x2020.7 (SDO requests on 0x3006.0 are set to pending until an FoE read
+  18:../SSC/Src/foeappl.c **** <br>Changes to version V5.0:<br>
+  19:../SSC/Src/foeappl.c **** V5.10 FOE2: Update file handling to support File sizes greater than 0x8000 Bytes (change value of "
+  20:../SSC/Src/foeappl.c **** <br>Changes to version V4.20:<br>
+  21:../SSC/Src/foeappl.c **** V5.0 FOE3: Add additional file name copy operation to provide name byte swapping<br>
+  22:../SSC/Src/foeappl.c **** V5.0 FOE5: Add FoE test operation (FOE_SAVE_FILES need to be disabled). On download only the files 
+  23:../SSC/Src/foeappl.c **** V5.0 FOE6: Save file if MBX 16Bit access is enabled<br>
+  24:../SSC/Src/foeappl.c **** <br>Changes to version V4.11:<br>
+  25:../SSC/Src/foeappl.c **** V4.20 FOE 2: Add File store compiler switch<br>
+  26:../SSC/Src/foeappl.c **** V4.20 FOE 1: Removed FILESUPPORT<br>
+  27:../SSC/Src/foeappl.c **** V4.11 FOE 1: nFileWriteOffset is now a 32bit variable to extend the maximum file size<br>
+  28:../SSC/Src/foeappl.c **** <br>Changes to version V3.20:<br>
+  29:../SSC/Src/foeappl.c **** V4.10 FOE 1-14: Filetransfer over FoE: Files can be read and stored to harddisk<br>
+  30:../SSC/Src/foeappl.c ****                       without any filesizelimitation (FILESUPPORT must defined)
+  31:../SSC/Src/foeappl.c **** */
+  32:../SSC/Src/foeappl.c **** 
+  33:../SSC/Src/foeappl.c **** /*-----------------------------------------------------------------------------------------
+  34:../SSC/Src/foeappl.c **** ------
+  35:../SSC/Src/foeappl.c **** ------    Includes
+  36:../SSC/Src/foeappl.c **** ------
+  37:../SSC/Src/foeappl.c **** -----------------------------------------------------------------------------------------*/
+  38:../SSC/Src/foeappl.c **** 
+  39:../SSC/Src/foeappl.c **** #include "ecat_def.h"
+  40:../SSC/Src/foeappl.c **** 
+  41:../SSC/Src/foeappl.c **** 
+  42:../SSC/Src/foeappl.c **** #include "ecatslv.h"
+  43:../SSC/Src/foeappl.c **** 
+  44:../SSC/Src/foeappl.c **** #include "ecatfoe.h"
+  45:../SSC/Src/foeappl.c **** 
+  46:../SSC/Src/foeappl.c **** #define _FOEAPPL_ 1
+  47:../SSC/Src/foeappl.c ****     #include "foeappl.h"
+  48:../SSC/Src/foeappl.c **** #undef _FOEAPPL_
+  49:../SSC/Src/foeappl.c **** #define _FOEAPPL_ 0
+  50:../SSC/Src/foeappl.c **** 
+  51:../SSC/Src/foeappl.c **** #include "bootmode.h"
+  52:../SSC/Src/foeappl.c **** 
+  53:../SSC/Src/foeappl.c **** /*-----------------------------------------------------------------------------------------
+  54:../SSC/Src/foeappl.c **** ------
+  55:../SSC/Src/foeappl.c **** ------    internal Types and Defines
+  56:../SSC/Src/foeappl.c **** ------
+  57:../SSC/Src/foeappl.c **** -----------------------------------------------------------------------------------------*/
+  58:../SSC/Src/foeappl.c **** 
+  59:../SSC/Src/foeappl.c **** #define    MAX_FILE_NAME_SIZE    16
+  60:../SSC/Src/foeappl.c **** 
+  61:../SSC/Src/foeappl.c **** /*-----------------------------------------------------------------------------------------
+  62:../SSC/Src/foeappl.c **** ------
+  63:../SSC/Src/foeappl.c **** ------    Module internal function declarations
+  64:../SSC/Src/foeappl.c **** ------
+  65:../SSC/Src/foeappl.c **** -----------------------------------------------------------------------------------------*/
+  66:../SSC/Src/foeappl.c **** 
+  67:../SSC/Src/foeappl.c **** /*-----------------------------------------------------------------------------------------
+  68:../SSC/Src/foeappl.c **** ------
+  69:../SSC/Src/foeappl.c **** ------    Module internal variable definitions
+  70:../SSC/Src/foeappl.c **** ------
+  71:../SSC/Src/foeappl.c **** -----------------------------------------------------------------------------------------*/
+  72:../SSC/Src/foeappl.c **** UINT32             nFileSize;
+  73:../SSC/Src/foeappl.c **** UINT32             nFileWriteOffset;
+  74:../SSC/Src/foeappl.c **** CHAR             aFileName[MAX_FILE_NAME_SIZE];
+  75:../SSC/Src/foeappl.c **** UINT8 MBXMEM     aFileData[MAX_FILE_SIZE];
+  76:../SSC/Src/foeappl.c **** const UINT16 HUGE aFirmwareDownloadHeader[4] = {0x4345,0x5441,0x5746,0x5F5F}; // "ECATFW__"
+  77:../SSC/Src/foeappl.c **** 
+  78:../SSC/Src/foeappl.c **** /*-----------------------------------------------------------------------------------------
+  79:../SSC/Src/foeappl.c **** ------
+  80:../SSC/Src/foeappl.c **** ------    Functions
+  81:../SSC/Src/foeappl.c **** ------
+  82:../SSC/Src/foeappl.c **** -----------------------------------------------------------------------------------------*/
+  83:../SSC/Src/foeappl.c **** 
+  84:../SSC/Src/foeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+  85:../SSC/Src/foeappl.c **** /**
+  86:../SSC/Src/foeappl.c ****  \param     pName         Pointer to the name of the file
+  87:../SSC/Src/foeappl.c ****  \param     nameSize      Length of the file name
+  88:../SSC/Src/foeappl.c ****  \param     pData         Pointer to the response data
+  89:../SSC/Src/foeappl.c ****  \param     password      Password for the file read
+  90:../SSC/Src/foeappl.c **** 
+  91:../SSC/Src/foeappl.c ****  \return size of the data to be sent, busy or an error code
+  92:../SSC/Src/foeappl.c ****             1..FOE_MAXBUSY-101 (size of data to be sent)
+  93:../SSC/Src/foeappl.c ****             FOE_MAXBUSY-100 (0%)    (busy)
+  94:../SSC/Src/foeappl.c ****             FOE_MAXBUSY (100%) (busy)
+  95:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTDEFINED (error)
+  96:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTFOUND (error)
+  97:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ACCESS    (error)
+  98:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_DISKFULL (error)
+  99:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ILLEGAL (error)
+ 100:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_PACKENO (error)
+ 101:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_EXISTS    (error)
+ 102:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOUSER    (error)
+ 103:../SSC/Src/foeappl.c **** 
+ 104:../SSC/Src/foeappl.c ****  \brief    The function starts a file reading
+ 105:../SSC/Src/foeappl.c **** 
+ 106:../SSC/Src/foeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 107:../SSC/Src/foeappl.c **** 
+ 108:../SSC/Src/foeappl.c **** UINT16 FOE_Read(UINT16 MBXMEM * pName, UINT16 nameSize, UINT16 MBXMEM * pData, UINT32 password)
+ 109:../SSC/Src/foeappl.c **** {
+  42              	 .loc 1 109 0
+  43              	 .cfi_startproc
+  44              	 
+  45              	 
+  46 0000 80B5     	 push {r7,lr}
+  47              	.LCFI0:
+  48              	 .cfi_def_cfa_offset 8
+  49              	 .cfi_offset 7,-8
+  50              	 .cfi_offset 14,-4
+  51 0002 8AB0     	 sub sp,sp,#40
+  52              	.LCFI1:
+  53              	 .cfi_def_cfa_offset 48
+  54 0004 00AF     	 add r7,sp,#0
+  55              	.LCFI2:
+  56              	 .cfi_def_cfa_register 7
+  57 0006 F860     	 str r0,[r7,#12]
+  58 0008 7A60     	 str r2,[r7,#4]
+  59 000a 3B60     	 str r3,[r7]
+  60 000c 0B46     	 mov r3,r1
+  61 000e 7B81     	 strh r3,[r7,#10]
+ 110:../SSC/Src/foeappl.c ****     UINT16 size = 0;
+  62              	 .loc 1 110 0
+  63 0010 0023     	 movs r3,#0
+  64 0012 FB84     	 strh r3,[r7,#38]
+ 111:../SSC/Src/foeappl.c ****     UINT16 i = 0;
+  65              	 .loc 1 111 0
+  66 0014 0023     	 movs r3,#0
+  67 0016 BB84     	 strh r3,[r7,#36]
+ 112:../SSC/Src/foeappl.c **** 
+ 113:../SSC/Src/foeappl.c ****     CHAR aReadFileName[MAX_FILE_NAME_SIZE];
+ 114:../SSC/Src/foeappl.c **** 
+ 115:../SSC/Src/foeappl.c ****     /* ECATCHANGE_START(V5.11) FOE2*/
+ 116:../SSC/Src/foeappl.c ****     if ((nameSize + 1) > MAX_FILE_NAME_SIZE)
+  68              	 .loc 1 116 0
+  69 0018 7B89     	 ldrh r3,[r7,#10]
+  70 001a 0133     	 adds r3,r3,#1
+  71 001c 102B     	 cmp r3,#16
+  72 001e 02DD     	 ble .L2
+ 117:../SSC/Src/foeappl.c ****     {
+ 118:../SSC/Src/foeappl.c ****         return ECAT_FOE_ERRCODE_DISKFULL;
+  73              	 .loc 1 118 0
+  74 0020 48F20303 	 movw r3,#32771
+  75 0024 3DE0     	 b .L9
+  76              	.L2:
+ 119:../SSC/Src/foeappl.c ****     }
+ 120:../SSC/Src/foeappl.c **** 
+ 121:../SSC/Src/foeappl.c ****     /*Read requested file name to endianess conversion if required*/
+ 122:../SSC/Src/foeappl.c ****     MBXSTRCPY(aReadFileName, pName, nameSize);
+  77              	 .loc 1 122 0
+  78 0026 7B89     	 ldrh r3,[r7,#10]
+  79 0028 07F11402 	 add r2,r7,#20
+  80 002c 1046     	 mov r0,r2
+  81 002e F968     	 ldr r1,[r7,#12]
+  82 0030 1A46     	 mov r2,r3
+  83 0032 FFF7FEFF 	 bl memcpy
+ 123:../SSC/Src/foeappl.c ****     aReadFileName[nameSize] = '\0';
+  84              	 .loc 1 123 0
+  85 0036 7B89     	 ldrh r3,[r7,#10]
+  86 0038 07F12802 	 add r2,r7,#40
+  87 003c 1344     	 add r3,r3,r2
+  88 003e 0022     	 movs r2,#0
+  89 0040 03F8142C 	 strb r2,[r3,#-20]
+ 124:../SSC/Src/foeappl.c ****     /* ECATCHANGE_END(V5.11) FOE2*/
+ 125:../SSC/Src/foeappl.c **** 
+ 126:../SSC/Src/foeappl.c **** 
+ 127:../SSC/Src/foeappl.c ****     {
+ 128:../SSC/Src/foeappl.c ****     /* for test only the written file name can be read */
+ 129:../SSC/Src/foeappl.c ****     for (i = 0; i < nameSize; i++)
+  90              	 .loc 1 129 0
+  91 0044 0023     	 movs r3,#0
+  92 0046 BB84     	 strh r3,[r7,#36]
+  93 0048 10E0     	 b .L4
+  94              	.L6:
+ 130:../SSC/Src/foeappl.c ****     {
+ 131:../SSC/Src/foeappl.c ****         if (aReadFileName[i] != aFileName[i] )
+  95              	 .loc 1 131 0
+  96 004a BB8C     	 ldrh r3,[r7,#36]
+  97 004c 07F12802 	 add r2,r7,#40
+  98 0050 1344     	 add r3,r3,r2
+  99 0052 13F8142C 	 ldrb r2,[r3,#-20]
+ 100 0056 BB8C     	 ldrh r3,[r7,#36]
+ 101 0058 1449     	 ldr r1,.L10
+ 102 005a CB5C     	 ldrb r3,[r1,r3]
+ 103 005c 9A42     	 cmp r2,r3
+ 104 005e 02D0     	 beq .L5
+ 132:../SSC/Src/foeappl.c ****             /* file name not found */
+ 133:../SSC/Src/foeappl.c ****             return ECAT_FOE_ERRCODE_NOTFOUND;
+ 105              	 .loc 1 133 0
+ 106 0060 48F20103 	 movw r3,#32769
+ 107 0064 1DE0     	 b .L9
+ 108              	.L5:
+ 129:../SSC/Src/foeappl.c ****     {
+ 109              	 .loc 1 129 0 discriminator 2
+ 110 0066 BB8C     	 ldrh r3,[r7,#36]
+ 111 0068 0133     	 adds r3,r3,#1
+ 112 006a BB84     	 strh r3,[r7,#36]
+ 113              	.L4:
+ 129:../SSC/Src/foeappl.c ****     {
+ 114              	 .loc 1 129 0 is_stmt 0 discriminator 1
+ 115 006c BA8C     	 ldrh r2,[r7,#36]
+ 116 006e 7B89     	 ldrh r3,[r7,#10]
+ 117 0070 9A42     	 cmp r2,r3
+ 118 0072 EAD3     	 bcc .L6
+ 134:../SSC/Src/foeappl.c ****     }
+ 135:../SSC/Src/foeappl.c **** 
+ 136:../SSC/Src/foeappl.c ****     if ( nFileSize >= (u16SendMbxSize-SIZEOF(TFOEHEADER)-MBX_HEADER_SIZE) )
+ 119              	 .loc 1 136 0 is_stmt 1
+ 120 0074 0E4B     	 ldr r3,.L10+4
+ 121 0076 1B88     	 ldrh r3,[r3]
+ 122 0078 A3F10C02 	 sub r2,r3,#12
+ 123 007c 0D4B     	 ldr r3,.L10+8
+ 124 007e 1B68     	 ldr r3,[r3]
+ 125 0080 9A42     	 cmp r2,r3
+ 126 0082 04D8     	 bhi .L7
+ 137:../SSC/Src/foeappl.c ****         size = (u16SendMbxSize-SIZEOF(TFOEHEADER)-MBX_HEADER_SIZE);
+ 127              	 .loc 1 137 0
+ 128 0084 0A4B     	 ldr r3,.L10+4
+ 129 0086 1B88     	 ldrh r3,[r3]
+ 130 0088 0C3B     	 subs r3,r3,#12
+ 131 008a FB84     	 strh r3,[r7,#38]
+ 132 008c 02E0     	 b .L8
+ 133              	.L7:
+ 138:../SSC/Src/foeappl.c ****     else
+ 139:../SSC/Src/foeappl.c ****         size = (unsigned short) nFileSize;
+ 134              	 .loc 1 139 0
+ 135 008e 094B     	 ldr r3,.L10+8
+ 136 0090 1B68     	 ldr r3,[r3]
+ 137 0092 FB84     	 strh r3,[r7,#38]
+ 138              	.L8:
+ 140:../SSC/Src/foeappl.c **** 
+ 141:../SSC/Src/foeappl.c ****     MBXMEMCPY(pData, aFileData, size);
+ 139              	 .loc 1 141 0
+ 140 0094 FB8C     	 ldrh r3,[r7,#38]
+ 141 0096 7868     	 ldr r0,[r7,#4]
+ 142 0098 0749     	 ldr r1,.L10+12
+ 143 009a 1A46     	 mov r2,r3
+ 144 009c FFF7FEFF 	 bl memcpy
+ 142:../SSC/Src/foeappl.c ****     }
+ 143:../SSC/Src/foeappl.c ****     return size;
+ 145              	 .loc 1 143 0
+ 146 00a0 FB8C     	 ldrh r3,[r7,#38]
+ 147              	.L9:
+ 144:../SSC/Src/foeappl.c **** }
+ 148              	 .loc 1 144 0 discriminator 1
+ 149 00a2 1846     	 mov r0,r3
+ 150 00a4 2837     	 adds r7,r7,#40
+ 151              	.LCFI3:
+ 152              	 .cfi_def_cfa_offset 8
+ 153 00a6 BD46     	 mov sp,r7
+ 154              	.LCFI4:
+ 155              	 .cfi_def_cfa_register 13
+ 156              	 
+ 157 00a8 80BD     	 pop {r7,pc}
+ 158              	.L11:
+ 159 00aa 00BF     	 .align 2
+ 160              	.L10:
+ 161 00ac 00000000 	 .word aFileName
+ 162 00b0 00000000 	 .word u16SendMbxSize
+ 163 00b4 00000000 	 .word nFileSize
+ 164 00b8 00000000 	 .word aFileData
+ 165              	 .cfi_endproc
+ 166              	.LFE175:
+ 168              	 .section .text.FOE_Write,"ax",%progbits
+ 169              	 .align 2
+ 170              	 .global FOE_Write
+ 171              	 .thumb
+ 172              	 .thumb_func
+ 174              	FOE_Write:
+ 175              	.LFB176:
+ 145:../SSC/Src/foeappl.c **** 
+ 146:../SSC/Src/foeappl.c **** 
+ 147:../SSC/Src/foeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 148:../SSC/Src/foeappl.c **** /**
+ 149:../SSC/Src/foeappl.c ****  \param     pName         Pointer to the name of the file
+ 150:../SSC/Src/foeappl.c ****  \param     nameSize      Length of the file name
+ 151:../SSC/Src/foeappl.c ****  \param     password      Password for the file read
+ 152:../SSC/Src/foeappl.c **** 
+ 153:../SSC/Src/foeappl.c ****  \return okay, busy or an error code
+ 154:../SSC/Src/foeappl.c ****             0 (okay)
+ 155:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTDEFINED (error)
+ 156:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTFOUND (error)
+ 157:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ACCESS    (error)
+ 158:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_DISKFULL (error)
+ 159:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ILLEGAL (error)
+ 160:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_PACKENO (error)
+ 161:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_EXISTS    (error)
+ 162:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOUSER    (error)
+ 163:../SSC/Src/foeappl.c **** 
+ 164:../SSC/Src/foeappl.c ****             (no busy response shall be returned by this function.
+ 165:../SSC/Src/foeappl.c ****             If the slave stack requires some time to handle the incoming data the function FOE_Data
+ 166:../SSC/Src/foeappl.c **** 
+ 167:../SSC/Src/foeappl.c ****  \brief    The function starts a file writing
+ 168:../SSC/Src/foeappl.c **** 
+ 169:../SSC/Src/foeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 170:../SSC/Src/foeappl.c **** 
+ 171:../SSC/Src/foeappl.c **** UINT16 FOE_Write(UINT16 MBXMEM * pName, UINT16 nameSize, UINT32 password)
+ 172:../SSC/Src/foeappl.c **** {
+ 176              	 .loc 1 172 0
+ 177              	 .cfi_startproc
+ 178              	 
+ 179              	 
+ 180 0000 80B5     	 push {r7,lr}
+ 181              	.LCFI5:
+ 182              	 .cfi_def_cfa_offset 8
+ 183              	 .cfi_offset 7,-8
+ 184              	 .cfi_offset 14,-4
+ 185 0002 84B0     	 sub sp,sp,#16
+ 186              	.LCFI6:
+ 187              	 .cfi_def_cfa_offset 24
+ 188 0004 00AF     	 add r7,sp,#0
+ 189              	.LCFI7:
+ 190              	 .cfi_def_cfa_register 7
+ 191 0006 F860     	 str r0,[r7,#12]
+ 192 0008 0B46     	 mov r3,r1
+ 193 000a 7A60     	 str r2,[r7,#4]
+ 194 000c 7B81     	 strh r3,[r7,#10]
+ 173:../SSC/Src/foeappl.c ****     if ( bBootMode )
+ 195              	 .loc 1 173 0
+ 196 000e 0A4B     	 ldr r3,.L16
+ 197 0010 1B78     	 ldrb r3,[r3]
+ 198 0012 002B     	 cmp r3,#0
+ 199 0014 09D0     	 beq .L13
+ 174:../SSC/Src/foeappl.c ****     {
+ 175:../SSC/Src/foeappl.c ****         if (password==0x0)
+ 200              	 .loc 1 175 0
+ 201 0016 7B68     	 ldr r3,[r7,#4]
+ 202 0018 002B     	 cmp r3,#0
+ 203 001a 03D1     	 bne .L14
+ 204              	.LBB2:
+ 176:../SSC/Src/foeappl.c ****         {
+ 177:../SSC/Src/foeappl.c ****         	FWUPDATE_StartDownload();
+ 205              	 .loc 1 177 0
+ 206 001c FFF7FEFF 	 bl FWUPDATE_StartDownload
+ 178:../SSC/Src/foeappl.c ****         	return 0;
+ 207              	 .loc 1 178 0
+ 208 0020 0023     	 movs r3,#0
+ 209 0022 04E0     	 b .L15
+ 210              	.L14:
+ 211              	.LBE2:
+ 179:../SSC/Src/foeappl.c ****         }
+ 180:../SSC/Src/foeappl.c ****         else
+ 181:../SSC/Src/foeappl.c ****         	return	ECAT_FOE_ERRCODE_ILLEGAL;
+ 212              	 .loc 1 181 0
+ 213 0024 48F20403 	 movw r3,#32772
+ 214 0028 01E0     	 b .L15
+ 215              	.L13:
+ 182:../SSC/Src/foeappl.c ****     }
+ 183:../SSC/Src/foeappl.c ****     else
+ 184:../SSC/Src/foeappl.c ****     	return	ECAT_FOE_ERRCODE_DISKFULL;
+ 216              	 .loc 1 184 0
+ 217 002a 48F20303 	 movw r3,#32771
+ 218              	.L15:
+ 185:../SSC/Src/foeappl.c **** }
+ 219              	 .loc 1 185 0
+ 220 002e 1846     	 mov r0,r3
+ 221 0030 1037     	 adds r7,r7,#16
+ 222              	.LCFI8:
+ 223              	 .cfi_def_cfa_offset 8
+ 224 0032 BD46     	 mov sp,r7
+ 225              	.LCFI9:
+ 226              	 .cfi_def_cfa_register 13
+ 227              	 
+ 228 0034 80BD     	 pop {r7,pc}
+ 229              	.L17:
+ 230 0036 00BF     	 .align 2
+ 231              	.L16:
+ 232 0038 00000000 	 .word bBootMode
+ 233              	 .cfi_endproc
+ 234              	.LFE176:
+ 236              	 .section .text.FOE_Data,"ax",%progbits
+ 237              	 .align 2
+ 238              	 .global FOE_Data
+ 239              	 .thumb
+ 240              	 .thumb_func
+ 242              	FOE_Data:
+ 243              	.LFB177:
+ 186:../SSC/Src/foeappl.c **** 
+ 187:../SSC/Src/foeappl.c **** 
+ 188:../SSC/Src/foeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 189:../SSC/Src/foeappl.c **** /**
+ 190:../SSC/Src/foeappl.c ****  \param     pData         Received file data
+ 191:../SSC/Src/foeappl.c ****  \param 	Size          Length of received file data
+ 192:../SSC/Src/foeappl.c **** 
+ 193:../SSC/Src/foeappl.c ****  \return okay, busy or an error code
+ 194:../SSC/Src/foeappl.c ****             0 (okay)
+ 195:../SSC/Src/foeappl.c ****             FOE_MAXBUSY-100 (0%)    (busy)
+ 196:../SSC/Src/foeappl.c ****             FOE_MAXBUSY (100%) (busy)
+ 197:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTDEFINED (error)
+ 198:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTFOUND (error)
+ 199:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ACCESS    (error)
+ 200:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_DISKFULL (error)
+ 201:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ILLEGAL (error)
+ 202:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_PACKENO (error)
+ 203:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_EXISTS    (error)
+ 204:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOUSER    (error)
+ 205:../SSC/Src/foeappl.c **** 
+ 206:../SSC/Src/foeappl.c ****  \brief    The function is called to write the next part of a file
+ 207:../SSC/Src/foeappl.c **** 
+ 208:../SSC/Src/foeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 209:../SSC/Src/foeappl.c **** 
+ 210:../SSC/Src/foeappl.c **** UINT16 FOE_Data(UINT16 MBXMEM * pData, UINT16 Size)
+ 211:../SSC/Src/foeappl.c **** {
+ 244              	 .loc 1 211 0
+ 245              	 .cfi_startproc
+ 246              	 
+ 247              	 
+ 248 0000 80B5     	 push {r7,lr}
+ 249              	.LCFI10:
+ 250              	 .cfi_def_cfa_offset 8
+ 251              	 .cfi_offset 7,-8
+ 252              	 .cfi_offset 14,-4
+ 253 0002 82B0     	 sub sp,sp,#8
+ 254              	.LCFI11:
+ 255              	 .cfi_def_cfa_offset 16
+ 256 0004 00AF     	 add r7,sp,#0
+ 257              	.LCFI12:
+ 258              	 .cfi_def_cfa_register 7
+ 259 0006 7860     	 str r0,[r7,#4]
+ 260 0008 0B46     	 mov r3,r1
+ 261 000a 7B80     	 strh r3,[r7,#2]
+ 212:../SSC/Src/foeappl.c **** 	if ( bBootMode )
+ 262              	 .loc 1 212 0
+ 263 000c 084B     	 ldr r3,.L21
+ 264 000e 1B78     	 ldrb r3,[r3]
+ 265 0010 002B     	 cmp r3,#0
+ 266 0012 07D0     	 beq .L19
+ 267              	.LBB3:
+ 213:../SSC/Src/foeappl.c ****     {
+ 214:../SSC/Src/foeappl.c ****         return FWUPDATE_Data(pData, Size);
+ 268              	 .loc 1 214 0
+ 269 0014 7B88     	 ldrh r3,[r7,#2]
+ 270 0016 7868     	 ldr r0,[r7,#4]
+ 271 0018 1946     	 mov r1,r3
+ 272 001a FFF7FEFF 	 bl FWUPDATE_Data
+ 273 001e 0346     	 mov r3,r0
+ 274 0020 9BB2     	 uxth r3,r3
+ 275 0022 01E0     	 b .L20
+ 276              	.L19:
+ 277              	.LBE3:
+ 215:../SSC/Src/foeappl.c ****     }
+ 216:../SSC/Src/foeappl.c ****     else
+ 217:../SSC/Src/foeappl.c ****     	return	ECAT_FOE_ERRCODE_DISKFULL;
+ 278              	 .loc 1 217 0
+ 279 0024 48F20303 	 movw r3,#32771
+ 280              	.L20:
+ 218:../SSC/Src/foeappl.c **** 
+ 219:../SSC/Src/foeappl.c **** }
+ 281              	 .loc 1 219 0
+ 282 0028 1846     	 mov r0,r3
+ 283 002a 0837     	 adds r7,r7,#8
+ 284              	.LCFI13:
+ 285              	 .cfi_def_cfa_offset 8
+ 286 002c BD46     	 mov sp,r7
+ 287              	.LCFI14:
+ 288              	 .cfi_def_cfa_register 13
+ 289              	 
+ 290 002e 80BD     	 pop {r7,pc}
+ 291              	.L22:
+ 292              	 .align 2
+ 293              	.L21:
+ 294 0030 00000000 	 .word bBootMode
+ 295              	 .cfi_endproc
+ 296              	.LFE177:
+ 298              	 .section .text.FOE_Ack,"ax",%progbits
+ 299              	 .align 2
+ 300              	 .global FOE_Ack
+ 301              	 .thumb
+ 302              	 .thumb_func
+ 304              	FOE_Ack:
+ 305              	.LFB178:
+ 220:../SSC/Src/foeappl.c **** 
+ 221:../SSC/Src/foeappl.c **** 
+ 222:../SSC/Src/foeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 223:../SSC/Src/foeappl.c **** /**
+ 224:../SSC/Src/foeappl.c ****  \param     fileOffset    Offset of the next file data to be sent
+ 225:../SSC/Src/foeappl.c ****  \param     pData         Buffer for file data to be sent
+ 226:../SSC/Src/foeappl.c **** 
+ 227:../SSC/Src/foeappl.c ****  \return size of the data to be sent, busy or an error code
+ 228:../SSC/Src/foeappl.c ****             0 (all data was sent before)
+ 229:../SSC/Src/foeappl.c ****             1..MAX_FILE_SIZE (size of data to be sent)
+ 230:../SSC/Src/foeappl.c ****             FOE_MAXBUSY-100 (0%)    (busy)
+ 231:../SSC/Src/foeappl.c ****             FOE_MAXBUSY (100%) (busy)
+ 232:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTDEFINED (error)
+ 233:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTFOUND (error)
+ 234:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ACCESS    (error)
+ 235:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_DISKFULL (error)
+ 236:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ILLEGAL (error)
+ 237:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_PACKENO (error)
+ 238:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_EXISTS    (error)
+ 239:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOUSER    (error)
+ 240:../SSC/Src/foeappl.c **** 
+ 241:../SSC/Src/foeappl.c ****  \brief    The function is called when the reading of a part of a file is acknowledged
+ 242:../SSC/Src/foeappl.c **** 
+ 243:../SSC/Src/foeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 244:../SSC/Src/foeappl.c **** 
+ 245:../SSC/Src/foeappl.c **** UINT16 FOE_Ack(UINT32 fileOffset, UINT16 MBXMEM * pData)
+ 246:../SSC/Src/foeappl.c **** {
+ 306              	 .loc 1 246 0
+ 307              	 .cfi_startproc
+ 308              	 
+ 309              	 
+ 310 0000 80B5     	 push {r7,lr}
+ 311              	.LCFI15:
+ 312              	 .cfi_def_cfa_offset 8
+ 313              	 .cfi_offset 7,-8
+ 314              	 .cfi_offset 14,-4
+ 315 0002 84B0     	 sub sp,sp,#16
+ 316              	.LCFI16:
+ 317              	 .cfi_def_cfa_offset 24
+ 318 0004 00AF     	 add r7,sp,#0
+ 319              	.LCFI17:
+ 320              	 .cfi_def_cfa_register 7
+ 321 0006 7860     	 str r0,[r7,#4]
+ 322 0008 3960     	 str r1,[r7]
+ 247:../SSC/Src/foeappl.c ****     if ( fileOffset < nFileSize )
+ 323              	 .loc 1 247 0
+ 324 000a 184B     	 ldr r3,.L29
+ 325 000c 1B68     	 ldr r3,[r3]
+ 326 000e 7A68     	 ldr r2,[r7,#4]
+ 327 0010 9A42     	 cmp r2,r3
+ 328 0012 1DD2     	 bcs .L24
+ 329              	.LBB4:
+ 248:../SSC/Src/foeappl.c ****     {
+ 249:../SSC/Src/foeappl.c ****         /* send next part of the file */
+ 250:../SSC/Src/foeappl.c ****         UINT32 size;
+ 251:../SSC/Src/foeappl.c ****         UINT32 sendSize = nFileSize-fileOffset;
+ 330              	 .loc 1 251 0
+ 331 0014 154B     	 ldr r3,.L29
+ 332 0016 1A68     	 ldr r2,[r3]
+ 333 0018 7B68     	 ldr r3,[r7,#4]
+ 334 001a D31A     	 subs r3,r2,r3
+ 335 001c BB60     	 str r3,[r7,#8]
+ 252:../SSC/Src/foeappl.c **** 
+ 253:../SSC/Src/foeappl.c ****         if ( sendSize >= (u16SendMbxSize-SIZEOF(TFOEHEADER)-MBX_HEADER_SIZE) )
+ 336              	 .loc 1 253 0
+ 337 001e 144B     	 ldr r3,.L29+4
+ 338 0020 1B88     	 ldrh r3,[r3]
+ 339 0022 A3F10C02 	 sub r2,r3,#12
+ 340 0026 BB68     	 ldr r3,[r7,#8]
+ 341 0028 9A42     	 cmp r2,r3
+ 342 002a 04D8     	 bhi .L25
+ 254:../SSC/Src/foeappl.c ****         {
+ 255:../SSC/Src/foeappl.c ****             size = (u16SendMbxSize-SIZEOF(TFOEHEADER)-MBX_HEADER_SIZE);
+ 343              	 .loc 1 255 0
+ 344 002c 104B     	 ldr r3,.L29+4
+ 345 002e 1B88     	 ldrh r3,[r3]
+ 346 0030 0C3B     	 subs r3,r3,#12
+ 347 0032 FB60     	 str r3,[r7,#12]
+ 348 0034 01E0     	 b .L26
+ 349              	.L25:
+ 256:../SSC/Src/foeappl.c ****         }
+ 257:../SSC/Src/foeappl.c ****         else
+ 258:../SSC/Src/foeappl.c ****         {
+ 259:../SSC/Src/foeappl.c ****             size = sendSize;
+ 350              	 .loc 1 259 0
+ 351 0036 BB68     	 ldr r3,[r7,#8]
+ 352 0038 FB60     	 str r3,[r7,#12]
+ 353              	.L26:
+ 260:../SSC/Src/foeappl.c ****         }
+ 261:../SSC/Src/foeappl.c ****         MBXMEMCPY(pData, &aFileData[fileOffset], size);
+ 354              	 .loc 1 261 0
+ 355 003a 7B68     	 ldr r3,[r7,#4]
+ 356 003c 0D4A     	 ldr r2,.L29+8
+ 357 003e 1344     	 add r3,r3,r2
+ 358 0040 3868     	 ldr r0,[r7]
+ 359 0042 1946     	 mov r1,r3
+ 360 0044 FA68     	 ldr r2,[r7,#12]
+ 361 0046 FFF7FEFF 	 bl memcpy
+ 262:../SSC/Src/foeappl.c **** 
+ 263:../SSC/Src/foeappl.c ****         return ((UINT16) size);
+ 362              	 .loc 1 263 0
+ 363 004a FB68     	 ldr r3,[r7,#12]
+ 364 004c 9BB2     	 uxth r3,r3
+ 365 004e 08E0     	 b .L27
+ 366              	.L24:
+ 367              	.LBE4:
+ 264:../SSC/Src/foeappl.c ****     }
+ 265:../SSC/Src/foeappl.c ****     else if ( fileOffset == nFileSize )
+ 368              	 .loc 1 265 0
+ 369 0050 064B     	 ldr r3,.L29
+ 370 0052 1B68     	 ldr r3,[r3]
+ 371 0054 7A68     	 ldr r2,[r7,#4]
+ 372 0056 9A42     	 cmp r2,r3
+ 373 0058 01D1     	 bne .L28
+ 266:../SSC/Src/foeappl.c ****     {
+ 267:../SSC/Src/foeappl.c ****         /* file transfer is finished */
+ 268:../SSC/Src/foeappl.c ****         return 0; // size = 0
+ 374              	 .loc 1 268 0
+ 375 005a 0023     	 movs r3,#0
+ 376 005c 01E0     	 b .L27
+ 377              	.L28:
+ 269:../SSC/Src/foeappl.c ****     }
+ 270:../SSC/Src/foeappl.c ****     else
+ 271:../SSC/Src/foeappl.c ****         return ECAT_FOE_ERRCODE_ILLEGAL;
+ 378              	 .loc 1 271 0
+ 379 005e 48F20403 	 movw r3,#32772
+ 380              	.L27:
+ 272:../SSC/Src/foeappl.c **** 
+ 273:../SSC/Src/foeappl.c **** }
+ 381              	 .loc 1 273 0
+ 382 0062 1846     	 mov r0,r3
+ 383 0064 1037     	 adds r7,r7,#16
+ 384              	.LCFI18:
+ 385              	 .cfi_def_cfa_offset 8
+ 386 0066 BD46     	 mov sp,r7
+ 387              	.LCFI19:
+ 388              	 .cfi_def_cfa_register 13
+ 389              	 
+ 390 0068 80BD     	 pop {r7,pc}
+ 391              	.L30:
+ 392 006a 00BF     	 .align 2
+ 393              	.L29:
+ 394 006c 00000000 	 .word nFileSize
+ 395 0070 00000000 	 .word u16SendMbxSize
+ 396 0074 00000000 	 .word aFileData
+ 397              	 .cfi_endproc
+ 398              	.LFE178:
+ 400              	 .section .text.FOE_Busy,"ax",%progbits
+ 401              	 .align 2
+ 402              	 .global FOE_Busy
+ 403              	 .thumb
+ 404              	 .thumb_func
+ 406              	FOE_Busy:
+ 407              	.LFB179:
+ 274:../SSC/Src/foeappl.c **** 
+ 275:../SSC/Src/foeappl.c **** 
+ 276:../SSC/Src/foeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 277:../SSC/Src/foeappl.c **** /**
+ 278:../SSC/Src/foeappl.c ****  \param     done          Indicates how much of the busy action is done
+ 279:../SSC/Src/foeappl.c ****  \param     fileOffset    Offset of the next file data to be sent
+ 280:../SSC/Src/foeappl.c ****  \param     pData         Buffer for file data to be sent
+ 281:../SSC/Src/foeappl.c **** 
+ 282:../SSC/Src/foeappl.c ****  \return size of the data to be sent, busy or an error code
+ 283:../SSC/Src/foeappl.c ****             0 (all data was sent before)
+ 284:../SSC/Src/foeappl.c ****             1..MAX_FILE_SIZE (size of data to be sent)
+ 285:../SSC/Src/foeappl.c ****             FOE_MAXBUSY-100 (0%)    (busy)
+ 286:../SSC/Src/foeappl.c ****             FOE_MAXBUSY (100%) (busy)
+ 287:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTDEFINED (error)
+ 288:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOTFOUND (error)
+ 289:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ACCESS    (error)
+ 290:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_DISKFULL (error)
+ 291:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_ILLEGAL (error)
+ 292:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_PACKENO (error)
+ 293:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_EXISTS    (error)
+ 294:../SSC/Src/foeappl.c ****             ECAT_FOE_ERRCODE_NOUSER    (error)
+ 295:../SSC/Src/foeappl.c **** 
+ 296:../SSC/Src/foeappl.c ****  \brief    The function is called when the reading of a part of a file should be repeated
+ 297:../SSC/Src/foeappl.c **** 
+ 298:../SSC/Src/foeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 299:../SSC/Src/foeappl.c **** 
+ 300:../SSC/Src/foeappl.c **** UINT16 FOE_Busy(UINT16 done, UINT32 fileOffset, UINT16 MBXMEM * pData)
+ 301:../SSC/Src/foeappl.c **** {
+ 408              	 .loc 1 301 0
+ 409              	 .cfi_startproc
+ 410              	 
+ 411              	 
+ 412 0000 80B5     	 push {r7,lr}
+ 413              	.LCFI20:
+ 414              	 .cfi_def_cfa_offset 8
+ 415              	 .cfi_offset 7,-8
+ 416              	 .cfi_offset 14,-4
+ 417 0002 84B0     	 sub sp,sp,#16
+ 418              	.LCFI21:
+ 419              	 .cfi_def_cfa_offset 24
+ 420 0004 00AF     	 add r7,sp,#0
+ 421              	.LCFI22:
+ 422              	 .cfi_def_cfa_register 7
+ 423 0006 0346     	 mov r3,r0
+ 424 0008 B960     	 str r1,[r7,#8]
+ 425 000a 7A60     	 str r2,[r7,#4]
+ 426 000c FB81     	 strh r3,[r7,#14]
+ 302:../SSC/Src/foeappl.c ****     /* send last part again */
+ 303:../SSC/Src/foeappl.c ****     return FOE_Ack(fileOffset, pData);
+ 427              	 .loc 1 303 0
+ 428 000e B868     	 ldr r0,[r7,#8]
+ 429 0010 7968     	 ldr r1,[r7,#4]
+ 430 0012 FFF7FEFF 	 bl FOE_Ack
+ 431 0016 0346     	 mov r3,r0
+ 304:../SSC/Src/foeappl.c **** }
+ 432              	 .loc 1 304 0
+ 433 0018 1846     	 mov r0,r3
+ 434 001a 1037     	 adds r7,r7,#16
+ 435              	.LCFI23:
+ 436              	 .cfi_def_cfa_offset 8
+ 437 001c BD46     	 mov sp,r7
+ 438              	.LCFI24:
+ 439              	 .cfi_def_cfa_register 13
+ 440              	 
+ 441 001e 80BD     	 pop {r7,pc}
+ 442              	 .cfi_endproc
+ 443              	.LFE179:
+ 445              	 .section .text.FOE_Error,"ax",%progbits
+ 446              	 .align 2
+ 447              	 .global FOE_Error
+ 448              	 .thumb
+ 449              	 .thumb_func
+ 451              	FOE_Error:
+ 452              	.LFB180:
+ 305:../SSC/Src/foeappl.c **** 
+ 306:../SSC/Src/foeappl.c **** 
+ 307:../SSC/Src/foeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 308:../SSC/Src/foeappl.c **** /**
+ 309:../SSC/Src/foeappl.c ****  \param     errorCode    error code
+ 310:../SSC/Src/foeappl.c **** 
+ 311:../SSC/Src/foeappl.c ****  \brief    The function is called when a file transfer is aborted from the other station
+ 312:../SSC/Src/foeappl.c **** 
+ 313:../SSC/Src/foeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 314:../SSC/Src/foeappl.c **** 
+ 315:../SSC/Src/foeappl.c **** void FOE_Error(UINT32 errorCode)
+ 316:../SSC/Src/foeappl.c **** {
+ 453              	 .loc 1 316 0
+ 454              	 .cfi_startproc
+ 455              	 
+ 456              	 
+ 457 0000 80B5     	 push {r7,lr}
+ 458              	.LCFI25:
+ 459              	 .cfi_def_cfa_offset 8
+ 460              	 .cfi_offset 7,-8
+ 461              	 .cfi_offset 14,-4
+ 462 0002 82B0     	 sub sp,sp,#8
+ 463              	.LCFI26:
+ 464              	 .cfi_def_cfa_offset 16
+ 465 0004 00AF     	 add r7,sp,#0
+ 466              	.LCFI27:
+ 467              	 .cfi_def_cfa_register 7
+ 468 0006 7860     	 str r0,[r7,#4]
+ 317:../SSC/Src/foeappl.c ****     if ( nFileWriteOffset )
+ 469              	 .loc 1 317 0
+ 470 0008 084B     	 ldr r3,.L35
+ 471 000a 1B68     	 ldr r3,[r3]
+ 472 000c 002B     	 cmp r3,#0
+ 473 000e 0AD0     	 beq .L33
+ 318:../SSC/Src/foeappl.c ****     {
+ 319:../SSC/Src/foeappl.c ****         /* no file is stored */
+ 320:../SSC/Src/foeappl.c ****         memset(aFileName, 0, MAX_FILE_NAME_SIZE);
+ 474              	 .loc 1 320 0
+ 475 0010 0748     	 ldr r0,.L35+4
+ 476 0012 0021     	 movs r1,#0
+ 477 0014 1022     	 movs r2,#16
+ 478 0016 FFF7FEFF 	 bl memset
+ 321:../SSC/Src/foeappl.c ****         nFileWriteOffset = 0;
+ 479              	 .loc 1 321 0
+ 480 001a 044B     	 ldr r3,.L35
+ 481 001c 0022     	 movs r2,#0
+ 482 001e 1A60     	 str r2,[r3]
+ 322:../SSC/Src/foeappl.c ****         nFileSize = 0;
+ 483              	 .loc 1 322 0
+ 484 0020 044B     	 ldr r3,.L35+8
+ 485 0022 0022     	 movs r2,#0
+ 486 0024 1A60     	 str r2,[r3]
+ 487              	.L33:
+ 323:../SSC/Src/foeappl.c ****     }
+ 324:../SSC/Src/foeappl.c **** }
+ 488              	 .loc 1 324 0
+ 489 0026 0837     	 adds r7,r7,#8
+ 490              	.LCFI28:
+ 491              	 .cfi_def_cfa_offset 8
+ 492 0028 BD46     	 mov sp,r7
+ 493              	.LCFI29:
+ 494              	 .cfi_def_cfa_register 13
+ 495              	 
+ 496 002a 80BD     	 pop {r7,pc}
+ 497              	.L36:
+ 498              	 .align 2
+ 499              	.L35:
+ 500 002c 00000000 	 .word nFileWriteOffset
+ 501 0030 00000000 	 .word aFileName
+ 502 0034 00000000 	 .word nFileSize
+ 503              	 .cfi_endproc
+ 504              	.LFE180:
+ 506              	 .text
+ 507              	.Letext0:
+ 508              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 509              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 510              	 .file 4 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 511              	 .file 5 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/CMSIS/Include/core_cm4.h"
+ 512              	 .file 6 "../SSC/Src/ecatslv.h"
+ 513              	 .file 7 "../SSC/Src/mailbox.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 foeappl.c
+                            *COM*:00000004 nFileSize
+                            *COM*:00000004 nFileWriteOffset
+                            *COM*:00000010 aFileName
+                            *COM*:00000180 aFileData
+    {standard input}:28     .rodata.aFirmwareDownloadHeader:00000000 aFirmwareDownloadHeader
+    {standard input}:25     .rodata.aFirmwareDownloadHeader:00000000 $d
+    {standard input}:34     .text.FOE_Read:00000000 $t
+    {standard input}:39     .text.FOE_Read:00000000 FOE_Read
+    {standard input}:161    .text.FOE_Read:000000ac $d
+    {standard input}:169    .text.FOE_Write:00000000 $t
+    {standard input}:174    .text.FOE_Write:00000000 FOE_Write
+    {standard input}:232    .text.FOE_Write:00000038 $d
+    {standard input}:237    .text.FOE_Data:00000000 $t
+    {standard input}:242    .text.FOE_Data:00000000 FOE_Data
+    {standard input}:294    .text.FOE_Data:00000030 $d
+    {standard input}:299    .text.FOE_Ack:00000000 $t
+    {standard input}:304    .text.FOE_Ack:00000000 FOE_Ack
+    {standard input}:394    .text.FOE_Ack:0000006c $d
+    {standard input}:401    .text.FOE_Busy:00000000 $t
+    {standard input}:406    .text.FOE_Busy:00000000 FOE_Busy
+    {standard input}:446    .text.FOE_Error:00000000 $t
+    {standard input}:451    .text.FOE_Error:00000000 FOE_Error
+    {standard input}:500    .text.FOE_Error:0000002c $d
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+memcpy
+u16SendMbxSize
+FWUPDATE_StartDownload
+bBootMode
+FWUPDATE_Data
+memset

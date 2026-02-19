@@ -1,0 +1,1772 @@
+   1              	 .syntax unified
+   2              	 .cpu cortex-m4
+   3              	 .eabi_attribute 27,3
+   4              	 .fpu fpv4-sp-d16
+   5              	 .eabi_attribute 20,1
+   6              	 .eabi_attribute 21,1
+   7              	 .eabi_attribute 23,3
+   8              	 .eabi_attribute 24,1
+   9              	 .eabi_attribute 25,1
+  10              	 .eabi_attribute 26,1
+  11              	 .eabi_attribute 30,6
+  12              	 .eabi_attribute 34,1
+  13              	 .eabi_attribute 18,4
+  14              	 .thumb
+  15              	 .file "Endtool-3axis.c"
+  16              	 .text
+  17              	.Ltext0:
+  18              	 .cfi_sections .debug_frame
+  19              	 .global ControlWord0x6040
+  20              	 .section .bss.ControlWord0x6040,"aw",%nobits
+  21              	 .align 2
+  24              	ControlWord0x6040:
+  25 0000 0000     	 .space 2
+  26              	 .global ControlWord0x6440
+  27 0002 0000     	 .section .bss.ControlWord0x6440,"aw",%nobits
+  28              	 .align 2
+  31              	ControlWord0x6440:
+  32 0000 0000     	 .space 2
+  33              	 .global ControlWord0x6840
+  34 0002 0000     	 .section .bss.ControlWord0x6840,"aw",%nobits
+  35              	 .align 2
+  38              	ControlWord0x6840:
+  39 0000 0000     	 .space 2
+  40              	 .global TargetPosition0x607A
+  41 0002 0000     	 .section .bss.TargetPosition0x607A,"aw",%nobits
+  42              	 .align 2
+  45              	TargetPosition0x607A:
+  46 0000 00000000 	 .space 4
+  47              	 .global TargetPosition0x647A
+  48              	 .section .bss.TargetPosition0x647A,"aw",%nobits
+  49              	 .align 2
+  52              	TargetPosition0x647A:
+  53 0000 00000000 	 .space 4
+  54              	 .global TargetPosition0x687A
+  55              	 .section .bss.TargetPosition0x687A,"aw",%nobits
+  56              	 .align 2
+  59              	TargetPosition0x687A:
+  60 0000 00000000 	 .space 4
+  61              	 .global TargetVelocity0x60FF
+  62              	 .section .bss.TargetVelocity0x60FF,"aw",%nobits
+  63              	 .align 2
+  66              	TargetVelocity0x60FF:
+  67 0000 00000000 	 .space 4
+  68              	 .global TargetVelocity0x64FF
+  69              	 .section .bss.TargetVelocity0x64FF,"aw",%nobits
+  70              	 .align 2
+  73              	TargetVelocity0x64FF:
+  74 0000 00000000 	 .space 4
+  75              	 .global TargetVelocity0x68FF
+  76              	 .section .bss.TargetVelocity0x68FF,"aw",%nobits
+  77              	 .align 2
+  80              	TargetVelocity0x68FF:
+  81 0000 00000000 	 .space 4
+  82              	 .global TargetTorque0x6071
+  83              	 .section .bss.TargetTorque0x6071,"aw",%nobits
+  84              	 .align 2
+  87              	TargetTorque0x6071:
+  88 0000 0000     	 .space 2
+  89              	 .global TargetTorque0x6471
+  90 0002 0000     	 .section .bss.TargetTorque0x6471,"aw",%nobits
+  91              	 .align 2
+  94              	TargetTorque0x6471:
+  95 0000 0000     	 .space 2
+  96              	 .global TargetTorque0x6871
+  97 0002 0000     	 .section .bss.TargetTorque0x6871,"aw",%nobits
+  98              	 .align 2
+ 101              	TargetTorque0x6871:
+ 102 0000 0000     	 .space 2
+ 103              	 .global ModesOfOperation0x6060
+ 104 0002 0000     	 .section .bss.ModesOfOperation0x6060,"aw",%nobits
+ 105              	 .align 2
+ 108              	ModesOfOperation0x6060:
+ 109 0000 00       	 .space 1
+ 110              	 .global ModesOfOperation0x6460
+ 111 0001 000000   	 .section .bss.ModesOfOperation0x6460,"aw",%nobits
+ 112              	 .align 2
+ 115              	ModesOfOperation0x6460:
+ 116 0000 00       	 .space 1
+ 117              	 .global ModesOfOperation0x6860
+ 118 0001 000000   	 .section .bss.ModesOfOperation0x6860,"aw",%nobits
+ 119              	 .align 2
+ 122              	ModesOfOperation0x6860:
+ 123 0000 00       	 .space 1
+ 124              	 .global PhysicalOutputs0x60FE
+ 125 0001 000000   	 .section .data.PhysicalOutputs0x60FE,"aw",%progbits
+ 126              	 .align 2
+ 129              	PhysicalOutputs0x60FE:
+ 130 0000 0200     	 .short 2
+ 131 0002 0000     	 .space 2
+ 132 0004 00000000 	 .word 0
+ 133 0008 00000000 	 .word 0
+ 134              	 .global PhysicalOutputs0x64FE
+ 135              	 .section .data.PhysicalOutputs0x64FE,"aw",%progbits
+ 136              	 .align 2
+ 139              	PhysicalOutputs0x64FE:
+ 140 0000 0200     	 .short 2
+ 141 0002 0000     	 .space 2
+ 142 0004 00000000 	 .word 0
+ 143 0008 00000000 	 .word 0
+ 144              	 .global PhysicalOutputs0x68FE
+ 145              	 .section .data.PhysicalOutputs0x68FE,"aw",%progbits
+ 146              	 .align 2
+ 149              	PhysicalOutputs0x68FE:
+ 150 0000 0200     	 .short 2
+ 151 0002 0000     	 .space 2
+ 152 0004 00000000 	 .word 0
+ 153 0008 00000000 	 .word 0
+ 154              	 .global StatusWord0x6041
+ 155              	 .section .bss.StatusWord0x6041,"aw",%nobits
+ 156              	 .align 2
+ 159              	StatusWord0x6041:
+ 160 0000 0000     	 .space 2
+ 161              	 .global StatusWord0x6441
+ 162 0002 0000     	 .section .bss.StatusWord0x6441,"aw",%nobits
+ 163              	 .align 2
+ 166              	StatusWord0x6441:
+ 167 0000 0000     	 .space 2
+ 168              	 .global StatusWord0x6841
+ 169 0002 0000     	 .section .bss.StatusWord0x6841,"aw",%nobits
+ 170              	 .align 2
+ 173              	StatusWord0x6841:
+ 174 0000 0000     	 .space 2
+ 175              	 .global PositionActualValue0x6064
+ 176 0002 0000     	 .section .bss.PositionActualValue0x6064,"aw",%nobits
+ 177              	 .align 2
+ 180              	PositionActualValue0x6064:
+ 181 0000 00000000 	 .space 4
+ 182              	 .global PositionActualValue0x6464
+ 183              	 .section .bss.PositionActualValue0x6464,"aw",%nobits
+ 184              	 .align 2
+ 187              	PositionActualValue0x6464:
+ 188 0000 00000000 	 .space 4
+ 189              	 .global PositionActualValue0x6864
+ 190              	 .section .bss.PositionActualValue0x6864,"aw",%nobits
+ 191              	 .align 2
+ 194              	PositionActualValue0x6864:
+ 195 0000 00000000 	 .space 4
+ 196              	 .global VelocityActualValue0x606C
+ 197              	 .section .bss.VelocityActualValue0x606C,"aw",%nobits
+ 198              	 .align 2
+ 201              	VelocityActualValue0x606C:
+ 202 0000 00000000 	 .space 4
+ 203              	 .global VelocityActualValue0x646C
+ 204              	 .section .bss.VelocityActualValue0x646C,"aw",%nobits
+ 205              	 .align 2
+ 208              	VelocityActualValue0x646C:
+ 209 0000 00000000 	 .space 4
+ 210              	 .global VelocityActualValue0x686C
+ 211              	 .section .bss.VelocityActualValue0x686C,"aw",%nobits
+ 212              	 .align 2
+ 215              	VelocityActualValue0x686C:
+ 216 0000 00000000 	 .space 4
+ 217              	 .global TorqueActualValue0x6077
+ 218              	 .section .bss.TorqueActualValue0x6077,"aw",%nobits
+ 219              	 .align 2
+ 222              	TorqueActualValue0x6077:
+ 223 0000 0000     	 .space 2
+ 224              	 .global TorqueActualValue0x6477
+ 225 0002 0000     	 .section .bss.TorqueActualValue0x6477,"aw",%nobits
+ 226              	 .align 2
+ 229              	TorqueActualValue0x6477:
+ 230 0000 0000     	 .space 2
+ 231              	 .global TorqueActualValue0x6877
+ 232 0002 0000     	 .section .bss.TorqueActualValue0x6877,"aw",%nobits
+ 233              	 .align 2
+ 236              	TorqueActualValue0x6877:
+ 237 0000 0000     	 .space 2
+ 238              	 .global ModesOfOperationDisplay0x6061
+ 239 0002 0000     	 .section .bss.ModesOfOperationDisplay0x6061,"aw",%nobits
+ 240              	 .align 2
+ 243              	ModesOfOperationDisplay0x6061:
+ 244 0000 00       	 .space 1
+ 245              	 .global ModesOfOperationDisplay0x6461
+ 246 0001 000000   	 .section .bss.ModesOfOperationDisplay0x6461,"aw",%nobits
+ 247              	 .align 2
+ 250              	ModesOfOperationDisplay0x6461:
+ 251 0000 00       	 .space 1
+ 252              	 .global ModesOfOperationDisplay0x6861
+ 253 0001 000000   	 .section .bss.ModesOfOperationDisplay0x6861,"aw",%nobits
+ 254              	 .align 2
+ 257              	ModesOfOperationDisplay0x6861:
+ 258 0000 00       	 .space 1
+ 259              	 .global DigitalInputs0x60FD
+ 260 0001 000000   	 .section .data.DigitalInputs0x60FD,"aw",%progbits
+ 261              	 .align 2
+ 264              	DigitalInputs0x60FD:
+ 265 0000 0200     	 .short 2
+ 266 0002 0000     	 .space 2
+ 267 0004 00000000 	 .word 0
+ 268 0008 00000000 	 .word 0
+ 269              	 .global DigitalInputs0x64FD
+ 270              	 .section .data.DigitalInputs0x64FD,"aw",%progbits
+ 271              	 .align 2
+ 274              	DigitalInputs0x64FD:
+ 275 0000 0200     	 .short 2
+ 276 0002 0000     	 .space 2
+ 277 0004 00000000 	 .word 0
+ 278 0008 00000000 	 .word 0
+ 279              	 .global DigitalInputs0x68FD
+ 280              	 .section .data.DigitalInputs0x68FD,"aw",%progbits
+ 281              	 .align 2
+ 284              	DigitalInputs0x68FD:
+ 285 0000 0200     	 .short 2
+ 286 0002 0000     	 .space 2
+ 287 0004 00000000 	 .word 0
+ 288 0008 00000000 	 .word 0
+ 289              	 .global RxPDOMapping0x1600
+ 290              	 .section .data.RxPDOMapping0x1600,"aw",%progbits
+ 291              	 .align 2
+ 294              	RxPDOMapping0x1600:
+ 295 0000 1500     	 .short 21
+ 296 0002 0000     	 .space 2
+ 297 0004 10004060 	 .word 1614807056
+ 298 0008 20007A60 	 .word 1618608160
+ 299 000c 2000FF60 	 .word 1627324448
+ 300 0010 10007160 	 .word 1618018320
+ 301 0014 08006060 	 .word 1616904200
+ 302 0018 2001FE60 	 .word 1627259168
+ 303 001c 2002FE60 	 .word 1627259424
+ 304 0020 10004064 	 .word 1681915920
+ 305 0024 20007A64 	 .word 1685717024
+ 306 0028 2000FF64 	 .word 1694433312
+ 307 002c 10007164 	 .word 1685127184
+ 308 0030 08006064 	 .word 1684013064
+ 309 0034 2001FE64 	 .word 1694368032
+ 310 0038 2002FE64 	 .word 1694368288
+ 311 003c 10004068 	 .word 1749024784
+ 312 0040 20007A68 	 .word 1752825888
+ 313 0044 2000FF68 	 .word 1761542176
+ 314 0048 10007168 	 .word 1752236048
+ 315 004c 08006068 	 .word 1751121928
+ 316 0050 2001FE68 	 .word 1761476896
+ 317 0054 2002FE68 	 .word 1761477152
+ 318              	 .global TxPDOMapping0x1A00
+ 319              	 .section .data.TxPDOMapping0x1A00,"aw",%progbits
+ 320              	 .align 2
+ 323              	TxPDOMapping0x1A00:
+ 324 0000 1500     	 .short 21
+ 325 0002 0000     	 .space 2
+ 326 0004 10004160 	 .word 1614872592
+ 327 0008 20006460 	 .word 1617166368
+ 328 000c 20006C60 	 .word 1617690656
+ 329 0010 10007760 	 .word 1618411536
+ 330 0014 08006160 	 .word 1616969736
+ 331 0018 2001FD60 	 .word 1627193632
+ 332 001c 2002FD60 	 .word 1627193888
+ 333 0020 10004164 	 .word 1681981456
+ 334 0024 20006464 	 .word 1684275232
+ 335 0028 20006C64 	 .word 1684799520
+ 336 002c 10007764 	 .word 1685520400
+ 337 0030 08006164 	 .word 1684078600
+ 338 0034 2001FD64 	 .word 1694302496
+ 339 0038 2002FD64 	 .word 1694302752
+ 340 003c 10004168 	 .word 1749090320
+ 341 0040 20006468 	 .word 1751384096
+ 342 0044 20006C68 	 .word 1751908384
+ 343 0048 10007768 	 .word 1752629264
+ 344 004c 08006168 	 .word 1751187464
+ 345 0050 2001FD68 	 .word 1761411360
+ 346 0054 2002FD68 	 .word 1761411616
+ 347              	 .global sRxPDOassign
+ 348              	 .section .data.sRxPDOassign,"aw",%progbits
+ 349              	 .align 2
+ 352              	sRxPDOassign:
+ 353 0000 0100     	 .short 1
+ 354 0002 0016     	 .short 5632
+ 355              	 .global sTxPDOassign
+ 356              	 .section .data.sTxPDOassign,"aw",%progbits
+ 357              	 .align 2
+ 360              	sTxPDOassign:
+ 361 0000 0100     	 .short 1
+ 362 0002 001A     	 .short 6656
+ 363              	 .section .text.APPL_AckErrorInd,"ax",%progbits
+ 364              	 .align 2
+ 365              	 .global APPL_AckErrorInd
+ 366              	 .thumb
+ 367              	 .thumb_func
+ 369              	APPL_AckErrorInd:
+ 370              	.LFB175:
+ 371              	 .file 1 "../SSC/Src/Endtool-3axis.c"
+   1:../SSC/Src/Endtool-3axis.c **** /**
+   2:../SSC/Src/Endtool-3axis.c **** \addtogroup Endtool-3axis Endtool-3axis
+   3:../SSC/Src/Endtool-3axis.c **** @{
+   4:../SSC/Src/Endtool-3axis.c **** */
+   5:../SSC/Src/Endtool-3axis.c **** 
+   6:../SSC/Src/Endtool-3axis.c **** /**
+   7:../SSC/Src/Endtool-3axis.c **** \file Endtool-3axis.c
+   8:../SSC/Src/Endtool-3axis.c **** \brief Implementation - CiA 402 based PDO mapping for 3-axis motor control
+   9:../SSC/Src/Endtool-3axis.c **** 
+  10:../SSC/Src/Endtool-3axis.c **** \version 2.0.0
+  11:../SSC/Src/Endtool-3axis.c **** */
+  12:../SSC/Src/Endtool-3axis.c **** 
+  13:../SSC/Src/Endtool-3axis.c **** 
+  14:../SSC/Src/Endtool-3axis.c **** /*-----------------------------------------------------------------------------------------
+  15:../SSC/Src/Endtool-3axis.c **** ------
+  16:../SSC/Src/Endtool-3axis.c **** ------    Includes
+  17:../SSC/Src/Endtool-3axis.c **** ------
+  18:../SSC/Src/Endtool-3axis.c **** -----------------------------------------------------------------------------------------*/
+  19:../SSC/Src/Endtool-3axis.c **** #include "ecat_def.h"
+  20:../SSC/Src/Endtool-3axis.c **** 
+  21:../SSC/Src/Endtool-3axis.c **** #include "applInterface.h"
+  22:../SSC/Src/Endtool-3axis.c **** 
+  23:../SSC/Src/Endtool-3axis.c **** #define _ENDTOOL3AXIS_ 1
+  24:../SSC/Src/Endtool-3axis.c **** #include "Endtool-3axis.h"
+  25:../SSC/Src/Endtool-3axis.c **** #undef _ENDTOOL3AXIS_
+  26:../SSC/Src/Endtool-3axis.c **** 
+  27:../SSC/Src/Endtool-3axis.c **** /*--------------------------------------------------------------------------------------
+  28:../SSC/Src/Endtool-3axis.c **** ------
+  29:../SSC/Src/Endtool-3axis.c **** ------    local types and defines
+  30:../SSC/Src/Endtool-3axis.c **** ------
+  31:../SSC/Src/Endtool-3axis.c **** --------------------------------------------------------------------------------------*/
+  32:../SSC/Src/Endtool-3axis.c **** 
+  33:../SSC/Src/Endtool-3axis.c **** /* RxPDO data structure for memory mapping (PC -> Board) */
+  34:../SSC/Src/Endtool-3axis.c **** typedef struct __attribute__((packed)) {
+  35:../SSC/Src/Endtool-3axis.c ****     /* Motor 1 */
+  36:../SSC/Src/Endtool-3axis.c ****     uint16_t ControlWord1;
+  37:../SSC/Src/Endtool-3axis.c ****     int32_t  TargetPosition1;
+  38:../SSC/Src/Endtool-3axis.c ****     int32_t  TargetVelocity1;
+  39:../SSC/Src/Endtool-3axis.c ****     int16_t  TargetTorque1;
+  40:../SSC/Src/Endtool-3axis.c ****     int8_t   ModesOfOperation1;
+  41:../SSC/Src/Endtool-3axis.c ****     uint32_t Kp1;
+  42:../SSC/Src/Endtool-3axis.c ****     uint32_t Kd1;
+  43:../SSC/Src/Endtool-3axis.c ****     /* Motor 2 */
+  44:../SSC/Src/Endtool-3axis.c ****     uint16_t ControlWord2;
+  45:../SSC/Src/Endtool-3axis.c ****     int32_t  TargetPosition2;
+  46:../SSC/Src/Endtool-3axis.c ****     int32_t  TargetVelocity2;
+  47:../SSC/Src/Endtool-3axis.c ****     int16_t  TargetTorque2;
+  48:../SSC/Src/Endtool-3axis.c ****     int8_t   ModesOfOperation2;
+  49:../SSC/Src/Endtool-3axis.c ****     uint32_t Kp2;
+  50:../SSC/Src/Endtool-3axis.c ****     uint32_t Kd2;
+  51:../SSC/Src/Endtool-3axis.c ****     /* Motor 3 */
+  52:../SSC/Src/Endtool-3axis.c ****     uint16_t ControlWord3;
+  53:../SSC/Src/Endtool-3axis.c ****     int32_t  TargetPosition3;
+  54:../SSC/Src/Endtool-3axis.c ****     int32_t  TargetVelocity3;
+  55:../SSC/Src/Endtool-3axis.c ****     int16_t  TargetTorque3;
+  56:../SSC/Src/Endtool-3axis.c ****     int8_t   ModesOfOperation3;
+  57:../SSC/Src/Endtool-3axis.c ****     uint32_t Kp3;
+  58:../SSC/Src/Endtool-3axis.c ****     uint32_t Kd3;
+  59:../SSC/Src/Endtool-3axis.c **** } RxPDO_t;
+  60:../SSC/Src/Endtool-3axis.c **** 
+  61:../SSC/Src/Endtool-3axis.c **** /* TxPDO data structure for memory mapping (Board -> PC) */
+  62:../SSC/Src/Endtool-3axis.c **** typedef struct __attribute__((packed)) {
+  63:../SSC/Src/Endtool-3axis.c ****     /* Motor 1 */
+  64:../SSC/Src/Endtool-3axis.c ****     uint16_t StatusWord1;
+  65:../SSC/Src/Endtool-3axis.c ****     int32_t  PositionActualValue1;
+  66:../SSC/Src/Endtool-3axis.c ****     int32_t  VelocityActualValue1;
+  67:../SSC/Src/Endtool-3axis.c ****     int16_t  TorqueActualValue1;
+  68:../SSC/Src/Endtool-3axis.c ****     int8_t   ModesOfOperationDisplay1;
+  69:../SSC/Src/Endtool-3axis.c ****     uint32_t Kp1_echo;
+  70:../SSC/Src/Endtool-3axis.c ****     uint32_t Kd1_echo;
+  71:../SSC/Src/Endtool-3axis.c ****     /* Motor 2 */
+  72:../SSC/Src/Endtool-3axis.c ****     uint16_t StatusWord2;
+  73:../SSC/Src/Endtool-3axis.c ****     int32_t  PositionActualValue2;
+  74:../SSC/Src/Endtool-3axis.c ****     int32_t  VelocityActualValue2;
+  75:../SSC/Src/Endtool-3axis.c ****     int16_t  TorqueActualValue2;
+  76:../SSC/Src/Endtool-3axis.c ****     int8_t   ModesOfOperationDisplay2;
+  77:../SSC/Src/Endtool-3axis.c ****     uint32_t Kp2_echo;
+  78:../SSC/Src/Endtool-3axis.c ****     uint32_t Kd2_echo;
+  79:../SSC/Src/Endtool-3axis.c ****     /* Motor 3 */
+  80:../SSC/Src/Endtool-3axis.c ****     uint16_t StatusWord3;
+  81:../SSC/Src/Endtool-3axis.c ****     int32_t  PositionActualValue3;
+  82:../SSC/Src/Endtool-3axis.c ****     int32_t  VelocityActualValue3;
+  83:../SSC/Src/Endtool-3axis.c ****     int16_t  TorqueActualValue3;
+  84:../SSC/Src/Endtool-3axis.c ****     int8_t   ModesOfOperationDisplay3;
+  85:../SSC/Src/Endtool-3axis.c ****     uint32_t Kp3_echo;
+  86:../SSC/Src/Endtool-3axis.c ****     uint32_t Kd3_echo;
+  87:../SSC/Src/Endtool-3axis.c **** } TxPDO_t;
+  88:../SSC/Src/Endtool-3axis.c **** 
+  89:../SSC/Src/Endtool-3axis.c **** /*-----------------------------------------------------------------------------------------
+  90:../SSC/Src/Endtool-3axis.c **** ------
+  91:../SSC/Src/Endtool-3axis.c **** ------    local variables and constants
+  92:../SSC/Src/Endtool-3axis.c **** ------
+  93:../SSC/Src/Endtool-3axis.c **** -----------------------------------------------------------------------------------------*/
+  94:../SSC/Src/Endtool-3axis.c **** 
+  95:../SSC/Src/Endtool-3axis.c **** /*-----------------------------------------------------------------------------------------
+  96:../SSC/Src/Endtool-3axis.c **** ------
+  97:../SSC/Src/Endtool-3axis.c **** ------    application specific functions
+  98:../SSC/Src/Endtool-3axis.c **** ------
+  99:../SSC/Src/Endtool-3axis.c **** -----------------------------------------------------------------------------------------*/
+ 100:../SSC/Src/Endtool-3axis.c **** 
+ 101:../SSC/Src/Endtool-3axis.c **** /*-----------------------------------------------------------------------------------------
+ 102:../SSC/Src/Endtool-3axis.c **** ------
+ 103:../SSC/Src/Endtool-3axis.c **** ------    generic functions
+ 104:../SSC/Src/Endtool-3axis.c **** ------
+ 105:../SSC/Src/Endtool-3axis.c **** -----------------------------------------------------------------------------------------*/
+ 106:../SSC/Src/Endtool-3axis.c **** 
+ 107:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 108:../SSC/Src/Endtool-3axis.c **** /**
+ 109:../SSC/Src/Endtool-3axis.c ****  \brief    The function is called when an error state was acknowledged by the master
+ 110:../SSC/Src/Endtool-3axis.c **** 
+ 111:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 112:../SSC/Src/Endtool-3axis.c **** 
+ 113:../SSC/Src/Endtool-3axis.c **** void    APPL_AckErrorInd(UINT16 stateTrans)
+ 114:../SSC/Src/Endtool-3axis.c **** {
+ 372              	 .loc 1 114 0
+ 373              	 .cfi_startproc
+ 374              	 
+ 375              	 
+ 376              	 
+ 377 0000 80B4     	 push {r7}
+ 378              	.LCFI0:
+ 379              	 .cfi_def_cfa_offset 4
+ 380              	 .cfi_offset 7,-4
+ 381 0002 83B0     	 sub sp,sp,#12
+ 382              	.LCFI1:
+ 383              	 .cfi_def_cfa_offset 16
+ 384 0004 00AF     	 add r7,sp,#0
+ 385              	.LCFI2:
+ 386              	 .cfi_def_cfa_register 7
+ 387 0006 0346     	 mov r3,r0
+ 388 0008 FB80     	 strh r3,[r7,#6]
+ 115:../SSC/Src/Endtool-3axis.c **** 
+ 116:../SSC/Src/Endtool-3axis.c **** }
+ 389              	 .loc 1 116 0
+ 390 000a 0C37     	 adds r7,r7,#12
+ 391              	.LCFI3:
+ 392              	 .cfi_def_cfa_offset 4
+ 393 000c BD46     	 mov sp,r7
+ 394              	.LCFI4:
+ 395              	 .cfi_def_cfa_register 13
+ 396              	 
+ 397 000e 5DF8047B 	 ldr r7,[sp],#4
+ 398              	.LCFI5:
+ 399              	 .cfi_restore 7
+ 400              	 .cfi_def_cfa_offset 0
+ 401 0012 7047     	 bx lr
+ 402              	 .cfi_endproc
+ 403              	.LFE175:
+ 405              	 .section .text.APPL_StartMailboxHandler,"ax",%progbits
+ 406              	 .align 2
+ 407              	 .global APPL_StartMailboxHandler
+ 408              	 .thumb
+ 409              	 .thumb_func
+ 411              	APPL_StartMailboxHandler:
+ 412              	.LFB176:
+ 117:../SSC/Src/Endtool-3axis.c **** 
+ 118:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 119:../SSC/Src/Endtool-3axis.c **** /**
+ 120:../SSC/Src/Endtool-3axis.c ****  \return    AL Status Code (see ecatslv.h ALSTATUSCODE_....)
+ 121:../SSC/Src/Endtool-3axis.c **** 
+ 122:../SSC/Src/Endtool-3axis.c ****  \brief    The function is called in the state transition from INIT to PREOP when
+ 123:../SSC/Src/Endtool-3axis.c ****              all general settings were checked to start the mailbox handler. This function
+ 124:../SSC/Src/Endtool-3axis.c ****              informs the application about the state transition, the application can refuse
+ 125:../SSC/Src/Endtool-3axis.c ****              the state transition when returning an AL Status error code.
+ 126:../SSC/Src/Endtool-3axis.c ****             The return code NOERROR_INWORK can be used, if the application cannot confirm
+ 127:../SSC/Src/Endtool-3axis.c ****             the state transition immediately, in that case this function will be called cyclically
+ 128:../SSC/Src/Endtool-3axis.c ****             until a value unequal NOERROR_INWORK is returned
+ 129:../SSC/Src/Endtool-3axis.c **** 
+ 130:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 131:../SSC/Src/Endtool-3axis.c **** 
+ 132:../SSC/Src/Endtool-3axis.c **** UINT16 APPL_StartMailboxHandler(void)
+ 133:../SSC/Src/Endtool-3axis.c **** {
+ 413              	 .loc 1 133 0
+ 414              	 .cfi_startproc
+ 415              	 
+ 416              	 
+ 417              	 
+ 418 0000 80B4     	 push {r7}
+ 419              	.LCFI6:
+ 420              	 .cfi_def_cfa_offset 4
+ 421              	 .cfi_offset 7,-4
+ 422 0002 00AF     	 add r7,sp,#0
+ 423              	.LCFI7:
+ 424              	 .cfi_def_cfa_register 7
+ 134:../SSC/Src/Endtool-3axis.c ****     return ALSTATUSCODE_NOERROR;
+ 425              	 .loc 1 134 0
+ 426 0004 0023     	 movs r3,#0
+ 135:../SSC/Src/Endtool-3axis.c **** }
+ 427              	 .loc 1 135 0
+ 428 0006 1846     	 mov r0,r3
+ 429 0008 BD46     	 mov sp,r7
+ 430              	.LCFI8:
+ 431              	 .cfi_def_cfa_register 13
+ 432              	 
+ 433 000a 5DF8047B 	 ldr r7,[sp],#4
+ 434              	.LCFI9:
+ 435              	 .cfi_restore 7
+ 436              	 .cfi_def_cfa_offset 0
+ 437 000e 7047     	 bx lr
+ 438              	 .cfi_endproc
+ 439              	.LFE176:
+ 441              	 .section .text.APPL_StopMailboxHandler,"ax",%progbits
+ 442              	 .align 2
+ 443              	 .global APPL_StopMailboxHandler
+ 444              	 .thumb
+ 445              	 .thumb_func
+ 447              	APPL_StopMailboxHandler:
+ 448              	.LFB177:
+ 136:../SSC/Src/Endtool-3axis.c **** 
+ 137:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 138:../SSC/Src/Endtool-3axis.c **** /**
+ 139:../SSC/Src/Endtool-3axis.c ****  \return     0, NOERROR_INWORK
+ 140:../SSC/Src/Endtool-3axis.c **** 
+ 141:../SSC/Src/Endtool-3axis.c ****  \brief    The function is called in the state transition from PREEOP to INIT
+ 142:../SSC/Src/Endtool-3axis.c ****              to stop the mailbox handler. This functions informs the application
+ 143:../SSC/Src/Endtool-3axis.c ****              about the state transition, the application cannot refuse
+ 144:../SSC/Src/Endtool-3axis.c ****              the state transition.
+ 145:../SSC/Src/Endtool-3axis.c **** 
+ 146:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 147:../SSC/Src/Endtool-3axis.c **** 
+ 148:../SSC/Src/Endtool-3axis.c **** UINT16 APPL_StopMailboxHandler(void)
+ 149:../SSC/Src/Endtool-3axis.c **** {
+ 449              	 .loc 1 149 0
+ 450              	 .cfi_startproc
+ 451              	 
+ 452              	 
+ 453              	 
+ 454 0000 80B4     	 push {r7}
+ 455              	.LCFI10:
+ 456              	 .cfi_def_cfa_offset 4
+ 457              	 .cfi_offset 7,-4
+ 458 0002 00AF     	 add r7,sp,#0
+ 459              	.LCFI11:
+ 460              	 .cfi_def_cfa_register 7
+ 150:../SSC/Src/Endtool-3axis.c ****     return ALSTATUSCODE_NOERROR;
+ 461              	 .loc 1 150 0
+ 462 0004 0023     	 movs r3,#0
+ 151:../SSC/Src/Endtool-3axis.c **** }
+ 463              	 .loc 1 151 0
+ 464 0006 1846     	 mov r0,r3
+ 465 0008 BD46     	 mov sp,r7
+ 466              	.LCFI12:
+ 467              	 .cfi_def_cfa_register 13
+ 468              	 
+ 469 000a 5DF8047B 	 ldr r7,[sp],#4
+ 470              	.LCFI13:
+ 471              	 .cfi_restore 7
+ 472              	 .cfi_def_cfa_offset 0
+ 473 000e 7047     	 bx lr
+ 474              	 .cfi_endproc
+ 475              	.LFE177:
+ 477              	 .section .text.APPL_StartInputHandler,"ax",%progbits
+ 478              	 .align 2
+ 479              	 .global APPL_StartInputHandler
+ 480              	 .thumb
+ 481              	 .thumb_func
+ 483              	APPL_StartInputHandler:
+ 484              	.LFB178:
+ 152:../SSC/Src/Endtool-3axis.c **** 
+ 153:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 154:../SSC/Src/Endtool-3axis.c **** /**
+ 155:../SSC/Src/Endtool-3axis.c ****  \param    pIntMask    pointer to the AL Event Mask which will be written to the AL event Mask
+ 156:../SSC/Src/Endtool-3axis.c ****                         register (0x204) when this function is succeeded. The event mask can be ada
+ 157:../SSC/Src/Endtool-3axis.c ****                         in this function
+ 158:../SSC/Src/Endtool-3axis.c ****  \return    AL Status Code (see ecatslv.h ALSTATUSCODE_....)
+ 159:../SSC/Src/Endtool-3axis.c **** 
+ 160:../SSC/Src/Endtool-3axis.c ****  \brief    The function is called in the state transition from PREOP to SAFEOP when
+ 161:../SSC/Src/Endtool-3axis.c ****            all general settings were checked to start the input handler. This function
+ 162:../SSC/Src/Endtool-3axis.c ****            informs the application about the state transition, the application can refuse
+ 163:../SSC/Src/Endtool-3axis.c ****            the state transition when returning an AL Status error code.
+ 164:../SSC/Src/Endtool-3axis.c ****            The return code NOERROR_INWORK can be used, if the application cannot confirm
+ 165:../SSC/Src/Endtool-3axis.c ****            the state transition immediately, in that case the application need to be complete 
+ 166:../SSC/Src/Endtool-3axis.c ****            the transition by calling ECAT_StateChange.
+ 167:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 168:../SSC/Src/Endtool-3axis.c **** 
+ 169:../SSC/Src/Endtool-3axis.c **** UINT16 APPL_StartInputHandler(UINT16 *pIntMask)
+ 170:../SSC/Src/Endtool-3axis.c **** {
+ 485              	 .loc 1 170 0
+ 486              	 .cfi_startproc
+ 487              	 
+ 488              	 
+ 489              	 
+ 490 0000 80B4     	 push {r7}
+ 491              	.LCFI14:
+ 492              	 .cfi_def_cfa_offset 4
+ 493              	 .cfi_offset 7,-4
+ 494 0002 83B0     	 sub sp,sp,#12
+ 495              	.LCFI15:
+ 496              	 .cfi_def_cfa_offset 16
+ 497 0004 00AF     	 add r7,sp,#0
+ 498              	.LCFI16:
+ 499              	 .cfi_def_cfa_register 7
+ 500 0006 7860     	 str r0,[r7,#4]
+ 171:../SSC/Src/Endtool-3axis.c ****     return ALSTATUSCODE_NOERROR;
+ 501              	 .loc 1 171 0
+ 502 0008 0023     	 movs r3,#0
+ 172:../SSC/Src/Endtool-3axis.c **** }
+ 503              	 .loc 1 172 0
+ 504 000a 1846     	 mov r0,r3
+ 505 000c 0C37     	 adds r7,r7,#12
+ 506              	.LCFI17:
+ 507              	 .cfi_def_cfa_offset 4
+ 508 000e BD46     	 mov sp,r7
+ 509              	.LCFI18:
+ 510              	 .cfi_def_cfa_register 13
+ 511              	 
+ 512 0010 5DF8047B 	 ldr r7,[sp],#4
+ 513              	.LCFI19:
+ 514              	 .cfi_restore 7
+ 515              	 .cfi_def_cfa_offset 0
+ 516 0014 7047     	 bx lr
+ 517              	 .cfi_endproc
+ 518              	.LFE178:
+ 520 0016 00BF     	 .section .text.APPL_StopInputHandler,"ax",%progbits
+ 521              	 .align 2
+ 522              	 .global APPL_StopInputHandler
+ 523              	 .thumb
+ 524              	 .thumb_func
+ 526              	APPL_StopInputHandler:
+ 527              	.LFB179:
+ 173:../SSC/Src/Endtool-3axis.c **** 
+ 174:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 175:../SSC/Src/Endtool-3axis.c **** /**
+ 176:../SSC/Src/Endtool-3axis.c ****  \return     0, NOERROR_INWORK
+ 177:../SSC/Src/Endtool-3axis.c **** 
+ 178:../SSC/Src/Endtool-3axis.c ****  \brief    The function is called in the state transition from SAFEOP to PREEOP
+ 179:../SSC/Src/Endtool-3axis.c ****              to stop the input handler. This functions informs the application
+ 180:../SSC/Src/Endtool-3axis.c ****              about the state transition, the application cannot refuse
+ 181:../SSC/Src/Endtool-3axis.c ****              the state transition.
+ 182:../SSC/Src/Endtool-3axis.c **** 
+ 183:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 184:../SSC/Src/Endtool-3axis.c **** 
+ 185:../SSC/Src/Endtool-3axis.c **** UINT16 APPL_StopInputHandler(void)
+ 186:../SSC/Src/Endtool-3axis.c **** {
+ 528              	 .loc 1 186 0
+ 529              	 .cfi_startproc
+ 530              	 
+ 531              	 
+ 532              	 
+ 533 0000 80B4     	 push {r7}
+ 534              	.LCFI20:
+ 535              	 .cfi_def_cfa_offset 4
+ 536              	 .cfi_offset 7,-4
+ 537 0002 00AF     	 add r7,sp,#0
+ 538              	.LCFI21:
+ 539              	 .cfi_def_cfa_register 7
+ 187:../SSC/Src/Endtool-3axis.c ****     return ALSTATUSCODE_NOERROR;
+ 540              	 .loc 1 187 0
+ 541 0004 0023     	 movs r3,#0
+ 188:../SSC/Src/Endtool-3axis.c **** }
+ 542              	 .loc 1 188 0
+ 543 0006 1846     	 mov r0,r3
+ 544 0008 BD46     	 mov sp,r7
+ 545              	.LCFI22:
+ 546              	 .cfi_def_cfa_register 13
+ 547              	 
+ 548 000a 5DF8047B 	 ldr r7,[sp],#4
+ 549              	.LCFI23:
+ 550              	 .cfi_restore 7
+ 551              	 .cfi_def_cfa_offset 0
+ 552 000e 7047     	 bx lr
+ 553              	 .cfi_endproc
+ 554              	.LFE179:
+ 556              	 .section .text.APPL_StartOutputHandler,"ax",%progbits
+ 557              	 .align 2
+ 558              	 .global APPL_StartOutputHandler
+ 559              	 .thumb
+ 560              	 .thumb_func
+ 562              	APPL_StartOutputHandler:
+ 563              	.LFB180:
+ 189:../SSC/Src/Endtool-3axis.c **** 
+ 190:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 191:../SSC/Src/Endtool-3axis.c **** /**
+ 192:../SSC/Src/Endtool-3axis.c ****  \return    AL Status Code (see ecatslv.h ALSTATUSCODE_....)
+ 193:../SSC/Src/Endtool-3axis.c **** 
+ 194:../SSC/Src/Endtool-3axis.c ****  \brief    The function is called in the state transition from SAFEOP to OP when
+ 195:../SSC/Src/Endtool-3axis.c ****              all general settings were checked to start the output handler. This function
+ 196:../SSC/Src/Endtool-3axis.c ****              informs the application about the state transition, the application can refuse
+ 197:../SSC/Src/Endtool-3axis.c ****              the state transition when returning an AL Status error code.
+ 198:../SSC/Src/Endtool-3axis.c ****            The return code NOERROR_INWORK can be used, if the application cannot confirm
+ 199:../SSC/Src/Endtool-3axis.c ****            the state transition immediately, in that case the application need to be complete 
+ 200:../SSC/Src/Endtool-3axis.c ****            the transition by calling ECAT_StateChange.
+ 201:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 202:../SSC/Src/Endtool-3axis.c **** 
+ 203:../SSC/Src/Endtool-3axis.c **** UINT16 APPL_StartOutputHandler(void)
+ 204:../SSC/Src/Endtool-3axis.c **** {
+ 564              	 .loc 1 204 0
+ 565              	 .cfi_startproc
+ 566              	 
+ 567              	 
+ 568              	 
+ 569 0000 80B4     	 push {r7}
+ 570              	.LCFI24:
+ 571              	 .cfi_def_cfa_offset 4
+ 572              	 .cfi_offset 7,-4
+ 573 0002 00AF     	 add r7,sp,#0
+ 574              	.LCFI25:
+ 575              	 .cfi_def_cfa_register 7
+ 205:../SSC/Src/Endtool-3axis.c ****     return ALSTATUSCODE_NOERROR;
+ 576              	 .loc 1 205 0
+ 577 0004 0023     	 movs r3,#0
+ 206:../SSC/Src/Endtool-3axis.c **** }
+ 578              	 .loc 1 206 0
+ 579 0006 1846     	 mov r0,r3
+ 580 0008 BD46     	 mov sp,r7
+ 581              	.LCFI26:
+ 582              	 .cfi_def_cfa_register 13
+ 583              	 
+ 584 000a 5DF8047B 	 ldr r7,[sp],#4
+ 585              	.LCFI27:
+ 586              	 .cfi_restore 7
+ 587              	 .cfi_def_cfa_offset 0
+ 588 000e 7047     	 bx lr
+ 589              	 .cfi_endproc
+ 590              	.LFE180:
+ 592              	 .section .text.APPL_StopOutputHandler,"ax",%progbits
+ 593              	 .align 2
+ 594              	 .global APPL_StopOutputHandler
+ 595              	 .thumb
+ 596              	 .thumb_func
+ 598              	APPL_StopOutputHandler:
+ 599              	.LFB181:
+ 207:../SSC/Src/Endtool-3axis.c **** 
+ 208:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 209:../SSC/Src/Endtool-3axis.c **** /**
+ 210:../SSC/Src/Endtool-3axis.c ****  \return     0, NOERROR_INWORK
+ 211:../SSC/Src/Endtool-3axis.c **** 
+ 212:../SSC/Src/Endtool-3axis.c ****  \brief    The function is called in the state transition from OP to SAFEOP
+ 213:../SSC/Src/Endtool-3axis.c ****              to stop the output handler. This functions informs the application
+ 214:../SSC/Src/Endtool-3axis.c ****              about the state transition, the application cannot refuse
+ 215:../SSC/Src/Endtool-3axis.c ****              the state transition.
+ 216:../SSC/Src/Endtool-3axis.c **** 
+ 217:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 218:../SSC/Src/Endtool-3axis.c **** 
+ 219:../SSC/Src/Endtool-3axis.c **** UINT16 APPL_StopOutputHandler(void)
+ 220:../SSC/Src/Endtool-3axis.c **** {
+ 600              	 .loc 1 220 0
+ 601              	 .cfi_startproc
+ 602              	 
+ 603              	 
+ 604              	 
+ 605 0000 80B4     	 push {r7}
+ 606              	.LCFI28:
+ 607              	 .cfi_def_cfa_offset 4
+ 608              	 .cfi_offset 7,-4
+ 609 0002 00AF     	 add r7,sp,#0
+ 610              	.LCFI29:
+ 611              	 .cfi_def_cfa_register 7
+ 221:../SSC/Src/Endtool-3axis.c ****     return ALSTATUSCODE_NOERROR;
+ 612              	 .loc 1 221 0
+ 613 0004 0023     	 movs r3,#0
+ 222:../SSC/Src/Endtool-3axis.c **** }
+ 614              	 .loc 1 222 0
+ 615 0006 1846     	 mov r0,r3
+ 616 0008 BD46     	 mov sp,r7
+ 617              	.LCFI30:
+ 618              	 .cfi_def_cfa_register 13
+ 619              	 
+ 620 000a 5DF8047B 	 ldr r7,[sp],#4
+ 621              	.LCFI31:
+ 622              	 .cfi_restore 7
+ 623              	 .cfi_def_cfa_offset 0
+ 624 000e 7047     	 bx lr
+ 625              	 .cfi_endproc
+ 626              	.LFE181:
+ 628              	 .section .text.APPL_GenerateMapping,"ax",%progbits
+ 629              	 .align 2
+ 630              	 .global APPL_GenerateMapping
+ 631              	 .thumb
+ 632              	 .thumb_func
+ 634              	APPL_GenerateMapping:
+ 635              	.LFB182:
+ 223:../SSC/Src/Endtool-3axis.c **** 
+ 224:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 225:../SSC/Src/Endtool-3axis.c **** /**
+ 226:../SSC/Src/Endtool-3axis.c **** \return     0(ALSTATUSCODE_NOERROR), NOERROR_INWORK
+ 227:../SSC/Src/Endtool-3axis.c **** \param      pInputSize  pointer to save the input process data length
+ 228:../SSC/Src/Endtool-3axis.c **** \param      pOutputSize  pointer to save the output process data length
+ 229:../SSC/Src/Endtool-3axis.c **** 
+ 230:../SSC/Src/Endtool-3axis.c **** \brief    This function calculates the process data sizes from the actual SM-PDO-Assign
+ 231:../SSC/Src/Endtool-3axis.c ****             and PDO mapping
+ 232:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 233:../SSC/Src/Endtool-3axis.c **** UINT16 APPL_GenerateMapping(UINT16 *pInputSize,UINT16 *pOutputSize)
+ 234:../SSC/Src/Endtool-3axis.c **** {
+ 636              	 .loc 1 234 0
+ 637              	 .cfi_startproc
+ 638              	 
+ 639              	 
+ 640 0000 90B5     	 push {r4,r7,lr}
+ 641              	.LCFI32:
+ 642              	 .cfi_def_cfa_offset 12
+ 643              	 .cfi_offset 4,-12
+ 644              	 .cfi_offset 7,-8
+ 645              	 .cfi_offset 14,-4
+ 646 0002 89B0     	 sub sp,sp,#36
+ 647              	.LCFI33:
+ 648              	 .cfi_def_cfa_offset 48
+ 649 0004 00AF     	 add r7,sp,#0
+ 650              	.LCFI34:
+ 651              	 .cfi_def_cfa_register 7
+ 652 0006 7860     	 str r0,[r7,#4]
+ 653 0008 3960     	 str r1,[r7]
+ 235:../SSC/Src/Endtool-3axis.c ****     UINT16 result = ALSTATUSCODE_NOERROR;
+ 654              	 .loc 1 235 0
+ 655 000a 0023     	 movs r3,#0
+ 656 000c FB83     	 strh r3,[r7,#30]
+ 236:../SSC/Src/Endtool-3axis.c ****     UINT16 InputSize = 0;
+ 657              	 .loc 1 236 0
+ 658 000e 0023     	 movs r3,#0
+ 659 0010 BB83     	 strh r3,[r7,#28]
+ 237:../SSC/Src/Endtool-3axis.c ****     UINT16 OutputSize = 0;
+ 660              	 .loc 1 237 0
+ 661 0012 0023     	 movs r3,#0
+ 662 0014 7B83     	 strh r3,[r7,#26]
+ 238:../SSC/Src/Endtool-3axis.c **** 
+ 239:../SSC/Src/Endtool-3axis.c **** #if COE_SUPPORTED
+ 240:../SSC/Src/Endtool-3axis.c ****     UINT16 PDOAssignEntryCnt = 0;
+ 663              	 .loc 1 240 0
+ 664 0016 0023     	 movs r3,#0
+ 665 0018 3B83     	 strh r3,[r7,#24]
+ 241:../SSC/Src/Endtool-3axis.c ****     OBJCONST TOBJECT OBJMEM * pPDO = NULL;
+ 666              	 .loc 1 241 0
+ 667 001a 0023     	 movs r3,#0
+ 668 001c 3B61     	 str r3,[r7,#16]
+ 242:../SSC/Src/Endtool-3axis.c ****     UINT16 PDOSubindex0 = 0;
+ 669              	 .loc 1 242 0
+ 670 001e 0023     	 movs r3,#0
+ 671 0020 FB81     	 strh r3,[r7,#14]
+ 243:../SSC/Src/Endtool-3axis.c ****     UINT32 *pPDOEntry = NULL;
+ 672              	 .loc 1 243 0
+ 673 0022 0023     	 movs r3,#0
+ 674 0024 BB60     	 str r3,[r7,#8]
+ 244:../SSC/Src/Endtool-3axis.c ****     UINT16 PDOEntryCnt = 0;
+ 675              	 .loc 1 244 0
+ 676 0026 0023     	 movs r3,#0
+ 677 0028 FB82     	 strh r3,[r7,#22]
+ 245:../SSC/Src/Endtool-3axis.c ****    
+ 246:../SSC/Src/Endtool-3axis.c ****     /*Scan object 0x1C12 RXPDO assign*/
+ 247:../SSC/Src/Endtool-3axis.c ****     for(PDOAssignEntryCnt = 0; PDOAssignEntryCnt < sRxPDOassign.u16SubIndex0; PDOAssignEntryCnt++)
+ 678              	 .loc 1 247 0
+ 679 002a 0023     	 movs r3,#0
+ 680 002c 3B83     	 strh r3,[r7,#24]
+ 681 002e 39E0     	 b .L15
+ 682              	.L21:
+ 248:../SSC/Src/Endtool-3axis.c ****     {
+ 249:../SSC/Src/Endtool-3axis.c ****         pPDO = OBJ_GetObjectHandle(sRxPDOassign.aEntries[PDOAssignEntryCnt]);
+ 683              	 .loc 1 249 0
+ 684 0030 3B8B     	 ldrh r3,[r7,#24]
+ 685 0032 4B4A     	 ldr r2,.L32
+ 686 0034 5B00     	 lsls r3,r3,#1
+ 687 0036 1344     	 add r3,r3,r2
+ 688 0038 5B88     	 ldrh r3,[r3,#2]
+ 689 003a 1846     	 mov r0,r3
+ 690 003c FFF7FEFF 	 bl OBJ_GetObjectHandle
+ 691 0040 3861     	 str r0,[r7,#16]
+ 250:../SSC/Src/Endtool-3axis.c ****         if(pPDO != NULL)
+ 692              	 .loc 1 250 0
+ 693 0042 3B69     	 ldr r3,[r7,#16]
+ 694 0044 002B     	 cmp r3,#0
+ 695 0046 25D0     	 beq .L16
+ 251:../SSC/Src/Endtool-3axis.c ****         {
+ 252:../SSC/Src/Endtool-3axis.c ****             PDOSubindex0 = *((UINT16 *)pPDO->pVarPtr);
+ 696              	 .loc 1 252 0
+ 697 0048 3B69     	 ldr r3,[r7,#16]
+ 698 004a 9B69     	 ldr r3,[r3,#24]
+ 699 004c 1B88     	 ldrh r3,[r3]
+ 700 004e FB81     	 strh r3,[r7,#14]
+ 253:../SSC/Src/Endtool-3axis.c ****             for(PDOEntryCnt = 0; PDOEntryCnt < PDOSubindex0; PDOEntryCnt++)
+ 701              	 .loc 1 253 0
+ 702 0050 0023     	 movs r3,#0
+ 703 0052 FB82     	 strh r3,[r7,#22]
+ 704 0054 19E0     	 b .L17
+ 705              	.L18:
+ 254:../SSC/Src/Endtool-3axis.c ****             {
+ 255:../SSC/Src/Endtool-3axis.c ****                 pPDOEntry = (UINT32 *)((UINT8 *)pPDO->pVarPtr + (OBJ_GetEntryOffset((PDOEntryCnt+1)
+ 706              	 .loc 1 255 0 discriminator 3
+ 707 0056 3B69     	 ldr r3,[r7,#16]
+ 708 0058 9C69     	 ldr r4,[r3,#24]
+ 709 005a FB8A     	 ldrh r3,[r7,#22]
+ 710 005c DBB2     	 uxtb r3,r3
+ 711 005e 0133     	 adds r3,r3,#1
+ 712 0060 DBB2     	 uxtb r3,r3
+ 713 0062 1846     	 mov r0,r3
+ 714 0064 3969     	 ldr r1,[r7,#16]
+ 715 0066 FFF7FEFF 	 bl OBJ_GetEntryOffset
+ 716 006a 0346     	 mov r3,r0
+ 717 006c DB08     	 lsrs r3,r3,#3
+ 718 006e 9BB2     	 uxth r3,r3
+ 719 0070 2344     	 add r3,r3,r4
+ 720 0072 BB60     	 str r3,[r7,#8]
+ 256:../SSC/Src/Endtool-3axis.c ****                 // we increment the expected output size depending on the mapped Entry
+ 257:../SSC/Src/Endtool-3axis.c ****                 OutputSize += (UINT16) ((*pPDOEntry) & 0xFF);
+ 721              	 .loc 1 257 0 discriminator 3
+ 722 0074 BB68     	 ldr r3,[r7,#8]
+ 723 0076 1B68     	 ldr r3,[r3]
+ 724 0078 9BB2     	 uxth r3,r3
+ 725 007a DBB2     	 uxtb r3,r3
+ 726 007c 9AB2     	 uxth r2,r3
+ 727 007e 7B8B     	 ldrh r3,[r7,#26]
+ 728 0080 1344     	 add r3,r3,r2
+ 729 0082 7B83     	 strh r3,[r7,#26]
+ 253:../SSC/Src/Endtool-3axis.c ****             {
+ 730              	 .loc 1 253 0 discriminator 3
+ 731 0084 FB8A     	 ldrh r3,[r7,#22]
+ 732 0086 0133     	 adds r3,r3,#1
+ 733 0088 FB82     	 strh r3,[r7,#22]
+ 734              	.L17:
+ 253:../SSC/Src/Endtool-3axis.c ****             {
+ 735              	 .loc 1 253 0 is_stmt 0 discriminator 1
+ 736 008a FA8A     	 ldrh r2,[r7,#22]
+ 737 008c FB89     	 ldrh r3,[r7,#14]
+ 738 008e 9A42     	 cmp r2,r3
+ 739 0090 E1D3     	 bcc .L18
+ 740 0092 04E0     	 b .L30
+ 741              	.L16:
+ 258:../SSC/Src/Endtool-3axis.c ****             }
+ 259:../SSC/Src/Endtool-3axis.c ****         }
+ 260:../SSC/Src/Endtool-3axis.c ****         else
+ 261:../SSC/Src/Endtool-3axis.c ****         {
+ 262:../SSC/Src/Endtool-3axis.c ****             /*assigned PDO was not found in object dictionary. return invalid mapping*/
+ 263:../SSC/Src/Endtool-3axis.c ****             OutputSize = 0;
+ 742              	 .loc 1 263 0 is_stmt 1
+ 743 0094 0023     	 movs r3,#0
+ 744 0096 7B83     	 strh r3,[r7,#26]
+ 264:../SSC/Src/Endtool-3axis.c ****             result = ALSTATUSCODE_INVALIDOUTPUTMAPPING;
+ 745              	 .loc 1 264 0
+ 746 0098 2523     	 movs r3,#37
+ 747 009a FB83     	 strh r3,[r7,#30]
+ 265:../SSC/Src/Endtool-3axis.c ****             break;
+ 748              	 .loc 1 265 0
+ 749 009c 07E0     	 b .L20
+ 750              	.L30:
+ 247:../SSC/Src/Endtool-3axis.c ****     {
+ 751              	 .loc 1 247 0 discriminator 2
+ 752 009e 3B8B     	 ldrh r3,[r7,#24]
+ 753 00a0 0133     	 adds r3,r3,#1
+ 754 00a2 3B83     	 strh r3,[r7,#24]
+ 755              	.L15:
+ 247:../SSC/Src/Endtool-3axis.c ****     {
+ 756              	 .loc 1 247 0 is_stmt 0 discriminator 1
+ 757 00a4 2E4B     	 ldr r3,.L32
+ 758 00a6 1B88     	 ldrh r3,[r3]
+ 759 00a8 3A8B     	 ldrh r2,[r7,#24]
+ 760 00aa 9A42     	 cmp r2,r3
+ 761 00ac C0D3     	 bcc .L21
+ 762              	.L20:
+ 266:../SSC/Src/Endtool-3axis.c ****         }
+ 267:../SSC/Src/Endtool-3axis.c ****     }
+ 268:../SSC/Src/Endtool-3axis.c **** 
+ 269:../SSC/Src/Endtool-3axis.c ****     OutputSize = (OutputSize + 7) >> 3;
+ 763              	 .loc 1 269 0 is_stmt 1
+ 764 00ae 7B8B     	 ldrh r3,[r7,#26]
+ 765 00b0 0733     	 adds r3,r3,#7
+ 766 00b2 DB10     	 asrs r3,r3,#3
+ 767 00b4 7B83     	 strh r3,[r7,#26]
+ 270:../SSC/Src/Endtool-3axis.c **** 
+ 271:../SSC/Src/Endtool-3axis.c ****     if(result == 0)
+ 768              	 .loc 1 271 0
+ 769 00b6 FB8B     	 ldrh r3,[r7,#30]
+ 770 00b8 002B     	 cmp r3,#0
+ 771 00ba 41D1     	 bne .L22
+ 272:../SSC/Src/Endtool-3axis.c ****     {
+ 273:../SSC/Src/Endtool-3axis.c ****         /*Scan Object 0x1C13 TXPDO assign*/
+ 274:../SSC/Src/Endtool-3axis.c ****         for(PDOAssignEntryCnt = 0; PDOAssignEntryCnt < sTxPDOassign.u16SubIndex0; PDOAssignEntryCnt
+ 772              	 .loc 1 274 0
+ 773 00bc 0023     	 movs r3,#0
+ 774 00be 3B83     	 strh r3,[r7,#24]
+ 775 00c0 39E0     	 b .L23
+ 776              	.L28:
+ 275:../SSC/Src/Endtool-3axis.c ****         {
+ 276:../SSC/Src/Endtool-3axis.c ****             pPDO = OBJ_GetObjectHandle(sTxPDOassign.aEntries[PDOAssignEntryCnt]);
+ 777              	 .loc 1 276 0
+ 778 00c2 3B8B     	 ldrh r3,[r7,#24]
+ 779 00c4 274A     	 ldr r2,.L32+4
+ 780 00c6 5B00     	 lsls r3,r3,#1
+ 781 00c8 1344     	 add r3,r3,r2
+ 782 00ca 5B88     	 ldrh r3,[r3,#2]
+ 783 00cc 1846     	 mov r0,r3
+ 784 00ce FFF7FEFF 	 bl OBJ_GetObjectHandle
+ 785 00d2 3861     	 str r0,[r7,#16]
+ 277:../SSC/Src/Endtool-3axis.c ****             if(pPDO != NULL)
+ 786              	 .loc 1 277 0
+ 787 00d4 3B69     	 ldr r3,[r7,#16]
+ 788 00d6 002B     	 cmp r3,#0
+ 789 00d8 25D0     	 beq .L24
+ 278:../SSC/Src/Endtool-3axis.c ****             {
+ 279:../SSC/Src/Endtool-3axis.c ****                 PDOSubindex0 = *((UINT16 *)pPDO->pVarPtr);
+ 790              	 .loc 1 279 0
+ 791 00da 3B69     	 ldr r3,[r7,#16]
+ 792 00dc 9B69     	 ldr r3,[r3,#24]
+ 793 00de 1B88     	 ldrh r3,[r3]
+ 794 00e0 FB81     	 strh r3,[r7,#14]
+ 280:../SSC/Src/Endtool-3axis.c ****                 for(PDOEntryCnt = 0; PDOEntryCnt < PDOSubindex0; PDOEntryCnt++)
+ 795              	 .loc 1 280 0
+ 796 00e2 0023     	 movs r3,#0
+ 797 00e4 FB82     	 strh r3,[r7,#22]
+ 798 00e6 19E0     	 b .L25
+ 799              	.L26:
+ 281:../SSC/Src/Endtool-3axis.c ****                 {
+ 282:../SSC/Src/Endtool-3axis.c ****                     pPDOEntry = (UINT32 *)((UINT8 *)pPDO->pVarPtr + (OBJ_GetEntryOffset((PDOEntryCn
+ 800              	 .loc 1 282 0 discriminator 3
+ 801 00e8 3B69     	 ldr r3,[r7,#16]
+ 802 00ea 9C69     	 ldr r4,[r3,#24]
+ 803 00ec FB8A     	 ldrh r3,[r7,#22]
+ 804 00ee DBB2     	 uxtb r3,r3
+ 805 00f0 0133     	 adds r3,r3,#1
+ 806 00f2 DBB2     	 uxtb r3,r3
+ 807 00f4 1846     	 mov r0,r3
+ 808 00f6 3969     	 ldr r1,[r7,#16]
+ 809 00f8 FFF7FEFF 	 bl OBJ_GetEntryOffset
+ 810 00fc 0346     	 mov r3,r0
+ 811 00fe DB08     	 lsrs r3,r3,#3
+ 812 0100 9BB2     	 uxth r3,r3
+ 813 0102 2344     	 add r3,r3,r4
+ 814 0104 BB60     	 str r3,[r7,#8]
+ 283:../SSC/Src/Endtool-3axis.c ****                     // we increment the expected output size depending on the mapped Entry
+ 284:../SSC/Src/Endtool-3axis.c ****                     InputSize += (UINT16) ((*pPDOEntry) & 0xFF);
+ 815              	 .loc 1 284 0 discriminator 3
+ 816 0106 BB68     	 ldr r3,[r7,#8]
+ 817 0108 1B68     	 ldr r3,[r3]
+ 818 010a 9BB2     	 uxth r3,r3
+ 819 010c DBB2     	 uxtb r3,r3
+ 820 010e 9AB2     	 uxth r2,r3
+ 821 0110 BB8B     	 ldrh r3,[r7,#28]
+ 822 0112 1344     	 add r3,r3,r2
+ 823 0114 BB83     	 strh r3,[r7,#28]
+ 280:../SSC/Src/Endtool-3axis.c ****                 {
+ 824              	 .loc 1 280 0 discriminator 3
+ 825 0116 FB8A     	 ldrh r3,[r7,#22]
+ 826 0118 0133     	 adds r3,r3,#1
+ 827 011a FB82     	 strh r3,[r7,#22]
+ 828              	.L25:
+ 280:../SSC/Src/Endtool-3axis.c ****                 {
+ 829              	 .loc 1 280 0 is_stmt 0 discriminator 1
+ 830 011c FA8A     	 ldrh r2,[r7,#22]
+ 831 011e FB89     	 ldrh r3,[r7,#14]
+ 832 0120 9A42     	 cmp r2,r3
+ 833 0122 E1D3     	 bcc .L26
+ 834 0124 04E0     	 b .L31
+ 835              	.L24:
+ 285:../SSC/Src/Endtool-3axis.c ****                 }
+ 286:../SSC/Src/Endtool-3axis.c ****             }
+ 287:../SSC/Src/Endtool-3axis.c ****             else
+ 288:../SSC/Src/Endtool-3axis.c ****             {
+ 289:../SSC/Src/Endtool-3axis.c ****                 /*assigned PDO was not found in object dictionary. return invalid mapping*/
+ 290:../SSC/Src/Endtool-3axis.c ****                 InputSize = 0;
+ 836              	 .loc 1 290 0 is_stmt 1
+ 837 0126 0023     	 movs r3,#0
+ 838 0128 BB83     	 strh r3,[r7,#28]
+ 291:../SSC/Src/Endtool-3axis.c ****                 result = ALSTATUSCODE_INVALIDINPUTMAPPING;
+ 839              	 .loc 1 291 0
+ 840 012a 2423     	 movs r3,#36
+ 841 012c FB83     	 strh r3,[r7,#30]
+ 292:../SSC/Src/Endtool-3axis.c ****                 break;
+ 842              	 .loc 1 292 0
+ 843 012e 07E0     	 b .L22
+ 844              	.L31:
+ 274:../SSC/Src/Endtool-3axis.c ****         {
+ 845              	 .loc 1 274 0 discriminator 2
+ 846 0130 3B8B     	 ldrh r3,[r7,#24]
+ 847 0132 0133     	 adds r3,r3,#1
+ 848 0134 3B83     	 strh r3,[r7,#24]
+ 849              	.L23:
+ 274:../SSC/Src/Endtool-3axis.c ****         {
+ 850              	 .loc 1 274 0 is_stmt 0 discriminator 1
+ 851 0136 0B4B     	 ldr r3,.L32+4
+ 852 0138 1B88     	 ldrh r3,[r3]
+ 853 013a 3A8B     	 ldrh r2,[r7,#24]
+ 854 013c 9A42     	 cmp r2,r3
+ 855 013e C0D3     	 bcc .L28
+ 856              	.L22:
+ 293:../SSC/Src/Endtool-3axis.c ****             }
+ 294:../SSC/Src/Endtool-3axis.c ****         }
+ 295:../SSC/Src/Endtool-3axis.c ****     }
+ 296:../SSC/Src/Endtool-3axis.c ****     InputSize = (InputSize + 7) >> 3;
+ 857              	 .loc 1 296 0 is_stmt 1
+ 858 0140 BB8B     	 ldrh r3,[r7,#28]
+ 859 0142 0733     	 adds r3,r3,#7
+ 860 0144 DB10     	 asrs r3,r3,#3
+ 861 0146 BB83     	 strh r3,[r7,#28]
+ 297:../SSC/Src/Endtool-3axis.c **** 
+ 298:../SSC/Src/Endtool-3axis.c **** #else
+ 299:../SSC/Src/Endtool-3axis.c **** #if _WIN32
+ 300:../SSC/Src/Endtool-3axis.c ****    #pragma message ("Warning: Define 'InputSize' and 'OutputSize'.")
+ 301:../SSC/Src/Endtool-3axis.c **** #else
+ 302:../SSC/Src/Endtool-3axis.c ****     #warning "Define 'InputSize' and 'OutputSize'."
+ 303:../SSC/Src/Endtool-3axis.c **** #endif
+ 304:../SSC/Src/Endtool-3axis.c **** #endif
+ 305:../SSC/Src/Endtool-3axis.c **** 
+ 306:../SSC/Src/Endtool-3axis.c ****     *pInputSize = InputSize;
+ 862              	 .loc 1 306 0
+ 863 0148 7B68     	 ldr r3,[r7,#4]
+ 864 014a BA8B     	 ldrh r2,[r7,#28]
+ 865 014c 1A80     	 strh r2,[r3]
+ 307:../SSC/Src/Endtool-3axis.c ****     *pOutputSize = OutputSize;
+ 866              	 .loc 1 307 0
+ 867 014e 3B68     	 ldr r3,[r7]
+ 868 0150 7A8B     	 ldrh r2,[r7,#26]
+ 869 0152 1A80     	 strh r2,[r3]
+ 308:../SSC/Src/Endtool-3axis.c ****     return result;
+ 870              	 .loc 1 308 0
+ 871 0154 FB8B     	 ldrh r3,[r7,#30]
+ 309:../SSC/Src/Endtool-3axis.c **** }
+ 872              	 .loc 1 309 0
+ 873 0156 1846     	 mov r0,r3
+ 874 0158 2437     	 adds r7,r7,#36
+ 875              	.LCFI35:
+ 876              	 .cfi_def_cfa_offset 12
+ 877 015a BD46     	 mov sp,r7
+ 878              	.LCFI36:
+ 879              	 .cfi_def_cfa_register 13
+ 880              	 
+ 881 015c 90BD     	 pop {r4,r7,pc}
+ 882              	.L33:
+ 883 015e 00BF     	 .align 2
+ 884              	.L32:
+ 885 0160 00000000 	 .word sRxPDOassign
+ 886 0164 00000000 	 .word sTxPDOassign
+ 887              	 .cfi_endproc
+ 888              	.LFE182:
+ 890              	 .section .text.APPL_InputMapping,"ax",%progbits
+ 891              	 .align 2
+ 892              	 .global APPL_InputMapping
+ 893              	 .thumb
+ 894              	 .thumb_func
+ 896              	APPL_InputMapping:
+ 897              	.LFB183:
+ 310:../SSC/Src/Endtool-3axis.c **** 
+ 311:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 312:../SSC/Src/Endtool-3axis.c **** /**
+ 313:../SSC/Src/Endtool-3axis.c **** \param      pData  pointer to input process data
+ 314:../SSC/Src/Endtool-3axis.c **** 
+ 315:../SSC/Src/Endtool-3axis.c **** \brief      This function will copies the inputs from the local memory to the ESC memory
+ 316:../SSC/Src/Endtool-3axis.c ****             to the hardware
+ 317:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 318:../SSC/Src/Endtool-3axis.c **** void APPL_InputMapping(UINT16* pData)
+ 319:../SSC/Src/Endtool-3axis.c **** {
+ 898              	 .loc 1 319 0
+ 899              	 .cfi_startproc
+ 900              	 
+ 901              	 
+ 902              	 
+ 903 0000 80B4     	 push {r7}
+ 904              	.LCFI37:
+ 905              	 .cfi_def_cfa_offset 4
+ 906              	 .cfi_offset 7,-4
+ 907 0002 85B0     	 sub sp,sp,#20
+ 908              	.LCFI38:
+ 909              	 .cfi_def_cfa_offset 24
+ 910 0004 00AF     	 add r7,sp,#0
+ 911              	.LCFI39:
+ 912              	 .cfi_def_cfa_register 7
+ 913 0006 7860     	 str r0,[r7,#4]
+ 320:../SSC/Src/Endtool-3axis.c ****     TxPDO_t *pTxPDO = (TxPDO_t *)pData;
+ 914              	 .loc 1 320 0
+ 915 0008 7B68     	 ldr r3,[r7,#4]
+ 916 000a FB60     	 str r3,[r7,#12]
+ 321:../SSC/Src/Endtool-3axis.c **** 
+ 322:../SSC/Src/Endtool-3axis.c ****     /* Motor 1 */
+ 323:../SSC/Src/Endtool-3axis.c ****     pTxPDO->StatusWord1 = StatusWord0x6041.StatusWord;
+ 917              	 .loc 1 323 0
+ 918 000c 334B     	 ldr r3,.L35
+ 919 000e 1A88     	 ldrh r2,[r3]
+ 920 0010 FB68     	 ldr r3,[r7,#12]
+ 921 0012 1A80     	 strh r2,[r3]
+ 324:../SSC/Src/Endtool-3axis.c ****     pTxPDO->PositionActualValue1 = PositionActualValue0x6064.PositionActualValue;
+ 922              	 .loc 1 324 0
+ 923 0014 324B     	 ldr r3,.L35+4
+ 924 0016 1A68     	 ldr r2,[r3]
+ 925 0018 FB68     	 ldr r3,[r7,#12]
+ 926 001a C3F80220 	 str r2,[r3,#2]
+ 325:../SSC/Src/Endtool-3axis.c ****     pTxPDO->VelocityActualValue1 = VelocityActualValue0x606C.VelocityActualValue;
+ 927              	 .loc 1 325 0
+ 928 001e 314B     	 ldr r3,.L35+8
+ 929 0020 1A68     	 ldr r2,[r3]
+ 930 0022 FB68     	 ldr r3,[r7,#12]
+ 931 0024 C3F80620 	 str r2,[r3,#6]
+ 326:../SSC/Src/Endtool-3axis.c ****     pTxPDO->TorqueActualValue1 = TorqueActualValue0x6077.TorqueActualValue;
+ 932              	 .loc 1 326 0
+ 933 0028 2F4B     	 ldr r3,.L35+12
+ 934 002a 1A88     	 ldrh r2,[r3]
+ 935 002c FB68     	 ldr r3,[r7,#12]
+ 936 002e 5A81     	 strh r2,[r3,#10]
+ 327:../SSC/Src/Endtool-3axis.c ****     pTxPDO->ModesOfOperationDisplay1 = ModesOfOperationDisplay0x6061.ModesOfOperationDisplay;
+ 937              	 .loc 1 327 0
+ 938 0030 2E4B     	 ldr r3,.L35+16
+ 939 0032 1A78     	 ldrb r2,[r3]
+ 940 0034 FB68     	 ldr r3,[r7,#12]
+ 941 0036 1A73     	 strb r2,[r3,#12]
+ 328:../SSC/Src/Endtool-3axis.c ****     pTxPDO->Kp1_echo = DigitalInputs0x60FD.Kp_echo;
+ 942              	 .loc 1 328 0
+ 943 0038 2D4B     	 ldr r3,.L35+20
+ 944 003a 5A68     	 ldr r2,[r3,#4]
+ 945 003c FB68     	 ldr r3,[r7,#12]
+ 946 003e C3F80D20 	 str r2,[r3,#13]
+ 329:../SSC/Src/Endtool-3axis.c ****     pTxPDO->Kd1_echo = DigitalInputs0x60FD.Kd_echo;
+ 947              	 .loc 1 329 0
+ 948 0042 2B4B     	 ldr r3,.L35+20
+ 949 0044 9A68     	 ldr r2,[r3,#8]
+ 950 0046 FB68     	 ldr r3,[r7,#12]
+ 951 0048 C3F81120 	 str r2,[r3,#17]
+ 330:../SSC/Src/Endtool-3axis.c **** 
+ 331:../SSC/Src/Endtool-3axis.c ****     /* Motor 2 */
+ 332:../SSC/Src/Endtool-3axis.c ****     pTxPDO->StatusWord2 = StatusWord0x6441.StatusWord;
+ 952              	 .loc 1 332 0
+ 953 004c 294B     	 ldr r3,.L35+24
+ 954 004e 1A88     	 ldrh r2,[r3]
+ 955 0050 FB68     	 ldr r3,[r7,#12]
+ 956 0052 A3F81520 	 strh r2,[r3,#21]
+ 333:../SSC/Src/Endtool-3axis.c ****     pTxPDO->PositionActualValue2 = PositionActualValue0x6464.PositionActualValue;
+ 957              	 .loc 1 333 0
+ 958 0056 284B     	 ldr r3,.L35+28
+ 959 0058 1A68     	 ldr r2,[r3]
+ 960 005a FB68     	 ldr r3,[r7,#12]
+ 961 005c C3F81720 	 str r2,[r3,#23]
+ 334:../SSC/Src/Endtool-3axis.c ****     pTxPDO->VelocityActualValue2 = VelocityActualValue0x646C.VelocityActualValue;
+ 962              	 .loc 1 334 0
+ 963 0060 264B     	 ldr r3,.L35+32
+ 964 0062 1A68     	 ldr r2,[r3]
+ 965 0064 FB68     	 ldr r3,[r7,#12]
+ 966 0066 C3F81B20 	 str r2,[r3,#27]
+ 335:../SSC/Src/Endtool-3axis.c ****     pTxPDO->TorqueActualValue2 = TorqueActualValue0x6477.TorqueActualValue;
+ 967              	 .loc 1 335 0
+ 968 006a 254B     	 ldr r3,.L35+36
+ 969 006c 1A88     	 ldrh r2,[r3]
+ 970 006e FB68     	 ldr r3,[r7,#12]
+ 971 0070 A3F81F20 	 strh r2,[r3,#31]
+ 336:../SSC/Src/Endtool-3axis.c ****     pTxPDO->ModesOfOperationDisplay2 = ModesOfOperationDisplay0x6461.ModesOfOperationDisplay;
+ 972              	 .loc 1 336 0
+ 973 0074 234B     	 ldr r3,.L35+40
+ 974 0076 1A78     	 ldrb r2,[r3]
+ 975 0078 FB68     	 ldr r3,[r7,#12]
+ 976 007a 83F82120 	 strb r2,[r3,#33]
+ 337:../SSC/Src/Endtool-3axis.c ****     pTxPDO->Kp2_echo = DigitalInputs0x64FD.Kp_echo;
+ 977              	 .loc 1 337 0
+ 978 007e 224B     	 ldr r3,.L35+44
+ 979 0080 5A68     	 ldr r2,[r3,#4]
+ 980 0082 FB68     	 ldr r3,[r7,#12]
+ 981 0084 C3F82220 	 str r2,[r3,#34]
+ 338:../SSC/Src/Endtool-3axis.c ****     pTxPDO->Kd2_echo = DigitalInputs0x64FD.Kd_echo;
+ 982              	 .loc 1 338 0
+ 983 0088 1F4B     	 ldr r3,.L35+44
+ 984 008a 9A68     	 ldr r2,[r3,#8]
+ 985 008c FB68     	 ldr r3,[r7,#12]
+ 986 008e C3F82620 	 str r2,[r3,#38]
+ 339:../SSC/Src/Endtool-3axis.c **** 
+ 340:../SSC/Src/Endtool-3axis.c ****     /* Motor 3 */
+ 341:../SSC/Src/Endtool-3axis.c ****     pTxPDO->StatusWord3 = StatusWord0x6841.StatusWord;
+ 987              	 .loc 1 341 0
+ 988 0092 1E4B     	 ldr r3,.L35+48
+ 989 0094 1A88     	 ldrh r2,[r3]
+ 990 0096 FB68     	 ldr r3,[r7,#12]
+ 991 0098 5A85     	 strh r2,[r3,#42]
+ 342:../SSC/Src/Endtool-3axis.c ****     pTxPDO->PositionActualValue3 = PositionActualValue0x6864.PositionActualValue;
+ 992              	 .loc 1 342 0
+ 993 009a 1D4B     	 ldr r3,.L35+52
+ 994 009c 1A68     	 ldr r2,[r3]
+ 995 009e FB68     	 ldr r3,[r7,#12]
+ 996 00a0 DA62     	 str r2,[r3,#44]
+ 343:../SSC/Src/Endtool-3axis.c ****     pTxPDO->VelocityActualValue3 = VelocityActualValue0x686C.VelocityActualValue;
+ 997              	 .loc 1 343 0
+ 998 00a2 1C4B     	 ldr r3,.L35+56
+ 999 00a4 1A68     	 ldr r2,[r3]
+ 1000 00a6 FB68     	 ldr r3,[r7,#12]
+ 1001 00a8 1A63     	 str r2,[r3,#48]
+ 344:../SSC/Src/Endtool-3axis.c ****     pTxPDO->TorqueActualValue3 = TorqueActualValue0x6877.TorqueActualValue;
+ 1002              	 .loc 1 344 0
+ 1003 00aa 1B4B     	 ldr r3,.L35+60
+ 1004 00ac 1A88     	 ldrh r2,[r3]
+ 1005 00ae FB68     	 ldr r3,[r7,#12]
+ 1006 00b0 9A86     	 strh r2,[r3,#52]
+ 345:../SSC/Src/Endtool-3axis.c ****     pTxPDO->ModesOfOperationDisplay3 = ModesOfOperationDisplay0x6861.ModesOfOperationDisplay;
+ 1007              	 .loc 1 345 0
+ 1008 00b2 1A4B     	 ldr r3,.L35+64
+ 1009 00b4 1A78     	 ldrb r2,[r3]
+ 1010 00b6 FB68     	 ldr r3,[r7,#12]
+ 1011 00b8 83F83620 	 strb r2,[r3,#54]
+ 346:../SSC/Src/Endtool-3axis.c ****     pTxPDO->Kp3_echo = DigitalInputs0x68FD.Kp_echo;
+ 1012              	 .loc 1 346 0
+ 1013 00bc 184B     	 ldr r3,.L35+68
+ 1014 00be 5A68     	 ldr r2,[r3,#4]
+ 1015 00c0 FB68     	 ldr r3,[r7,#12]
+ 1016 00c2 C3F83720 	 str r2,[r3,#55]
+ 347:../SSC/Src/Endtool-3axis.c ****     pTxPDO->Kd3_echo = DigitalInputs0x68FD.Kd_echo;
+ 1017              	 .loc 1 347 0
+ 1018 00c6 164B     	 ldr r3,.L35+68
+ 1019 00c8 9A68     	 ldr r2,[r3,#8]
+ 1020 00ca FB68     	 ldr r3,[r7,#12]
+ 1021 00cc C3F83B20 	 str r2,[r3,#59]
+ 348:../SSC/Src/Endtool-3axis.c **** }
+ 1022              	 .loc 1 348 0
+ 1023 00d0 1437     	 adds r7,r7,#20
+ 1024              	.LCFI40:
+ 1025              	 .cfi_def_cfa_offset 4
+ 1026 00d2 BD46     	 mov sp,r7
+ 1027              	.LCFI41:
+ 1028              	 .cfi_def_cfa_register 13
+ 1029              	 
+ 1030 00d4 5DF8047B 	 ldr r7,[sp],#4
+ 1031              	.LCFI42:
+ 1032              	 .cfi_restore 7
+ 1033              	 .cfi_def_cfa_offset 0
+ 1034 00d8 7047     	 bx lr
+ 1035              	.L36:
+ 1036 00da 00BF     	 .align 2
+ 1037              	.L35:
+ 1038 00dc 00000000 	 .word StatusWord0x6041
+ 1039 00e0 00000000 	 .word PositionActualValue0x6064
+ 1040 00e4 00000000 	 .word VelocityActualValue0x606C
+ 1041 00e8 00000000 	 .word TorqueActualValue0x6077
+ 1042 00ec 00000000 	 .word ModesOfOperationDisplay0x6061
+ 1043 00f0 00000000 	 .word DigitalInputs0x60FD
+ 1044 00f4 00000000 	 .word StatusWord0x6441
+ 1045 00f8 00000000 	 .word PositionActualValue0x6464
+ 1046 00fc 00000000 	 .word VelocityActualValue0x646C
+ 1047 0100 00000000 	 .word TorqueActualValue0x6477
+ 1048 0104 00000000 	 .word ModesOfOperationDisplay0x6461
+ 1049 0108 00000000 	 .word DigitalInputs0x64FD
+ 1050 010c 00000000 	 .word StatusWord0x6841
+ 1051 0110 00000000 	 .word PositionActualValue0x6864
+ 1052 0114 00000000 	 .word VelocityActualValue0x686C
+ 1053 0118 00000000 	 .word TorqueActualValue0x6877
+ 1054 011c 00000000 	 .word ModesOfOperationDisplay0x6861
+ 1055 0120 00000000 	 .word DigitalInputs0x68FD
+ 1056              	 .cfi_endproc
+ 1057              	.LFE183:
+ 1059              	 .section .text.APPL_OutputMapping,"ax",%progbits
+ 1060              	 .align 2
+ 1061              	 .global APPL_OutputMapping
+ 1062              	 .thumb
+ 1063              	 .thumb_func
+ 1065              	APPL_OutputMapping:
+ 1066              	.LFB184:
+ 349:../SSC/Src/Endtool-3axis.c **** 
+ 350:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 351:../SSC/Src/Endtool-3axis.c **** /**
+ 352:../SSC/Src/Endtool-3axis.c **** \param      pData  pointer to output process data
+ 353:../SSC/Src/Endtool-3axis.c **** 
+ 354:../SSC/Src/Endtool-3axis.c **** \brief    This function will copies the outputs from the ESC memory to the local memory
+ 355:../SSC/Src/Endtool-3axis.c ****             to the hardware
+ 356:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 357:../SSC/Src/Endtool-3axis.c **** void APPL_OutputMapping(UINT16* pData)
+ 358:../SSC/Src/Endtool-3axis.c **** {
+ 1067              	 .loc 1 358 0
+ 1068              	 .cfi_startproc
+ 1069              	 
+ 1070              	 
+ 1071              	 
+ 1072 0000 80B4     	 push {r7}
+ 1073              	.LCFI43:
+ 1074              	 .cfi_def_cfa_offset 4
+ 1075              	 .cfi_offset 7,-4
+ 1076 0002 85B0     	 sub sp,sp,#20
+ 1077              	.LCFI44:
+ 1078              	 .cfi_def_cfa_offset 24
+ 1079 0004 00AF     	 add r7,sp,#0
+ 1080              	.LCFI45:
+ 1081              	 .cfi_def_cfa_register 7
+ 1082 0006 7860     	 str r0,[r7,#4]
+ 359:../SSC/Src/Endtool-3axis.c ****     RxPDO_t *pRxPDO = (RxPDO_t *)pData;
+ 1083              	 .loc 1 359 0
+ 1084 0008 7B68     	 ldr r3,[r7,#4]
+ 1085 000a FB60     	 str r3,[r7,#12]
+ 360:../SSC/Src/Endtool-3axis.c **** 
+ 361:../SSC/Src/Endtool-3axis.c ****     /* Motor 1 */
+ 362:../SSC/Src/Endtool-3axis.c ****     ControlWord0x6040.ControlWord = pRxPDO->ControlWord1;
+ 1086              	 .loc 1 362 0
+ 1087 000c FB68     	 ldr r3,[r7,#12]
+ 1088 000e 1B88     	 ldrh r3,[r3]
+ 1089 0010 9AB2     	 uxth r2,r3
+ 1090 0012 364B     	 ldr r3,.L38
+ 1091 0014 1A80     	 strh r2,[r3]
+ 363:../SSC/Src/Endtool-3axis.c ****     TargetPosition0x607A.TargetPosition = pRxPDO->TargetPosition1;
+ 1092              	 .loc 1 363 0
+ 1093 0016 FB68     	 ldr r3,[r7,#12]
+ 1094 0018 D3F80230 	 ldr r3,[r3,#2]
+ 1095 001c 344A     	 ldr r2,.L38+4
+ 1096 001e 1360     	 str r3,[r2]
+ 364:../SSC/Src/Endtool-3axis.c ****     TargetVelocity0x60FF.TargetVelocity = pRxPDO->TargetVelocity1;
+ 1097              	 .loc 1 364 0
+ 1098 0020 FB68     	 ldr r3,[r7,#12]
+ 1099 0022 D3F80630 	 ldr r3,[r3,#6]
+ 1100 0026 334A     	 ldr r2,.L38+8
+ 1101 0028 1360     	 str r3,[r2]
+ 365:../SSC/Src/Endtool-3axis.c ****     TargetTorque0x6071.TargetTorque = pRxPDO->TargetTorque1;
+ 1102              	 .loc 1 365 0
+ 1103 002a FB68     	 ldr r3,[r7,#12]
+ 1104 002c B3F90A30 	 ldrsh r3,[r3,#10]
+ 1105 0030 9AB2     	 uxth r2,r3
+ 1106 0032 314B     	 ldr r3,.L38+12
+ 1107 0034 1A80     	 strh r2,[r3]
+ 366:../SSC/Src/Endtool-3axis.c ****     ModesOfOperation0x6060.ModesOfOperation = pRxPDO->ModesOfOperation1;
+ 1108              	 .loc 1 366 0
+ 1109 0036 FB68     	 ldr r3,[r7,#12]
+ 1110 0038 1A7B     	 ldrb r2,[r3,#12]
+ 1111 003a 304B     	 ldr r3,.L38+16
+ 1112 003c 1A70     	 strb r2,[r3]
+ 367:../SSC/Src/Endtool-3axis.c ****     PhysicalOutputs0x60FE.Kp = pRxPDO->Kp1;
+ 1113              	 .loc 1 367 0
+ 1114 003e FB68     	 ldr r3,[r7,#12]
+ 1115 0040 D3F80D30 	 ldr r3,[r3,#13]
+ 1116 0044 2E4A     	 ldr r2,.L38+20
+ 1117 0046 5360     	 str r3,[r2,#4]
+ 368:../SSC/Src/Endtool-3axis.c ****     PhysicalOutputs0x60FE.Kd = pRxPDO->Kd1;
+ 1118              	 .loc 1 368 0
+ 1119 0048 FB68     	 ldr r3,[r7,#12]
+ 1120 004a D3F81130 	 ldr r3,[r3,#17]
+ 1121 004e 2C4A     	 ldr r2,.L38+20
+ 1122 0050 9360     	 str r3,[r2,#8]
+ 369:../SSC/Src/Endtool-3axis.c **** 
+ 370:../SSC/Src/Endtool-3axis.c ****     /* Motor 2 */
+ 371:../SSC/Src/Endtool-3axis.c ****     ControlWord0x6440.ControlWord = pRxPDO->ControlWord2;
+ 1123              	 .loc 1 371 0
+ 1124 0052 FB68     	 ldr r3,[r7,#12]
+ 1125 0054 B3F81530 	 ldrh r3,[r3,#21]
+ 1126 0058 9AB2     	 uxth r2,r3
+ 1127 005a 2A4B     	 ldr r3,.L38+24
+ 1128 005c 1A80     	 strh r2,[r3]
+ 372:../SSC/Src/Endtool-3axis.c ****     TargetPosition0x647A.TargetPosition = pRxPDO->TargetPosition2;
+ 1129              	 .loc 1 372 0
+ 1130 005e FB68     	 ldr r3,[r7,#12]
+ 1131 0060 D3F81730 	 ldr r3,[r3,#23]
+ 1132 0064 284A     	 ldr r2,.L38+28
+ 1133 0066 1360     	 str r3,[r2]
+ 373:../SSC/Src/Endtool-3axis.c ****     TargetVelocity0x64FF.TargetVelocity = pRxPDO->TargetVelocity2;
+ 1134              	 .loc 1 373 0
+ 1135 0068 FB68     	 ldr r3,[r7,#12]
+ 1136 006a D3F81B30 	 ldr r3,[r3,#27]
+ 1137 006e 274A     	 ldr r2,.L38+32
+ 1138 0070 1360     	 str r3,[r2]
+ 374:../SSC/Src/Endtool-3axis.c ****     TargetTorque0x6471.TargetTorque = pRxPDO->TargetTorque2;
+ 1139              	 .loc 1 374 0
+ 1140 0072 FB68     	 ldr r3,[r7,#12]
+ 1141 0074 B3F91F30 	 ldrsh r3,[r3,#31]
+ 1142 0078 9AB2     	 uxth r2,r3
+ 1143 007a 254B     	 ldr r3,.L38+36
+ 1144 007c 1A80     	 strh r2,[r3]
+ 375:../SSC/Src/Endtool-3axis.c ****     ModesOfOperation0x6460.ModesOfOperation = pRxPDO->ModesOfOperation2;
+ 1145              	 .loc 1 375 0
+ 1146 007e FB68     	 ldr r3,[r7,#12]
+ 1147 0080 93F82120 	 ldrb r2,[r3,#33]
+ 1148 0084 234B     	 ldr r3,.L38+40
+ 1149 0086 1A70     	 strb r2,[r3]
+ 376:../SSC/Src/Endtool-3axis.c ****     PhysicalOutputs0x64FE.Kp = pRxPDO->Kp2;
+ 1150              	 .loc 1 376 0
+ 1151 0088 FB68     	 ldr r3,[r7,#12]
+ 1152 008a D3F82230 	 ldr r3,[r3,#34]
+ 1153 008e 224A     	 ldr r2,.L38+44
+ 1154 0090 5360     	 str r3,[r2,#4]
+ 377:../SSC/Src/Endtool-3axis.c ****     PhysicalOutputs0x64FE.Kd = pRxPDO->Kd2;
+ 1155              	 .loc 1 377 0
+ 1156 0092 FB68     	 ldr r3,[r7,#12]
+ 1157 0094 D3F82630 	 ldr r3,[r3,#38]
+ 1158 0098 1F4A     	 ldr r2,.L38+44
+ 1159 009a 9360     	 str r3,[r2,#8]
+ 378:../SSC/Src/Endtool-3axis.c **** 
+ 379:../SSC/Src/Endtool-3axis.c ****     /* Motor 3 */
+ 380:../SSC/Src/Endtool-3axis.c ****     ControlWord0x6840.ControlWord = pRxPDO->ControlWord3;
+ 1160              	 .loc 1 380 0
+ 1161 009c FB68     	 ldr r3,[r7,#12]
+ 1162 009e 5B8D     	 ldrh r3,[r3,#42]
+ 1163 00a0 9AB2     	 uxth r2,r3
+ 1164 00a2 1E4B     	 ldr r3,.L38+48
+ 1165 00a4 1A80     	 strh r2,[r3]
+ 381:../SSC/Src/Endtool-3axis.c ****     TargetPosition0x687A.TargetPosition = pRxPDO->TargetPosition3;
+ 1166              	 .loc 1 381 0
+ 1167 00a6 FB68     	 ldr r3,[r7,#12]
+ 1168 00a8 DB6A     	 ldr r3,[r3,#44]
+ 1169 00aa 1D4A     	 ldr r2,.L38+52
+ 1170 00ac 1360     	 str r3,[r2]
+ 382:../SSC/Src/Endtool-3axis.c ****     TargetVelocity0x68FF.TargetVelocity = pRxPDO->TargetVelocity3;
+ 1171              	 .loc 1 382 0
+ 1172 00ae FB68     	 ldr r3,[r7,#12]
+ 1173 00b0 1B6B     	 ldr r3,[r3,#48]
+ 1174 00b2 1C4A     	 ldr r2,.L38+56
+ 1175 00b4 1360     	 str r3,[r2]
+ 383:../SSC/Src/Endtool-3axis.c ****     TargetTorque0x6871.TargetTorque = pRxPDO->TargetTorque3;
+ 1176              	 .loc 1 383 0
+ 1177 00b6 FB68     	 ldr r3,[r7,#12]
+ 1178 00b8 B3F93430 	 ldrsh r3,[r3,#52]
+ 1179 00bc 9AB2     	 uxth r2,r3
+ 1180 00be 1A4B     	 ldr r3,.L38+60
+ 1181 00c0 1A80     	 strh r2,[r3]
+ 384:../SSC/Src/Endtool-3axis.c ****     ModesOfOperation0x6860.ModesOfOperation = pRxPDO->ModesOfOperation3;
+ 1182              	 .loc 1 384 0
+ 1183 00c2 FB68     	 ldr r3,[r7,#12]
+ 1184 00c4 93F83620 	 ldrb r2,[r3,#54]
+ 1185 00c8 184B     	 ldr r3,.L38+64
+ 1186 00ca 1A70     	 strb r2,[r3]
+ 385:../SSC/Src/Endtool-3axis.c ****     PhysicalOutputs0x68FE.Kp = pRxPDO->Kp3;
+ 1187              	 .loc 1 385 0
+ 1188 00cc FB68     	 ldr r3,[r7,#12]
+ 1189 00ce D3F83730 	 ldr r3,[r3,#55]
+ 1190 00d2 174A     	 ldr r2,.L38+68
+ 1191 00d4 5360     	 str r3,[r2,#4]
+ 386:../SSC/Src/Endtool-3axis.c ****     PhysicalOutputs0x68FE.Kd = pRxPDO->Kd3;
+ 1192              	 .loc 1 386 0
+ 1193 00d6 FB68     	 ldr r3,[r7,#12]
+ 1194 00d8 D3F83B30 	 ldr r3,[r3,#59]
+ 1195 00dc 144A     	 ldr r2,.L38+68
+ 1196 00de 9360     	 str r3,[r2,#8]
+ 387:../SSC/Src/Endtool-3axis.c **** }
+ 1197              	 .loc 1 387 0
+ 1198 00e0 1437     	 adds r7,r7,#20
+ 1199              	.LCFI46:
+ 1200              	 .cfi_def_cfa_offset 4
+ 1201 00e2 BD46     	 mov sp,r7
+ 1202              	.LCFI47:
+ 1203              	 .cfi_def_cfa_register 13
+ 1204              	 
+ 1205 00e4 5DF8047B 	 ldr r7,[sp],#4
+ 1206              	.LCFI48:
+ 1207              	 .cfi_restore 7
+ 1208              	 .cfi_def_cfa_offset 0
+ 1209 00e8 7047     	 bx lr
+ 1210              	.L39:
+ 1211 00ea 00BF     	 .align 2
+ 1212              	.L38:
+ 1213 00ec 00000000 	 .word ControlWord0x6040
+ 1214 00f0 00000000 	 .word TargetPosition0x607A
+ 1215 00f4 00000000 	 .word TargetVelocity0x60FF
+ 1216 00f8 00000000 	 .word TargetTorque0x6071
+ 1217 00fc 00000000 	 .word ModesOfOperation0x6060
+ 1218 0100 00000000 	 .word PhysicalOutputs0x60FE
+ 1219 0104 00000000 	 .word ControlWord0x6440
+ 1220 0108 00000000 	 .word TargetPosition0x647A
+ 1221 010c 00000000 	 .word TargetVelocity0x64FF
+ 1222 0110 00000000 	 .word TargetTorque0x6471
+ 1223 0114 00000000 	 .word ModesOfOperation0x6460
+ 1224 0118 00000000 	 .word PhysicalOutputs0x64FE
+ 1225 011c 00000000 	 .word ControlWord0x6840
+ 1226 0120 00000000 	 .word TargetPosition0x687A
+ 1227 0124 00000000 	 .word TargetVelocity0x68FF
+ 1228 0128 00000000 	 .word TargetTorque0x6871
+ 1229 012c 00000000 	 .word ModesOfOperation0x6860
+ 1230 0130 00000000 	 .word PhysicalOutputs0x68FE
+ 1231              	 .cfi_endproc
+ 1232              	.LFE184:
+ 1234              	 .section .text.APPL_Application,"ax",%progbits
+ 1235              	 .align 2
+ 1236              	 .global APPL_Application
+ 1237              	 .thumb
+ 1238              	 .thumb_func
+ 1240              	APPL_Application:
+ 1241              	.LFB185:
+ 388:../SSC/Src/Endtool-3axis.c **** 
+ 389:../SSC/Src/Endtool-3axis.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 390:../SSC/Src/Endtool-3axis.c **** /**
+ 391:../SSC/Src/Endtool-3axis.c **** \brief    This function will called from the synchronisation ISR 
+ 392:../SSC/Src/Endtool-3axis.c ****             or from the mainloop if no synchronisation is supported
+ 393:../SSC/Src/Endtool-3axis.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 394:../SSC/Src/Endtool-3axis.c **** void APPL_Application(void)
+ 395:../SSC/Src/Endtool-3axis.c **** {
+ 1242              	 .loc 1 395 0
+ 1243              	 .cfi_startproc
+ 1244              	 
+ 1245              	 
+ 1246 0000 80B5     	 push {r7,lr}
+ 1247              	.LCFI49:
+ 1248              	 .cfi_def_cfa_offset 8
+ 1249              	 .cfi_offset 7,-8
+ 1250              	 .cfi_offset 14,-4
+ 1251 0002 00AF     	 add r7,sp,#0
+ 1252              	.LCFI50:
+ 1253              	 .cfi_def_cfa_register 7
+ 396:../SSC/Src/Endtool-3axis.c ****     /* 
+ 397:../SSC/Src/Endtool-3axis.c ****      * This function should be modified to call your motor control logic.
+ 398:../SSC/Src/Endtool-3axis.c ****      * The RxPDO objects contain the commanded values from PC.
+ 399:../SSC/Src/Endtool-3axis.c ****      * Update TxPDO objects with actual motor feedback values.
+ 400:../SSC/Src/Endtool-3axis.c ****      * 
+ 401:../SSC/Src/Endtool-3axis.c ****      * Example:
+ 402:../SSC/Src/Endtool-3axis.c ****      * - Read motor encoder values -> update PositionActualValue0x6064, etc.
+ 403:../SSC/Src/Endtool-3axis.c ****      * - Read motor current -> update TorqueActualValue0x6077, etc.
+ 404:../SSC/Src/Endtool-3axis.c ****      * - Echo Kp/Kd values for verification
+ 405:../SSC/Src/Endtool-3axis.c ****      */
+ 406:../SSC/Src/Endtool-3axis.c ****     
+ 407:../SSC/Src/Endtool-3axis.c ****     /* Echo Kp/Kd values for verification */
+ 408:../SSC/Src/Endtool-3axis.c ****     DigitalInputs0x60FD.Kp_echo = PhysicalOutputs0x60FE.Kp;
+ 1254              	 .loc 1 408 0
+ 1255 0004 134B     	 ldr r3,.L41
+ 1256 0006 5B68     	 ldr r3,[r3,#4]
+ 1257 0008 134A     	 ldr r2,.L41+4
+ 1258 000a 5360     	 str r3,[r2,#4]
+ 409:../SSC/Src/Endtool-3axis.c ****     DigitalInputs0x60FD.Kd_echo = PhysicalOutputs0x60FE.Kd;
+ 1259              	 .loc 1 409 0
+ 1260 000c 114B     	 ldr r3,.L41
+ 1261 000e 9B68     	 ldr r3,[r3,#8]
+ 1262 0010 114A     	 ldr r2,.L41+4
+ 1263 0012 9360     	 str r3,[r2,#8]
+ 410:../SSC/Src/Endtool-3axis.c ****     DigitalInputs0x64FD.Kp_echo = PhysicalOutputs0x64FE.Kp;
+ 1264              	 .loc 1 410 0
+ 1265 0014 114B     	 ldr r3,.L41+8
+ 1266 0016 5B68     	 ldr r3,[r3,#4]
+ 1267 0018 114A     	 ldr r2,.L41+12
+ 1268 001a 5360     	 str r3,[r2,#4]
+ 411:../SSC/Src/Endtool-3axis.c ****     DigitalInputs0x64FD.Kd_echo = PhysicalOutputs0x64FE.Kd;
+ 1269              	 .loc 1 411 0
+ 1270 001c 0F4B     	 ldr r3,.L41+8
+ 1271 001e 9B68     	 ldr r3,[r3,#8]
+ 1272 0020 0F4A     	 ldr r2,.L41+12
+ 1273 0022 9360     	 str r3,[r2,#8]
+ 412:../SSC/Src/Endtool-3axis.c ****     DigitalInputs0x68FD.Kp_echo = PhysicalOutputs0x68FE.Kp;
+ 1274              	 .loc 1 412 0
+ 1275 0024 0F4B     	 ldr r3,.L41+16
+ 1276 0026 5B68     	 ldr r3,[r3,#4]
+ 1277 0028 0F4A     	 ldr r2,.L41+20
+ 1278 002a 5360     	 str r3,[r2,#4]
+ 413:../SSC/Src/Endtool-3axis.c ****     DigitalInputs0x68FD.Kd_echo = PhysicalOutputs0x68FE.Kd;
+ 1279              	 .loc 1 413 0
+ 1280 002c 0D4B     	 ldr r3,.L41+16
+ 1281 002e 9B68     	 ldr r3,[r3,#8]
+ 1282 0030 0D4A     	 ldr r2,.L41+20
+ 1283 0032 9360     	 str r3,[r2,#8]
+ 414:../SSC/Src/Endtool-3axis.c **** 
+ 415:../SSC/Src/Endtool-3axis.c ****     /* Echo ModesOfOperation to ModesOfOperationDisplay */
+ 416:../SSC/Src/Endtool-3axis.c ****     ModesOfOperationDisplay0x6061.ModesOfOperationDisplay = ModesOfOperation0x6060.ModesOfOperation
+ 1284              	 .loc 1 416 0
+ 1285 0034 0D4B     	 ldr r3,.L41+24
+ 1286 0036 1A78     	 ldrb r2,[r3]
+ 1287 0038 0D4B     	 ldr r3,.L41+28
+ 1288 003a 1A70     	 strb r2,[r3]
+ 417:../SSC/Src/Endtool-3axis.c ****     ModesOfOperationDisplay0x6461.ModesOfOperationDisplay = ModesOfOperation0x6460.ModesOfOperation
+ 1289              	 .loc 1 417 0
+ 1290 003c 0D4B     	 ldr r3,.L41+32
+ 1291 003e 1A78     	 ldrb r2,[r3]
+ 1292 0040 0D4B     	 ldr r3,.L41+36
+ 1293 0042 1A70     	 strb r2,[r3]
+ 418:../SSC/Src/Endtool-3axis.c ****     ModesOfOperationDisplay0x6861.ModesOfOperationDisplay = ModesOfOperation0x6860.ModesOfOperation
+ 1294              	 .loc 1 418 0
+ 1295 0044 0D4B     	 ldr r3,.L41+40
+ 1296 0046 1A78     	 ldrb r2,[r3]
+ 1297 0048 0D4B     	 ldr r3,.L41+44
+ 1298 004a 1A70     	 strb r2,[r3]
+ 419:../SSC/Src/Endtool-3axis.c **** 
+ 420:../SSC/Src/Endtool-3axis.c ****     /* Call your motor control processing function here */
+ 421:../SSC/Src/Endtool-3axis.c ****     extern void process_app(void);
+ 422:../SSC/Src/Endtool-3axis.c ****     process_app();
+ 1299              	 .loc 1 422 0
+ 1300 004c FFF7FEFF 	 bl process_app
+ 423:../SSC/Src/Endtool-3axis.c **** }
+ 1301              	 .loc 1 423 0
+ 1302 0050 80BD     	 pop {r7,pc}
+ 1303              	.L42:
+ 1304 0052 00BF     	 .align 2
+ 1305              	.L41:
+ 1306 0054 00000000 	 .word PhysicalOutputs0x60FE
+ 1307 0058 00000000 	 .word DigitalInputs0x60FD
+ 1308 005c 00000000 	 .word PhysicalOutputs0x64FE
+ 1309 0060 00000000 	 .word DigitalInputs0x64FD
+ 1310 0064 00000000 	 .word PhysicalOutputs0x68FE
+ 1311 0068 00000000 	 .word DigitalInputs0x68FD
+ 1312 006c 00000000 	 .word ModesOfOperation0x6060
+ 1313 0070 00000000 	 .word ModesOfOperationDisplay0x6061
+ 1314 0074 00000000 	 .word ModesOfOperation0x6460
+ 1315 0078 00000000 	 .word ModesOfOperationDisplay0x6461
+ 1316 007c 00000000 	 .word ModesOfOperation0x6860
+ 1317 0080 00000000 	 .word ModesOfOperationDisplay0x6861
+ 1318              	 .cfi_endproc
+ 1319              	.LFE185:
+ 1321              	 .text
+ 1322              	.Letext0:
+ 1323              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 1324              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 1325              	 .file 4 "../SSC/Src/sdoserv.h"
+ 1326              	 .file 5 "../SSC/Src/objdef.h"
+ 1327              	 .file 6 "../SSC/Src/Endtool-3axisObjects.h"
+ 1328              	 .file 7 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 1329              	 .file 8 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/CMSIS/Include/core_cm4.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 Endtool-3axis.c
+    {standard input}:24     .bss.ControlWord0x6040:00000000 ControlWord0x6040
+    {standard input}:21     .bss.ControlWord0x6040:00000000 $d
+    {standard input}:31     .bss.ControlWord0x6440:00000000 ControlWord0x6440
+    {standard input}:28     .bss.ControlWord0x6440:00000000 $d
+    {standard input}:38     .bss.ControlWord0x6840:00000000 ControlWord0x6840
+    {standard input}:35     .bss.ControlWord0x6840:00000000 $d
+    {standard input}:45     .bss.TargetPosition0x607A:00000000 TargetPosition0x607A
+    {standard input}:42     .bss.TargetPosition0x607A:00000000 $d
+    {standard input}:52     .bss.TargetPosition0x647A:00000000 TargetPosition0x647A
+    {standard input}:49     .bss.TargetPosition0x647A:00000000 $d
+    {standard input}:59     .bss.TargetPosition0x687A:00000000 TargetPosition0x687A
+    {standard input}:56     .bss.TargetPosition0x687A:00000000 $d
+    {standard input}:66     .bss.TargetVelocity0x60FF:00000000 TargetVelocity0x60FF
+    {standard input}:63     .bss.TargetVelocity0x60FF:00000000 $d
+    {standard input}:73     .bss.TargetVelocity0x64FF:00000000 TargetVelocity0x64FF
+    {standard input}:70     .bss.TargetVelocity0x64FF:00000000 $d
+    {standard input}:80     .bss.TargetVelocity0x68FF:00000000 TargetVelocity0x68FF
+    {standard input}:77     .bss.TargetVelocity0x68FF:00000000 $d
+    {standard input}:87     .bss.TargetTorque0x6071:00000000 TargetTorque0x6071
+    {standard input}:84     .bss.TargetTorque0x6071:00000000 $d
+    {standard input}:94     .bss.TargetTorque0x6471:00000000 TargetTorque0x6471
+    {standard input}:91     .bss.TargetTorque0x6471:00000000 $d
+    {standard input}:101    .bss.TargetTorque0x6871:00000000 TargetTorque0x6871
+    {standard input}:98     .bss.TargetTorque0x6871:00000000 $d
+    {standard input}:108    .bss.ModesOfOperation0x6060:00000000 ModesOfOperation0x6060
+    {standard input}:105    .bss.ModesOfOperation0x6060:00000000 $d
+    {standard input}:115    .bss.ModesOfOperation0x6460:00000000 ModesOfOperation0x6460
+    {standard input}:112    .bss.ModesOfOperation0x6460:00000000 $d
+    {standard input}:122    .bss.ModesOfOperation0x6860:00000000 ModesOfOperation0x6860
+    {standard input}:119    .bss.ModesOfOperation0x6860:00000000 $d
+    {standard input}:129    .data.PhysicalOutputs0x60FE:00000000 PhysicalOutputs0x60FE
+    {standard input}:126    .data.PhysicalOutputs0x60FE:00000000 $d
+    {standard input}:139    .data.PhysicalOutputs0x64FE:00000000 PhysicalOutputs0x64FE
+    {standard input}:136    .data.PhysicalOutputs0x64FE:00000000 $d
+    {standard input}:149    .data.PhysicalOutputs0x68FE:00000000 PhysicalOutputs0x68FE
+    {standard input}:146    .data.PhysicalOutputs0x68FE:00000000 $d
+    {standard input}:159    .bss.StatusWord0x6041:00000000 StatusWord0x6041
+    {standard input}:156    .bss.StatusWord0x6041:00000000 $d
+    {standard input}:166    .bss.StatusWord0x6441:00000000 StatusWord0x6441
+    {standard input}:163    .bss.StatusWord0x6441:00000000 $d
+    {standard input}:173    .bss.StatusWord0x6841:00000000 StatusWord0x6841
+    {standard input}:170    .bss.StatusWord0x6841:00000000 $d
+    {standard input}:180    .bss.PositionActualValue0x6064:00000000 PositionActualValue0x6064
+    {standard input}:177    .bss.PositionActualValue0x6064:00000000 $d
+    {standard input}:187    .bss.PositionActualValue0x6464:00000000 PositionActualValue0x6464
+    {standard input}:184    .bss.PositionActualValue0x6464:00000000 $d
+    {standard input}:194    .bss.PositionActualValue0x6864:00000000 PositionActualValue0x6864
+    {standard input}:191    .bss.PositionActualValue0x6864:00000000 $d
+    {standard input}:201    .bss.VelocityActualValue0x606C:00000000 VelocityActualValue0x606C
+    {standard input}:198    .bss.VelocityActualValue0x606C:00000000 $d
+    {standard input}:208    .bss.VelocityActualValue0x646C:00000000 VelocityActualValue0x646C
+    {standard input}:205    .bss.VelocityActualValue0x646C:00000000 $d
+    {standard input}:215    .bss.VelocityActualValue0x686C:00000000 VelocityActualValue0x686C
+    {standard input}:212    .bss.VelocityActualValue0x686C:00000000 $d
+    {standard input}:222    .bss.TorqueActualValue0x6077:00000000 TorqueActualValue0x6077
+    {standard input}:219    .bss.TorqueActualValue0x6077:00000000 $d
+    {standard input}:229    .bss.TorqueActualValue0x6477:00000000 TorqueActualValue0x6477
+    {standard input}:226    .bss.TorqueActualValue0x6477:00000000 $d
+    {standard input}:236    .bss.TorqueActualValue0x6877:00000000 TorqueActualValue0x6877
+    {standard input}:233    .bss.TorqueActualValue0x6877:00000000 $d
+    {standard input}:243    .bss.ModesOfOperationDisplay0x6061:00000000 ModesOfOperationDisplay0x6061
+    {standard input}:240    .bss.ModesOfOperationDisplay0x6061:00000000 $d
+    {standard input}:250    .bss.ModesOfOperationDisplay0x6461:00000000 ModesOfOperationDisplay0x6461
+    {standard input}:247    .bss.ModesOfOperationDisplay0x6461:00000000 $d
+    {standard input}:257    .bss.ModesOfOperationDisplay0x6861:00000000 ModesOfOperationDisplay0x6861
+    {standard input}:254    .bss.ModesOfOperationDisplay0x6861:00000000 $d
+    {standard input}:264    .data.DigitalInputs0x60FD:00000000 DigitalInputs0x60FD
+    {standard input}:261    .data.DigitalInputs0x60FD:00000000 $d
+    {standard input}:274    .data.DigitalInputs0x64FD:00000000 DigitalInputs0x64FD
+    {standard input}:271    .data.DigitalInputs0x64FD:00000000 $d
+    {standard input}:284    .data.DigitalInputs0x68FD:00000000 DigitalInputs0x68FD
+    {standard input}:281    .data.DigitalInputs0x68FD:00000000 $d
+    {standard input}:294    .data.RxPDOMapping0x1600:00000000 RxPDOMapping0x1600
+    {standard input}:291    .data.RxPDOMapping0x1600:00000000 $d
+    {standard input}:323    .data.TxPDOMapping0x1A00:00000000 TxPDOMapping0x1A00
+    {standard input}:320    .data.TxPDOMapping0x1A00:00000000 $d
+    {standard input}:352    .data.sRxPDOassign:00000000 sRxPDOassign
+    {standard input}:349    .data.sRxPDOassign:00000000 $d
+    {standard input}:360    .data.sTxPDOassign:00000000 sTxPDOassign
+    {standard input}:357    .data.sTxPDOassign:00000000 $d
+    {standard input}:364    .text.APPL_AckErrorInd:00000000 $t
+    {standard input}:369    .text.APPL_AckErrorInd:00000000 APPL_AckErrorInd
+    {standard input}:406    .text.APPL_StartMailboxHandler:00000000 $t
+    {standard input}:411    .text.APPL_StartMailboxHandler:00000000 APPL_StartMailboxHandler
+    {standard input}:442    .text.APPL_StopMailboxHandler:00000000 $t
+    {standard input}:447    .text.APPL_StopMailboxHandler:00000000 APPL_StopMailboxHandler
+    {standard input}:478    .text.APPL_StartInputHandler:00000000 $t
+    {standard input}:483    .text.APPL_StartInputHandler:00000000 APPL_StartInputHandler
+    {standard input}:521    .text.APPL_StopInputHandler:00000000 $t
+    {standard input}:526    .text.APPL_StopInputHandler:00000000 APPL_StopInputHandler
+    {standard input}:557    .text.APPL_StartOutputHandler:00000000 $t
+    {standard input}:562    .text.APPL_StartOutputHandler:00000000 APPL_StartOutputHandler
+    {standard input}:593    .text.APPL_StopOutputHandler:00000000 $t
+    {standard input}:598    .text.APPL_StopOutputHandler:00000000 APPL_StopOutputHandler
+    {standard input}:629    .text.APPL_GenerateMapping:00000000 $t
+    {standard input}:634    .text.APPL_GenerateMapping:00000000 APPL_GenerateMapping
+    {standard input}:885    .text.APPL_GenerateMapping:00000160 $d
+    {standard input}:891    .text.APPL_InputMapping:00000000 $t
+    {standard input}:896    .text.APPL_InputMapping:00000000 APPL_InputMapping
+    {standard input}:1038   .text.APPL_InputMapping:000000dc $d
+    {standard input}:1060   .text.APPL_OutputMapping:00000000 $t
+    {standard input}:1065   .text.APPL_OutputMapping:00000000 APPL_OutputMapping
+    {standard input}:1213   .text.APPL_OutputMapping:000000ec $d
+    {standard input}:1235   .text.APPL_Application:00000000 $t
+    {standard input}:1240   .text.APPL_Application:00000000 APPL_Application
+    {standard input}:1306   .text.APPL_Application:00000054 $d
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+OBJ_GetObjectHandle
+OBJ_GetEntryOffset
+process_app

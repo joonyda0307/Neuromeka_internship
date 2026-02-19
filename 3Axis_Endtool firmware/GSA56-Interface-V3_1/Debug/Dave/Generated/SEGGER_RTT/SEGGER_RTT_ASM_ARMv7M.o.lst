@@ -1,0 +1,324 @@
+   1              	# 1 "../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S"
+   1              	/*********************************************************************
+   0              	
+   0              	
+   0              	
+   2              	*                   (c) SEGGER Microcontroller GmbH                  *
+   3              	*                        The Embedded Experts                        *
+   4              	*                           www.segger.com                           *
+   5              	**********************************************************************
+   6              	
+   7              	-------------------------- END-OF-HEADER -----------------------------
+   8              	
+   9              	File    : SEGGER_RTT_ASM_ARMv7M.S
+  10              	Purpose : Assembler implementation of RTT functions for ARMv7M
+  11              	
+  12              	Additional information:
+  13              	  This module is written to be assembler-independent and works with
+  14              	  GCC and clang (Embedded Studio) and IAR.
+  15              	*/
+  16              	
+  17              	#define SEGGER_RTT_ASM      // Used to control processed input from header file
+  18              	#include "SEGGER_RTT.h"
+   1              	/*********************************************************************
+   2              	*                    SEGGER Microcontroller GmbH                     *
+   3              	*                        The Embedded Experts                        *
+   4              	**********************************************************************
+   5              	*                                                                    *
+   6              	*            (c) 1995 - 2019 SEGGER Microcontroller GmbH             *
+   7              	*                                                                    *
+   8              	*       www.segger.com     Support: support@segger.com               *
+   9              	*                                                                    *
+  10              	**********************************************************************
+  11              	*                                                                    *
+  12              	*       SEGGER RTT * Real Time Transfer for embedded targets         *
+  13              	*                                                                    *
+  14              	**********************************************************************
+  15              	*                                                                    *
+  16              	* All rights reserved.                                               *
+  17              	*                                                                    *
+  18              	* SEGGER strongly recommends to not make any changes                 *
+  19              	* to or modify the source code of this software in order to stay     *
+  20              	* compatible with the RTT protocol and J-Link.                       *
+  21              	*                                                                    *
+  22              	* Redistribution and use in source and binary forms, with or         *
+  23              	* without modification, are permitted provided that the following    *
+  24              	* condition is met:                                                  *
+  25              	*                                                                    *
+  26              	* o Redistributions of source code must retain the above copyright   *
+  27              	*   notice, this condition and the following disclaimer.             *
+  28              	*                                                                    *
+  29              	* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND             *
+  30              	* CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,        *
+  31              	* INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF           *
+  32              	* MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE           *
+  33              	* DISCLAIMED. IN NO EVENT SHALL SEGGER Microcontroller BE LIABLE FOR *
+  34              	* ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR           *
+  35              	* CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT  *
+  36              	* OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;    *
+  37              	* OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF      *
+  38              	* LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT          *
+  39              	* (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE  *
+  40              	* USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH   *
+  41              	* DAMAGE.                                                            *
+  42              	*                                                                    *
+  43              	**********************************************************************
+  44              	*                                                                    *
+  45              	*       RTT version: 6.94                                           *
+  46              	*                                                                    *
+  47              	**********************************************************************
+  48              	
+  49              	---------------------------END-OF-HEADER------------------------------
+  50              	File    : SEGGER_RTT.h
+  51              	Purpose : Implementation of SEGGER real-time transfer which allows
+  52              	          real-time communication on targets which support debugger 
+  53              	          memory accesses while the CPU is running.
+  54              	Revision: $Rev: 20869 $
+  55              	----------------------------------------------------------------------
+  56              	*/
+  57              	
+  58              	#ifndef SEGGER_RTT_H
+  59              	#define SEGGER_RTT_H
+  60              	
+  61              	#include "SEGGER_RTT_Conf.h"
+   1              	
+  62              	
+  19              	
+  20              	/*********************************************************************
+  21              	*
+  22              	*       Defines, fixed
+  23              	*
+  24              	**********************************************************************
+  25              	*/
+  26              	
+  27              	#define _CCIAR   0
+  28              	#define _CCCLANG 1
+  29              	
+  30              	#if (defined __SES_ARM) || (defined __GNUC__) || (defined __clang__)
+  31              	  #define _CC_TYPE             _CCCLANG
+  32              	  #define _PUB_SYM             .global
+  33              	  #define _EXT_SYM             .extern
+  34              	  #define _END                 .end
+  35              	  #define _WEAK                .weak
+  36              	  #define _THUMB_FUNC          .thumb_func
+  37              	  #define _THUMB_CODE          .code 16
+  38              	  #define _WORD                .word
+  39              	  #define _SECTION(Sect, Type, AlignExp) .section Sect ##, "ax"
+  40              	  #define _ALIGN(Exp)          .align Exp 
+  41              	  #define _PLACE_LITS          .ltorg
+  42              	  #define _DATA_SECT_START 
+  43              	  #define _C_STARTUP           _start
+  44              	  #define _STACK_END           __stack_end__
+  45              	  #define _RAMFUNC
+  46              	  //
+  47              	  // .text     => Link to flash
+  48              	  // .fast     => Link to RAM
+  49              	  // OtherSect => Usually link to RAM
+  50              	  // Alignment is 2^x
+  51              	  //
+  52              	#elif defined (__IASMARM__)
+  53              	  #define _CC_TYPE             _CCIAR
+  54              	  #define _PUB_SYM             PUBLIC
+  55              	  #define _EXT_SYM             EXTERN
+  56              	  #define _END                 END
+  57              	  #define _WEAK                _WEAK
+  58              	  #define _THUMB_FUNC
+  59              	  #define _THUMB_CODE          THUMB
+  60              	  #define _WORD                DCD
+  61              	  #define _SECTION(Sect, Type, AlignExp) SECTION Sect ## : ## Type ## :REORDER:NOROOT ## (AlignExp)
+  62              	  #define _ALIGN(Exp)          alignrom Exp 
+  63              	  #define _PLACE_LITS
+  64              	  #define _DATA_SECT_START     DATA
+  65              	  #define _C_STARTUP           __iar_program_start
+  66              	  #define _STACK_END           sfe(CSTACK)
+  67              	  #define _RAMFUNC             SECTION_TYPE SHT_PROGBITS, SHF_WRITE | SHF_EXECINSTR
+  68              	  //
+  69              	  // .text     => Link to flash
+  70              	  // .textrw   => Link to RAM
+  71              	  // OtherSect => Usually link to RAM
+  72              	  // NOROOT    => Allows linker to throw away the function, if not referenced
+  73              	  // Alignment is 2^x
+  74              	  //
+  75              	#endif
+  76              	
+  77              	#if (_CC_TYPE == _CCIAR)
+  78              	        NAME SEGGER_RTT_ASM_ARMv7M
+  79              	#else
+  80              	        .syntax unified
+  81              	#endif
+  82              	
+  83              	#if defined (RTT_USE_ASM) && (RTT_USE_ASM == 1)
+  84              	        #define SHT_PROGBITS 0x1
+  85              	
+  86              	/*********************************************************************
+  87              	*
+  88              	*       Public / external symbols
+  89              	*
+  90              	**********************************************************************
+  91              	*/
+  92              	
+  93              	        _EXT_SYM __aeabi_memcpy
+  94              	        _EXT_SYM __aeabi_memcpy4
+  95              	        _EXT_SYM _SEGGER_RTT
+  96              	
+  97              	        _PUB_SYM SEGGER_RTT_ASM_WriteSkipNoLock
+  98              	
+  99              	/*********************************************************************
+ 100              	*
+ 101              	*       SEGGER_RTT_WriteSkipNoLock
+ 102              	*
+ 103              	*  Function description
+ 104              	*    Stores a specified number of characters in SEGGER RTT
+ 105              	*    control block which is then read by the host.
+ 106              	*    SEGGER_RTT_WriteSkipNoLock does not lock the application and
+ 107              	*    skips all data, if the data does not fit into the buffer.
+ 108              	*
+ 109              	*  Parameters
+ 110              	*    BufferIndex  Index of "Up"-buffer to be used (e.g. 0 for "Terminal").
+ 111              	*    pBuffer      Pointer to character array. Does not need to point to a \0 terminated string.
+ 112              	*    NumBytes     Number of bytes to be stored in the SEGGER RTT control block.
+ 113              	*                 MUST be > 0!!!
+ 114              	*                 This is done for performance reasons, so no initial check has do be done.
+ 115              	*
+ 116              	*  Return value
+ 117              	*    1: Data has been copied
+ 118              	*    0: No space, data has not been copied
+ 119              	*
+ 120              	*  Notes
+ 121              	*    (1) If there is not enough space in the "Up"-buffer, all data is dropped.
+ 122              	*    (2) For performance reasons this function does not call Init()
+ 123              	*        and may only be called after RTT has been initialized.
+ 124              	*        Either by calling SEGGER_RTT_Init() or calling another RTT API function first.
+ 125              	*/
+ 126              	        _SECTION(.text, CODE, 2)
+ 127              	        _ALIGN(2)
+ 128              	        _THUMB_FUNC
+ 129              	SEGGER_RTT_ASM_WriteSkipNoLock:   // unsigned SEGGER_RTT_WriteSkipNoLock(unsigned BufferIndex, cons
+ 130              	        //
+ 131              	        // Cases:
+ 132              	        //   1) RdOff <= WrOff => Space until wrap-around is sufficient
+ 133              	        //   2) RdOff <= WrOff => Space after wrap-around needed (copy in 2 chunks)
+ 134              	        //   3) RdOff <  WrOff => No space in buf
+ 135              	        //   4) RdOff >  WrOff => Space is sufficient
+ 136              	        //   5) RdOff >  WrOff => No space in buf
+ 137              	        //
+ 138              	        // 1) is the most common case for large buffers and assuming that J-Link reads the data fas
+ 139              	        //
+ 140              	        // Register usage:
+ 141              	        //   R0 Temporary needed as RdOff, <Tmp> register later on
+ 142              	        //   R1 pData
+ 143              	        //   R2 <NumBytes>
+ 144              	        //   R3 <Tmp> register. Hold free for subroutine calls
+ 145              	        //   R4 <Rem>
+ 146              	        //   R5 pRing->pBuffer
+ 147              	        //   R6 pRing (Points to active struct SEGGER_RTT_BUFFER_DOWN)
+ 148              	        //   R7 WrOff
+ 149              	        //
+ 150 0000 F0B4     	        PUSH     {R4-R7}
+ 151 0002 00EB4003 	        ADD      R3,R0,R0, LSL #+1
+ 152 0006 DFF88800 	        LDR.W    R0,=_SEGGER_RTT                 // pRing = &_SEGGER_RTT.aUp[BufferIndex];
+ 153 000a 00EBC300 	        ADD      R0,R0,R3, LSL #+3
+ 154 000e 00F11806 	        ADD      R6,R0,#+24
+ 155 0012 3069     	        LDR      R0,[R6, #+16]                   // RdOff = pRing->RdOff;
+ 156 0014 F768     	        LDR      R7,[R6, #+12]                   // WrOff = pRing->WrOff;
+ 157 0016 7568     	        LDR      R5,[R6, #+4]                    // pRing->pBuffer
+ 158 0018 8742     	        CMP      R7,R0
+ 159 001a 32D3     	        BCC.N    _CheckCase4                     // if (RdOff <= WrOff) {                          
+ 160              	        //
+ 161              	        // Handling for case 1, later on identical to case 4
+ 162              	        //
+ 163 001c B368     	        LDR      R3,[R6, #+8]                    //  Avail = pRing->SizeOfBuffer - WrOff - 1u;     
+ 164 001e DC1B     	        SUBS     R4,R3,R7                        // <Rem> (Used in case we jump into case 2 afterwa
+ 165 0020 631E     	        SUBS     R3,R4,#+1                       // <Avail>
+ 166 0022 9342     	        CMP      R3,R2
+ 167 0024 14D3     	        BCC.N    _CheckCase2                     // if (Avail >= NumBytes) {  => Case 1)?
+ 168              	_Case4:
+ 169 0026 7D19     	        ADDS     R5,R7,R5                        // pBuffer += WrOff
+ 170 0028 D019     	        ADDS     R0,R2,R7                        // v = WrOff + NumBytes
+ 171              	        //
+ 172              	        // 2x unrolling for the copy loop that is used most of the time
+ 173              	        // This is a special optimization for small SystemView packets and makes them even faster
+ 174              	        //
+ 175 002a 00BF     	        _ALIGN(2)
+ 176              	_LoopCopyStraight:                               // memcpy(pRing->pBuffer + WrOff, pData, NumBytes)
+ 177 002c 11F8013B 	        LDRB     R3,[R1], #+1
+ 178 0030 05F8013B 	        STRB     R3,[R5], #+1                    // *pDest++ = *pSrc++
+ 179 0034 013A     	        SUBS     R2,R2,#+1
+ 180 0036 05D0     	        BEQ      _CSDone
+ 181 0038 11F8013B 	        LDRB     R3,[R1], #+1
+ 182 003c 05F8013B 	        STRB     R3,[R5], #+1                    // *pDest++ = *pSrc++
+ 183 0040 013A     	        SUBS     R2,R2,#+1
+ 184 0042 F3D1     	        BNE      _LoopCopyStraight
+ 185              	_CSDone:
+ 186              	#if _CORE_NEEDS_DMB                              // Do not slow down cores that do not need a DMB i
+ 187 0044 BFF35F8F 	        DMB                                      // Cortex-M7 may delay memory writes and also chan
+ 188              	#endif
+ 189 0048 F060     	        STR      R0,[R6, #+12]                   // pRing->WrOff = WrOff + NumBytes;
+ 190 004a 0120     	        MOVS     R0,#+1
+ 191 004c F0BC     	        POP      {R4-R7}
+ 192 004e 7047     	        BX       LR                              // Return 1
+ 193              	_CheckCase2:
+ 194 0050 C018     	        ADDS     R0,R0,R3                        // Avail += RdOff; => Space incl. wrap-around
+ 195 0052 9042     	        CMP      R0,R2
+ 196 0054 19D3     	        BCC.N    _Case3                          // if (Avail >= NumBytes) {           => Case 2? =
+ 197              	        //
+ 198              	        // Handling for case 2
+ 199              	        //
+ 200 0056 7819     	        ADDS     R0,R7,R5                        // v = pRing->pBuffer + WrOff => Do not change pRi
+ 201 0058 121B     	        SUBS     R2,R2,R4                        // NumBytes -= Rem;  (Rem = pRing->SizeOfBuffer - 
+ 202              	_LoopCopyBeforeWrapAround:                       // memcpy(pRing->pBuffer + WrOff, pData, Rem); => 
+ 203 005a 11F8013B 	        LDRB     R3,[R1], #+1
+ 204 005e 00F8013B 	        STRB     R3,[R0], #+1                    // *pDest++ = *pSrc++
+ 205 0062 013C     	        SUBS     R4,R4,#+1
+ 206 0064 F9D1     	        BNE      _LoopCopyBeforeWrapAround
+ 207              	        //
+ 208              	        // Special case: First check that assumed RdOff == 0 calculated that last element before wr
+ 209              	        // But 2nd check (considering space until wrap-around and until RdOff) revealed that RdOff 
+ 210              	        // In this case, we may use a copy straight until buffer end anyway without needing to copy
+ 211              	        // Therefore, check if 2nd memcpy is necessary at all
+ 212              	        //
+ 213 0066 141C     	        ADDS     R4,R2,#+0                       // Save <NumBytes> (needed as counter in loop but 
+ 214 0068 05D0     	        BEQ.N    _No2ChunkNeeded                 // if (NumBytes) {
+ 215              	_LoopCopyAfterWrapAround:                        // memcpy(pRing->pBuffer, pData + Rem, NumBytes);
+ 216 006a 11F8013B 	        LDRB     R3,[R1], #+1                    // pData already points to the next src byte due t
+ 217 006e 05F8013B 	        STRB     R3,[R5], #+1                    // *pDest++ = *pSrc++
+ 218 0072 013A     	        SUBS     R2,R2,#+1
+ 219 0074 F9D1     	        BNE      _LoopCopyAfterWrapAround
+ 220              	_No2ChunkNeeded:
+ 221              	#if _CORE_NEEDS_DMB                              // Do not slow down cores that do not need a DMB i
+ 222 0076 BFF35F8F 	        DMB                                      // Cortex-M7 may delay memory writes and also chan
+ 223              	#endif
+ 224 007a F460     	        STR      R4,[R6, #+12]                   // pRing->WrOff = NumBytes; => Must be written aft
+ 225 007c 0120     	        MOVS     R0,#+1
+ 226 007e F0BC     	        POP      {R4-R7}
+ 227 0080 7047     	        BX       LR                              // Return 1
+ 228              	_CheckCase4:
+ 229 0082 C01B     	        SUBS     R0,R0,R7
+ 230 0084 0138     	        SUBS     R0,R0,#+1                       // Avail = RdOff - WrOff - 1u;
+ 231 0086 9042     	        CMP      R0,R2
+ 232 0088 CDD2     	        BCS.N    _Case4                          // if (Avail >= NumBytes) {      => Case 4) == 1) 
+ 233              	_Case3:
+ 234 008a 0020     	        MOVS     R0,#+0
+ 235 008c F0BC     	        POP      {R4-R7}
+ 236 008e 7047     	        BX       LR                              // Return 0
+ 237 0090 00000000 	        _PLACE_LITS
+ 238              	
+ 239              	#endif  // defined (RTT_USE_ASM) && (RTT_USE_ASM == 1)
+ 240              	        _END
+DEFINED SYMBOLS
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:129    .text:00000000 SEGGER_RTT_ASM_WriteSkipNoLock
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:127    .text:00000000 $t
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:228    .text:00000082 _CheckCase4
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:193    .text:00000050 _CheckCase2
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:168    .text:00000026 _Case4
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:176    .text:0000002c _LoopCopyStraight
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:185    .text:00000044 _CSDone
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:233    .text:0000008a _Case3
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:202    .text:0000005a _LoopCopyBeforeWrapAround
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:220    .text:00000076 _No2ChunkNeeded
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:215    .text:0000006a _LoopCopyAfterWrapAround
+../Dave/Generated/SEGGER_RTT/SEGGER_RTT_ASM_ARMv7M.S:237    .text:00000090 $d
+                   .debug_aranges:0000000c $d
+
+UNDEFINED SYMBOLS
+_SEGGER_RTT

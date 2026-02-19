@@ -1,0 +1,552 @@
+   1              	 .syntax unified
+   2              	 .cpu cortex-m4
+   3              	 .eabi_attribute 27,3
+   4              	 .fpu fpv4-sp-d16
+   5              	 .eabi_attribute 20,1
+   6              	 .eabi_attribute 21,1
+   7              	 .eabi_attribute 23,3
+   8              	 .eabi_attribute 24,1
+   9              	 .eabi_attribute 25,1
+  10              	 .eabi_attribute 26,1
+  11              	 .eabi_attribute 30,6
+  12              	 .eabi_attribute 34,1
+  13              	 .eabi_attribute 18,4
+  14              	 .thumb
+  15              	 .file "pwm_ccu8_conf.c"
+  16              	 .text
+  17              	.Ltext0:
+  18              	 .cfi_sections .debug_frame
+  19              	 .global PWM_CCU8_B_timer_handle
+  20              	 .section .rodata.PWM_CCU8_B_timer_handle,"a",%progbits
+  21              	 .align 2
+  24              	PWM_CCU8_B_timer_handle:
+  25 0000 00       	 .byte 0
+  26 0001 00       	 .byte 0
+  27 0002 00       	 .byte 0
+  28 0003 00       	 .byte 0
+  29 0004 00       	 .byte 0
+  30 0005 000000   	 .space 3
+  31 0008 14       	 .byte 20
+  32 0009 000000   	 .space 3
+  33 000c 01       	 .byte 1
+  34 000d 00       	 .byte 0
+  35 000e 0000     	 .space 2
+  36              	 .global PWM_CCU8_B_event0_config
+  37              	 .section .rodata.PWM_CCU8_B_event0_config,"a",%progbits
+  38              	 .align 2
+  41              	PWM_CCU8_B_event0_config:
+  42 0000 00       	 .byte 0
+  43 0001 00       	 .byte 0
+  44 0002 01       	 .byte 1
+  45 0003 00       	 .byte 0
+  46              	 .global PWM_CCU8_B_event1_config
+  47              	 .section .rodata.PWM_CCU8_B_event1_config,"a",%progbits
+  48              	 .align 2
+  51              	PWM_CCU8_B_event1_config:
+  52 0000 00       	 .byte 0
+  53 0001 00       	 .byte 0
+  54 0002 01       	 .byte 1
+  55 0003 00       	 .byte 0
+  56              	 .global PWM_CCU8_B_event2_config
+  57              	 .section .rodata.PWM_CCU8_B_event2_config,"a",%progbits
+  58              	 .align 2
+  61              	PWM_CCU8_B_event2_config:
+  62 0000 00       	 .byte 0
+  63 0001 00       	 .byte 0
+  64 0002 01       	 .byte 1
+  65 0003 00       	 .byte 0
+  66              	 .global PWM_CCU8_B_dt_config
+  67              	 .section .rodata.PWM_CCU8_B_dt_config,"a",%progbits
+  68              	 .align 2
+  71              	PWM_CCU8_B_dt_config:
+  72 0000 00000000 	 .space 12
+  72      00000000 
+  72      00000000 
+  73              	 .global PWM_CCU8_B_ch1_out0_config
+  74              	 .section .rodata.PWM_CCU8_B_ch1_out0_config,"a",%progbits
+  75              	 .align 2
+  78              	PWM_CCU8_B_ch1_out0_config:
+  79 0000 98       	 .byte -104
+  80 0001 000000   	 .space 3
+  81 0004 00000100 	 .word 65536
+  82 0008 04       	 .byte 4
+  83 0009 000000   	 .space 3
+  84              	 .global PWM_CCU8_B_config_handle
+  85              	 .section .rodata.PWM_CCU8_B_config_handle,"a",%progbits
+  86              	 .align 2
+  89              	PWM_CCU8_B_config_handle:
+  90 0000 01       	 .byte 1
+  91 0001 00       	 .space 1
+  92 0002 CF02     	 .short 719
+  93 0004 8802     	 .short 648
+  94 0006 6701     	 .short 359
+  95 0008 00       	 .byte 0
+  96 0009 00       	 .byte 0
+  97 000a 00       	 .byte 0
+  98 000b 00       	 .byte 0
+  99 000c 00       	 .byte 0
+ 100 000d 00       	 .byte 0
+ 101 000e 00       	 .byte 0
+ 102 000f 00       	 .byte 0
+ 103 0010 00       	 .byte 0
+ 104 0011 00       	 .byte 0
+ 105 0012 00       	 .byte 0
+ 106 0013 00       	 .byte 0
+ 107 0014 00       	 .byte 0
+ 108 0015 00       	 .byte 0
+ 109 0016 00       	 .byte 0
+ 110 0017 00       	 .byte 0
+ 111 0018 00       	 .byte 0
+ 112 0019 00       	 .byte 0
+ 113 001a 0000     	 .space 2
+ 114 001c 00000000 	 .word PWM_CCU8_B_event0_config
+ 115 0020 00000000 	 .word PWM_CCU8_B_event1_config
+ 116 0024 00000000 	 .word PWM_CCU8_B_event2_config
+ 117 0028 00       	 .byte 0
+ 118 0029 00       	 .byte 0
+ 119 002a 00       	 .byte 0
+ 120 002b 00       	 .byte 0
+ 121 002c 00       	 .byte 0
+ 122 002d 00       	 .byte 0
+ 123 002e 00       	 .byte 0
+ 124 002f 00       	 .byte 0
+ 125 0030 00       	 .byte 0
+ 126 0031 00       	 .byte 0
+ 127 0032 00       	 .byte 0
+ 128 0033 00       	 .byte 0
+ 129 0034 00       	 .byte 0
+ 130 0035 00       	 .byte 0
+ 131 0036 00       	 .byte 0
+ 132 0037 00       	 .byte 0
+ 133 0038 01       	 .byte 1
+ 134 0039 00       	 .byte 0
+ 135 003a 0000     	 .space 2
+ 136 003c 00000010 	 .word 268435456
+ 137 0040 00000000 	 .word PWM_CCU8_B_dt_config
+ 138 0044 01       	 .byte 1
+ 139 0045 000000   	 .space 3
+ 140 0048 00000000 	 .word PWM_CCU8_B_timer_handle
+ 141 004c 01       	 .byte 1
+ 142 004d 000000   	 .space 3
+ 143 0050 00810248 	 .word 1208123648
+ 144 0054 0D       	 .byte 13
+ 145 0055 000000   	 .space 3
+ 146 0058 00000000 	 .word PWM_CCU8_B_ch1_out0_config
+ 147 005c 00       	 .byte 0
+ 148 005d 000000   	 .space 3
+ 149 0060 00000000 	 .word 0
+ 150 0064 00       	 .byte 0
+ 151 0065 000000   	 .space 3
+ 152 0068 00000000 	 .word 0
+ 153 006c 00       	 .byte 0
+ 154 006d 000000   	 .space 3
+ 155 0070 00000000 	 .word 0
+ 156 0074 00       	 .byte 0
+ 157 0075 000000   	 .space 3
+ 158 0078 00000000 	 .word 0
+ 159 007c 00       	 .byte 0
+ 160 007d 000000   	 .space 3
+ 161 0080 00000000 	 .word 0
+ 162 0084 00       	 .byte 0
+ 163 0085 000000   	 .space 3
+ 164 0088 00000000 	 .word 0
+ 165 008c 00000000 	 .word GLOBAL_CCU8_1
+ 166              	 .global PWM_CCU8_B
+ 167              	 .section .data.PWM_CCU8_B,"aw",%progbits
+ 168              	 .align 2
+ 171              	PWM_CCU8_B:
+ 172 0000 00000000 	 .word PWM_CCU8_B_config_handle
+ 173 0004 00400240 	 .word 1073889280
+ 174 0008 00430240 	 .word 1073890048
+ 175 000c 01       	 .byte 1
+ 176 000d 02       	 .byte 2
+ 177 000e 0000     	 .space 2
+ 178 0010 00010000 	 .word 256
+ 179 0014 00020000 	 .word 512
+ 180 0018 00040000 	 .word 1024
+ 181 001c 00       	 .byte 0
+ 182 001d 00000000 	 .space 7
+ 182      000000
+ 183 0024 E8030000 	 .word 1000
+ 184 0028 95130000 	 .word 5013
+ 185 002c 00000000 	 .word 0
+ 186 0030 00000000 	 .word 0
+ 187              	 .global PWM_CCU8_R_timer_handle
+ 188              	 .section .rodata.PWM_CCU8_R_timer_handle,"a",%progbits
+ 189              	 .align 2
+ 192              	PWM_CCU8_R_timer_handle:
+ 193 0000 00       	 .byte 0
+ 194 0001 00       	 .byte 0
+ 195 0002 00       	 .byte 0
+ 196 0003 00       	 .byte 0
+ 197 0004 00       	 .byte 0
+ 198 0005 000000   	 .space 3
+ 199 0008 14       	 .byte 20
+ 200 0009 000000   	 .space 3
+ 201 000c 01       	 .byte 1
+ 202 000d 00       	 .byte 0
+ 203 000e 0000     	 .space 2
+ 204              	 .global PWM_CCU8_R_event0_config
+ 205              	 .section .rodata.PWM_CCU8_R_event0_config,"a",%progbits
+ 206              	 .align 2
+ 209              	PWM_CCU8_R_event0_config:
+ 210 0000 00       	 .byte 0
+ 211 0001 00       	 .byte 0
+ 212 0002 01       	 .byte 1
+ 213 0003 00       	 .byte 0
+ 214              	 .global PWM_CCU8_R_event1_config
+ 215              	 .section .rodata.PWM_CCU8_R_event1_config,"a",%progbits
+ 216              	 .align 2
+ 219              	PWM_CCU8_R_event1_config:
+ 220 0000 00       	 .byte 0
+ 221 0001 00       	 .byte 0
+ 222 0002 01       	 .byte 1
+ 223 0003 00       	 .byte 0
+ 224              	 .global PWM_CCU8_R_event2_config
+ 225              	 .section .rodata.PWM_CCU8_R_event2_config,"a",%progbits
+ 226              	 .align 2
+ 229              	PWM_CCU8_R_event2_config:
+ 230 0000 00       	 .byte 0
+ 231 0001 00       	 .byte 0
+ 232 0002 01       	 .byte 1
+ 233 0003 00       	 .byte 0
+ 234              	 .global PWM_CCU8_R_dt_config
+ 235              	 .section .rodata.PWM_CCU8_R_dt_config,"a",%progbits
+ 236              	 .align 2
+ 239              	PWM_CCU8_R_dt_config:
+ 240 0000 00000000 	 .space 12
+ 240      00000000 
+ 240      00000000 
+ 241              	 .global PWM_CCU8_R_ch1_out0_config
+ 242              	 .section .rodata.PWM_CCU8_R_ch1_out0_config,"a",%progbits
+ 243              	 .align 2
+ 246              	PWM_CCU8_R_ch1_out0_config:
+ 247 0000 98       	 .byte -104
+ 248 0001 000000   	 .space 3
+ 249 0004 00000100 	 .word 65536
+ 250 0008 04       	 .byte 4
+ 251 0009 000000   	 .space 3
+ 252              	 .global PWM_CCU8_R_config_handle
+ 253              	 .section .rodata.PWM_CCU8_R_config_handle,"a",%progbits
+ 254              	 .align 2
+ 257              	PWM_CCU8_R_config_handle:
+ 258 0000 01       	 .byte 1
+ 259 0001 00       	 .space 1
+ 260 0002 CF02     	 .short 719
+ 261 0004 B001     	 .short 432
+ 262 0006 6701     	 .short 359
+ 263 0008 00       	 .byte 0
+ 264 0009 00       	 .byte 0
+ 265 000a 00       	 .byte 0
+ 266 000b 00       	 .byte 0
+ 267 000c 00       	 .byte 0
+ 268 000d 00       	 .byte 0
+ 269 000e 00       	 .byte 0
+ 270 000f 00       	 .byte 0
+ 271 0010 00       	 .byte 0
+ 272 0011 00       	 .byte 0
+ 273 0012 00       	 .byte 0
+ 274 0013 00       	 .byte 0
+ 275 0014 00       	 .byte 0
+ 276 0015 00       	 .byte 0
+ 277 0016 00       	 .byte 0
+ 278 0017 00       	 .byte 0
+ 279 0018 00       	 .byte 0
+ 280 0019 00       	 .byte 0
+ 281 001a 0000     	 .space 2
+ 282 001c 00000000 	 .word PWM_CCU8_R_event0_config
+ 283 0020 00000000 	 .word PWM_CCU8_R_event1_config
+ 284 0024 00000000 	 .word PWM_CCU8_R_event2_config
+ 285 0028 00       	 .byte 0
+ 286 0029 00       	 .byte 0
+ 287 002a 00       	 .byte 0
+ 288 002b 00       	 .byte 0
+ 289 002c 00       	 .byte 0
+ 290 002d 00       	 .byte 0
+ 291 002e 00       	 .byte 0
+ 292 002f 00       	 .byte 0
+ 293 0030 00       	 .byte 0
+ 294 0031 00       	 .byte 0
+ 295 0032 00       	 .byte 0
+ 296 0033 00       	 .byte 0
+ 297 0034 00       	 .byte 0
+ 298 0035 00       	 .byte 0
+ 299 0036 00       	 .byte 0
+ 300 0037 00       	 .byte 0
+ 301 0038 01       	 .byte 1
+ 302 0039 00       	 .byte 0
+ 303 003a 0000     	 .space 2
+ 304 003c 00000008 	 .word 134217728
+ 305 0040 00000000 	 .word PWM_CCU8_R_dt_config
+ 306 0044 01       	 .byte 1
+ 307 0045 000000   	 .space 3
+ 308 0048 00000000 	 .word PWM_CCU8_R_timer_handle
+ 309 004c 01       	 .byte 1
+ 310 004d 000000   	 .space 3
+ 311 0050 00810248 	 .word 1208123648
+ 312 0054 0E       	 .byte 14
+ 313 0055 000000   	 .space 3
+ 314 0058 00000000 	 .word PWM_CCU8_R_ch1_out0_config
+ 315 005c 00       	 .byte 0
+ 316 005d 000000   	 .space 3
+ 317 0060 00000000 	 .word 0
+ 318 0064 00       	 .byte 0
+ 319 0065 000000   	 .space 3
+ 320 0068 00000000 	 .word 0
+ 321 006c 00       	 .byte 0
+ 322 006d 000000   	 .space 3
+ 323 0070 00000000 	 .word 0
+ 324 0074 00       	 .byte 0
+ 325 0075 000000   	 .space 3
+ 326 0078 00000000 	 .word 0
+ 327 007c 00       	 .byte 0
+ 328 007d 000000   	 .space 3
+ 329 0080 00000000 	 .word 0
+ 330 0084 00       	 .byte 0
+ 331 0085 000000   	 .space 3
+ 332 0088 00000000 	 .word 0
+ 333 008c 00000000 	 .word GLOBAL_CCU8_1
+ 334              	 .global PWM_CCU8_R
+ 335              	 .section .data.PWM_CCU8_R,"aw",%progbits
+ 336              	 .align 2
+ 339              	PWM_CCU8_R:
+ 340 0000 00000000 	 .word PWM_CCU8_R_config_handle
+ 341 0004 00400240 	 .word 1073889280
+ 342 0008 00420240 	 .word 1073889792
+ 343 000c 01       	 .byte 1
+ 344 000d 01       	 .byte 1
+ 345 000e 0000     	 .space 2
+ 346 0010 10000000 	 .word 16
+ 347 0014 20000000 	 .word 32
+ 348 0018 40000000 	 .word 64
+ 349 001c 00       	 .byte 0
+ 350 001d 00000000 	 .space 7
+ 350      000000
+ 351 0024 A00F0000 	 .word 4000
+ 352 0028 95130000 	 .word 5013
+ 353 002c 00000000 	 .word 0
+ 354 0030 00000000 	 .word 0
+ 355              	 .global PWM_CCU8_G_timer_handle
+ 356              	 .section .rodata.PWM_CCU8_G_timer_handle,"a",%progbits
+ 357              	 .align 2
+ 360              	PWM_CCU8_G_timer_handle:
+ 361 0000 00       	 .byte 0
+ 362 0001 00       	 .byte 0
+ 363 0002 00       	 .byte 0
+ 364 0003 00       	 .byte 0
+ 365 0004 00       	 .byte 0
+ 366 0005 000000   	 .space 3
+ 367 0008 14       	 .byte 20
+ 368 0009 000000   	 .space 3
+ 369 000c 01       	 .byte 1
+ 370 000d 00       	 .byte 0
+ 371 000e 0000     	 .space 2
+ 372              	 .global PWM_CCU8_G_event0_config
+ 373              	 .section .rodata.PWM_CCU8_G_event0_config,"a",%progbits
+ 374              	 .align 2
+ 377              	PWM_CCU8_G_event0_config:
+ 378 0000 00       	 .byte 0
+ 379 0001 00       	 .byte 0
+ 380 0002 01       	 .byte 1
+ 381 0003 00       	 .byte 0
+ 382              	 .global PWM_CCU8_G_event1_config
+ 383              	 .section .rodata.PWM_CCU8_G_event1_config,"a",%progbits
+ 384              	 .align 2
+ 387              	PWM_CCU8_G_event1_config:
+ 388 0000 00       	 .byte 0
+ 389 0001 00       	 .byte 0
+ 390 0002 01       	 .byte 1
+ 391 0003 00       	 .byte 0
+ 392              	 .global PWM_CCU8_G_event2_config
+ 393              	 .section .rodata.PWM_CCU8_G_event2_config,"a",%progbits
+ 394              	 .align 2
+ 397              	PWM_CCU8_G_event2_config:
+ 398 0000 00       	 .byte 0
+ 399 0001 00       	 .byte 0
+ 400 0002 01       	 .byte 1
+ 401 0003 00       	 .byte 0
+ 402              	 .global PWM_CCU8_G_dt_config
+ 403              	 .section .rodata.PWM_CCU8_G_dt_config,"a",%progbits
+ 404              	 .align 2
+ 407              	PWM_CCU8_G_dt_config:
+ 408 0000 00000000 	 .space 12
+ 408      00000000 
+ 408      00000000 
+ 409              	 .global PWM_CCU8_G_ch1_out0_config
+ 410              	 .section .rodata.PWM_CCU8_G_ch1_out0_config,"a",%progbits
+ 411              	 .align 2
+ 414              	PWM_CCU8_G_ch1_out0_config:
+ 415 0000 98       	 .byte -104
+ 416 0001 000000   	 .space 3
+ 417 0004 00000100 	 .word 65536
+ 418 0008 04       	 .byte 4
+ 419 0009 000000   	 .space 3
+ 420              	 .global PWM_CCU8_G_config_handle
+ 421              	 .section .rodata.PWM_CCU8_G_config_handle,"a",%progbits
+ 422              	 .align 2
+ 425              	PWM_CCU8_G_config_handle:
+ 426 0000 01       	 .byte 1
+ 427 0001 00       	 .space 1
+ 428 0002 CF02     	 .short 719
+ 429 0004 EF01     	 .short 495
+ 430 0006 6701     	 .short 359
+ 431 0008 00       	 .byte 0
+ 432 0009 00       	 .byte 0
+ 433 000a 00       	 .byte 0
+ 434 000b 00       	 .byte 0
+ 435 000c 00       	 .byte 0
+ 436 000d 00       	 .byte 0
+ 437 000e 00       	 .byte 0
+ 438 000f 00       	 .byte 0
+ 439 0010 00       	 .byte 0
+ 440 0011 00       	 .byte 0
+ 441 0012 00       	 .byte 0
+ 442 0013 00       	 .byte 0
+ 443 0014 00       	 .byte 0
+ 444 0015 00       	 .byte 0
+ 445 0016 00       	 .byte 0
+ 446 0017 00       	 .byte 0
+ 447 0018 00       	 .byte 0
+ 448 0019 00       	 .byte 0
+ 449 001a 0000     	 .space 2
+ 450 001c 00000000 	 .word PWM_CCU8_G_event0_config
+ 451 0020 00000000 	 .word PWM_CCU8_G_event1_config
+ 452 0024 00000000 	 .word PWM_CCU8_G_event2_config
+ 453 0028 00       	 .byte 0
+ 454 0029 00       	 .byte 0
+ 455 002a 00       	 .byte 0
+ 456 002b 00       	 .byte 0
+ 457 002c 00       	 .byte 0
+ 458 002d 00       	 .byte 0
+ 459 002e 00       	 .byte 0
+ 460 002f 00       	 .byte 0
+ 461 0030 00       	 .byte 0
+ 462 0031 00       	 .byte 0
+ 463 0032 00       	 .byte 0
+ 464 0033 00       	 .byte 0
+ 465 0034 00       	 .byte 0
+ 466 0035 00       	 .byte 0
+ 467 0036 00       	 .byte 0
+ 468 0037 00       	 .byte 0
+ 469 0038 01       	 .byte 1
+ 470 0039 00       	 .byte 0
+ 471 003a 0000     	 .space 2
+ 472 003c 00000004 	 .word 67108864
+ 473 0040 00000000 	 .word PWM_CCU8_G_dt_config
+ 474 0044 01       	 .byte 1
+ 475 0045 000000   	 .space 3
+ 476 0048 00000000 	 .word PWM_CCU8_G_timer_handle
+ 477 004c 01       	 .byte 1
+ 478 004d 000000   	 .space 3
+ 479 0050 00810248 	 .word 1208123648
+ 480 0054 0F       	 .byte 15
+ 481 0055 000000   	 .space 3
+ 482 0058 00000000 	 .word PWM_CCU8_G_ch1_out0_config
+ 483 005c 00       	 .byte 0
+ 484 005d 000000   	 .space 3
+ 485 0060 00000000 	 .word 0
+ 486 0064 00       	 .byte 0
+ 487 0065 000000   	 .space 3
+ 488 0068 00000000 	 .word 0
+ 489 006c 00       	 .byte 0
+ 490 006d 000000   	 .space 3
+ 491 0070 00000000 	 .word 0
+ 492 0074 00       	 .byte 0
+ 493 0075 000000   	 .space 3
+ 494 0078 00000000 	 .word 0
+ 495 007c 00       	 .byte 0
+ 496 007d 000000   	 .space 3
+ 497 0080 00000000 	 .word 0
+ 498 0084 00       	 .byte 0
+ 499 0085 000000   	 .space 3
+ 500 0088 00000000 	 .word 0
+ 501 008c 00000000 	 .word GLOBAL_CCU8_1
+ 502              	 .global PWM_CCU8_G
+ 503              	 .section .data.PWM_CCU8_G,"aw",%progbits
+ 504              	 .align 2
+ 507              	PWM_CCU8_G:
+ 508 0000 00000000 	 .word PWM_CCU8_G_config_handle
+ 509 0004 00400240 	 .word 1073889280
+ 510 0008 00410240 	 .word 1073889536
+ 511 000c 01       	 .byte 1
+ 512 000d 00       	 .byte 0
+ 513 000e 0000     	 .space 2
+ 514 0010 01000000 	 .word 1
+ 515 0014 02000000 	 .word 2
+ 516 0018 04000000 	 .word 4
+ 517 001c 00       	 .byte 0
+ 518 001d 00000000 	 .space 7
+ 518      000000
+ 519 0024 350C0000 	 .word 3125
+ 520 0028 95130000 	 .word 5013
+ 521 002c 00000000 	 .word 0
+ 522 0030 00000000 	 .word 0
+ 523              	 .text
+ 524              	.Letext0:
+ 525              	 .file 1 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 526              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 527              	 .file 3 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/CMSIS/Infineon/XMC4800_series/Include/XMC4800.h"
+ 528              	 .file 4 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/XMCLib/inc/xmc_gpio.h"
+ 529              	 .file 5 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/XMCLib/inc/xmc4_gpio.h"
+ 530              	 .file 6 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/XMCLib/inc/xmc_ccu8.h"
+ 531              	 .file 7 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/XMCLib/inc/xmc4_scu.h"
+ 532              	 .file 8 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Dave/Generated/GLOBAL_CCU8/global_ccu8.h"
+ 533              	 .file 9 "../Dave/Generated/PWM_CCU8/pwm_ccu8.h"
+ 534              	 .file 10 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 535              	 .file 11 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/CMSIS/Include/core_cm4.h"
+ 536              	 .file 12 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/CMSIS/Infineon/XMC4800_series/Include/system_XMC4800.h"
+ 537              	 .file 13 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Dave/Generated/GLOBAL_CCU8/global_ccu8_extern.h"
+ 538              	 .file 14 "../Dave/Generated/PWM_CCU8/pwm_ccu8_conf.c"
+DEFINED SYMBOLS
+                            *ABS*:00000000 pwm_ccu8_conf.c
+    {standard input}:24     .rodata.PWM_CCU8_B_timer_handle:00000000 PWM_CCU8_B_timer_handle
+    {standard input}:21     .rodata.PWM_CCU8_B_timer_handle:00000000 $d
+    {standard input}:41     .rodata.PWM_CCU8_B_event0_config:00000000 PWM_CCU8_B_event0_config
+    {standard input}:38     .rodata.PWM_CCU8_B_event0_config:00000000 $d
+    {standard input}:51     .rodata.PWM_CCU8_B_event1_config:00000000 PWM_CCU8_B_event1_config
+    {standard input}:48     .rodata.PWM_CCU8_B_event1_config:00000000 $d
+    {standard input}:61     .rodata.PWM_CCU8_B_event2_config:00000000 PWM_CCU8_B_event2_config
+    {standard input}:58     .rodata.PWM_CCU8_B_event2_config:00000000 $d
+    {standard input}:71     .rodata.PWM_CCU8_B_dt_config:00000000 PWM_CCU8_B_dt_config
+    {standard input}:68     .rodata.PWM_CCU8_B_dt_config:00000000 $d
+    {standard input}:78     .rodata.PWM_CCU8_B_ch1_out0_config:00000000 PWM_CCU8_B_ch1_out0_config
+    {standard input}:75     .rodata.PWM_CCU8_B_ch1_out0_config:00000000 $d
+    {standard input}:89     .rodata.PWM_CCU8_B_config_handle:00000000 PWM_CCU8_B_config_handle
+    {standard input}:86     .rodata.PWM_CCU8_B_config_handle:00000000 $d
+    {standard input}:171    .data.PWM_CCU8_B:00000000 PWM_CCU8_B
+    {standard input}:168    .data.PWM_CCU8_B:00000000 $d
+    {standard input}:192    .rodata.PWM_CCU8_R_timer_handle:00000000 PWM_CCU8_R_timer_handle
+    {standard input}:189    .rodata.PWM_CCU8_R_timer_handle:00000000 $d
+    {standard input}:209    .rodata.PWM_CCU8_R_event0_config:00000000 PWM_CCU8_R_event0_config
+    {standard input}:206    .rodata.PWM_CCU8_R_event0_config:00000000 $d
+    {standard input}:219    .rodata.PWM_CCU8_R_event1_config:00000000 PWM_CCU8_R_event1_config
+    {standard input}:216    .rodata.PWM_CCU8_R_event1_config:00000000 $d
+    {standard input}:229    .rodata.PWM_CCU8_R_event2_config:00000000 PWM_CCU8_R_event2_config
+    {standard input}:226    .rodata.PWM_CCU8_R_event2_config:00000000 $d
+    {standard input}:239    .rodata.PWM_CCU8_R_dt_config:00000000 PWM_CCU8_R_dt_config
+    {standard input}:236    .rodata.PWM_CCU8_R_dt_config:00000000 $d
+    {standard input}:246    .rodata.PWM_CCU8_R_ch1_out0_config:00000000 PWM_CCU8_R_ch1_out0_config
+    {standard input}:243    .rodata.PWM_CCU8_R_ch1_out0_config:00000000 $d
+    {standard input}:257    .rodata.PWM_CCU8_R_config_handle:00000000 PWM_CCU8_R_config_handle
+    {standard input}:254    .rodata.PWM_CCU8_R_config_handle:00000000 $d
+    {standard input}:339    .data.PWM_CCU8_R:00000000 PWM_CCU8_R
+    {standard input}:336    .data.PWM_CCU8_R:00000000 $d
+    {standard input}:360    .rodata.PWM_CCU8_G_timer_handle:00000000 PWM_CCU8_G_timer_handle
+    {standard input}:357    .rodata.PWM_CCU8_G_timer_handle:00000000 $d
+    {standard input}:377    .rodata.PWM_CCU8_G_event0_config:00000000 PWM_CCU8_G_event0_config
+    {standard input}:374    .rodata.PWM_CCU8_G_event0_config:00000000 $d
+    {standard input}:387    .rodata.PWM_CCU8_G_event1_config:00000000 PWM_CCU8_G_event1_config
+    {standard input}:384    .rodata.PWM_CCU8_G_event1_config:00000000 $d
+    {standard input}:397    .rodata.PWM_CCU8_G_event2_config:00000000 PWM_CCU8_G_event2_config
+    {standard input}:394    .rodata.PWM_CCU8_G_event2_config:00000000 $d
+    {standard input}:407    .rodata.PWM_CCU8_G_dt_config:00000000 PWM_CCU8_G_dt_config
+    {standard input}:404    .rodata.PWM_CCU8_G_dt_config:00000000 $d
+    {standard input}:414    .rodata.PWM_CCU8_G_ch1_out0_config:00000000 PWM_CCU8_G_ch1_out0_config
+    {standard input}:411    .rodata.PWM_CCU8_G_ch1_out0_config:00000000 $d
+    {standard input}:425    .rodata.PWM_CCU8_G_config_handle:00000000 PWM_CCU8_G_config_handle
+    {standard input}:422    .rodata.PWM_CCU8_G_config_handle:00000000 $d
+    {standard input}:507    .data.PWM_CCU8_G:00000000 PWM_CCU8_G
+    {standard input}:504    .data.PWM_CCU8_G:00000000 $d
+
+UNDEFINED SYMBOLS
+GLOBAL_CCU8_1

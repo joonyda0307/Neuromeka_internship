@@ -1,0 +1,1881 @@
+   1              	 .syntax unified
+   2              	 .cpu cortex-m4
+   3              	 .eabi_attribute 27,3
+   4              	 .fpu fpv4-sp-d16
+   5              	 .eabi_attribute 20,1
+   6              	 .eabi_attribute 21,1
+   7              	 .eabi_attribute 23,3
+   8              	 .eabi_attribute 24,1
+   9              	 .eabi_attribute 25,1
+  10              	 .eabi_attribute 26,1
+  11              	 .eabi_attribute 30,6
+  12              	 .eabi_attribute 34,1
+  13              	 .eabi_attribute 18,4
+  14              	 .thumb
+  15              	 .file "gsa56_state_machine.c"
+  16              	 .text
+  17              	.Ltext0:
+  18              	 .cfi_sections .debug_frame
+  19              	 .section .text.GSA56_SM_Init,"ax",%progbits
+  20              	 .align 2
+  21              	 .global GSA56_SM_Init
+  22              	 .thumb
+  23              	 .thumb_func
+  25              	GSA56_SM_Init:
+  26              	.LFB423:
+  27              	 .file 1 "../gsa56_state_machine.c"
+   1:../gsa56_state_machine.c **** /**
+   2:../gsa56_state_machine.c ****  * @file gsa56_state_machine.c
+   3:../gsa56_state_machine.c ****  * @brief CiA402-like State Machine Implementation for GSA56 Motor
+   4:../gsa56_state_machine.c ****  */
+   5:../gsa56_state_machine.c **** 
+   6:../gsa56_state_machine.c **** #include "gsa56_state_machine.h"
+   7:../gsa56_state_machine.c **** #include "hw_config.h"
+   8:../gsa56_state_machine.c **** #include <string.h>
+   9:../gsa56_state_machine.c **** 
+  10:../gsa56_state_machine.c **** /*******************************************************************************
+  11:../gsa56_state_machine.c ****  * Private Macros
+  12:../gsa56_state_machine.c ****  ******************************************************************************/
+  13:../gsa56_state_machine.c **** #define AUTO_RECOVERY_MAX_ATTEMPTS  3
+  14:../gsa56_state_machine.c **** #define AUTO_RECOVERY_DELAY_CYCLES  100
+  15:../gsa56_state_machine.c **** 
+  16:../gsa56_state_machine.c **** /*******************************************************************************
+  17:../gsa56_state_machine.c ****  * Private Function Prototypes
+  18:../gsa56_state_machine.c ****  ******************************************************************************/
+  19:../gsa56_state_machine.c **** static void update_statusword(GSA56_StateMachine_t* sm);
+  20:../gsa56_state_machine.c **** static bool check_controlword_command(uint16_t cw, uint16_t mask, uint16_t value);
+  21:../gsa56_state_machine.c **** static void execute_state_transition(GSA56_StateMachine_t* sm, CiA402State_t new_state);
+  22:../gsa56_state_machine.c **** static void handle_gsa56_actions(GSA56_StateMachine_t* sm, CiA402State_t from, CiA402State_t to);
+  23:../gsa56_state_machine.c **** 
+  24:../gsa56_state_machine.c **** /*******************************************************************************
+  25:../gsa56_state_machine.c ****  * Public API Implementation
+  26:../gsa56_state_machine.c ****  ******************************************************************************/
+  27:../gsa56_state_machine.c **** 
+  28:../gsa56_state_machine.c **** void GSA56_SM_Init(GSA56_StateMachine_t* sm, Motor* motor, MotorControl* ctrl)
+  29:../gsa56_state_machine.c **** {
+  28              	 .loc 1 29 0
+  29              	 .cfi_startproc
+  30              	 
+  31              	 
+  32 0000 80B5     	 push {r7,lr}
+  33              	.LCFI0:
+  34              	 .cfi_def_cfa_offset 8
+  35              	 .cfi_offset 7,-8
+  36              	 .cfi_offset 14,-4
+  37 0002 84B0     	 sub sp,sp,#16
+  38              	.LCFI1:
+  39              	 .cfi_def_cfa_offset 24
+  40 0004 00AF     	 add r7,sp,#0
+  41              	.LCFI2:
+  42              	 .cfi_def_cfa_register 7
+  43 0006 F860     	 str r0,[r7,#12]
+  44 0008 B960     	 str r1,[r7,#8]
+  45 000a 7A60     	 str r2,[r7,#4]
+  30:../gsa56_state_machine.c ****     if (sm == NULL || motor == NULL || ctrl == NULL) {
+  46              	 .loc 1 30 0
+  47 000c FB68     	 ldr r3,[r7,#12]
+  48 000e 002B     	 cmp r3,#0
+  49 0010 05D0     	 beq .L2
+  50              	 .loc 1 30 0 is_stmt 0 discriminator 1
+  51 0012 BB68     	 ldr r3,[r7,#8]
+  52 0014 002B     	 cmp r3,#0
+  53 0016 02D0     	 beq .L2
+  54              	 .loc 1 30 0 discriminator 2
+  55 0018 7B68     	 ldr r3,[r7,#4]
+  56 001a 002B     	 cmp r3,#0
+  57 001c 00D1     	 bne .L3
+  58              	.L2:
+  31:../gsa56_state_machine.c ****         return;
+  59              	 .loc 1 31 0 is_stmt 1
+  60 001e 24E0     	 b .L1
+  61              	.L3:
+  32:../gsa56_state_machine.c ****     }
+  33:../gsa56_state_machine.c ****     
+  34:../gsa56_state_machine.c ****     memset(sm, 0, sizeof(GSA56_StateMachine_t));
+  62              	 .loc 1 34 0
+  63 0020 F868     	 ldr r0,[r7,#12]
+  64 0022 0021     	 movs r1,#0
+  65 0024 1C22     	 movs r2,#28
+  66 0026 FFF7FEFF 	 bl memset
+  35:../gsa56_state_machine.c ****     
+  36:../gsa56_state_machine.c ****     sm->motor = motor;
+  67              	 .loc 1 36 0
+  68 002a FB68     	 ldr r3,[r7,#12]
+  69 002c BA68     	 ldr r2,[r7,#8]
+  70 002e 9A60     	 str r2,[r3,#8]
+  37:../gsa56_state_machine.c ****     sm->motor_ctrl = ctrl;
+  71              	 .loc 1 37 0
+  72 0030 FB68     	 ldr r3,[r7,#12]
+  73 0032 7A68     	 ldr r2,[r7,#4]
+  74 0034 DA60     	 str r2,[r3,#12]
+  38:../gsa56_state_machine.c ****     sm->current_state = CIA402_SWITCH_ON_DISABLED;
+  75              	 .loc 1 38 0
+  76 0036 FB68     	 ldr r3,[r7,#12]
+  77 0038 0122     	 movs r2,#1
+  78 003a 1A70     	 strb r2,[r3]
+  39:../gsa56_state_machine.c ****     sm->prev_state = CIA402_SWITCH_ON_DISABLED;
+  79              	 .loc 1 39 0
+  80 003c FB68     	 ldr r3,[r7,#12]
+  81 003e 0122     	 movs r2,#1
+  82 0040 5A70     	 strb r2,[r3,#1]
+  40:../gsa56_state_machine.c ****     sm->fault_code = 0;
+  83              	 .loc 1 40 0
+  84 0042 FB68     	 ldr r3,[r7,#12]
+  85 0044 0022     	 movs r2,#0
+  86 0046 1A61     	 str r2,[r3,#16]
+  41:../gsa56_state_machine.c ****     sm->auto_recovery_cnt = 0;
+  87              	 .loc 1 41 0
+  88 0048 FB68     	 ldr r3,[r7,#12]
+  89 004a 0022     	 movs r2,#0
+  90 004c 5A61     	 str r2,[r3,#20]
+  42:../gsa56_state_machine.c ****     sm->fault_reset_edge = false;
+  91              	 .loc 1 42 0
+  92 004e FB68     	 ldr r3,[r7,#12]
+  93 0050 0022     	 movs r2,#0
+  94 0052 1A76     	 strb r2,[r3,#24]
+  43:../gsa56_state_machine.c ****     sm->initialized = true;
+  95              	 .loc 1 43 0
+  96 0054 FB68     	 ldr r3,[r7,#12]
+  97 0056 0122     	 movs r2,#1
+  98 0058 5A76     	 strb r2,[r3,#25]
+  44:../gsa56_state_machine.c ****     
+  45:../gsa56_state_machine.c ****     /* Set initial statusword - start from SWITCH_ON_DISABLED */
+  46:../gsa56_state_machine.c ****     sm->statusword.raw = SW_SWITCH_ON_DISABLED;
+  99              	 .loc 1 46 0
+ 100 005a FB68     	 ldr r3,[r7,#12]
+ 101 005c 4022     	 movs r2,#64
+ 102 005e DA80     	 strh r2,[r3,#6]
+  47:../gsa56_state_machine.c ****     sm->statusword.bits.remote = 1;  /* Always remote for EtherCAT */
+ 103              	 .loc 1 47 0
+ 104 0060 FA68     	 ldr r2,[r7,#12]
+ 105 0062 D379     	 ldrb r3,[r2,#7]
+ 106 0064 43F00203 	 orr r3,r3,#2
+ 107 0068 D371     	 strb r3,[r2,#7]
+ 108              	.L1:
+  48:../gsa56_state_machine.c **** }
+ 109              	 .loc 1 48 0
+ 110 006a 1037     	 adds r7,r7,#16
+ 111              	.LCFI3:
+ 112              	 .cfi_def_cfa_offset 8
+ 113 006c BD46     	 mov sp,r7
+ 114              	.LCFI4:
+ 115              	 .cfi_def_cfa_register 13
+ 116              	 
+ 117 006e 80BD     	 pop {r7,pc}
+ 118              	 .cfi_endproc
+ 119              	.LFE423:
+ 121              	 .section .text.GSA56_SM_ProcessControlWord,"ax",%progbits
+ 122              	 .align 2
+ 123              	 .global GSA56_SM_ProcessControlWord
+ 124              	 .thumb
+ 125              	 .thumb_func
+ 127              	GSA56_SM_ProcessControlWord:
+ 128              	.LFB424:
+  49:../gsa56_state_machine.c **** 
+  50:../gsa56_state_machine.c **** void GSA56_SM_ProcessControlWord(GSA56_StateMachine_t* sm, uint16_t controlword)
+  51:../gsa56_state_machine.c **** {
+ 129              	 .loc 1 51 0
+ 130              	 .cfi_startproc
+ 131              	 
+ 132              	 
+ 133 0000 80B5     	 push {r7,lr}
+ 134              	.LCFI5:
+ 135              	 .cfi_def_cfa_offset 8
+ 136              	 .cfi_offset 7,-8
+ 137              	 .cfi_offset 14,-4
+ 138 0002 84B0     	 sub sp,sp,#16
+ 139              	.LCFI6:
+ 140              	 .cfi_def_cfa_offset 24
+ 141 0004 00AF     	 add r7,sp,#0
+ 142              	.LCFI7:
+ 143              	 .cfi_def_cfa_register 7
+ 144 0006 7860     	 str r0,[r7,#4]
+ 145 0008 0B46     	 mov r3,r1
+ 146 000a 7B80     	 strh r3,[r7,#2]
+  52:../gsa56_state_machine.c ****     if (sm == NULL || !sm->initialized) {
+ 147              	 .loc 1 52 0
+ 148 000c 7B68     	 ldr r3,[r7,#4]
+ 149 000e 002B     	 cmp r3,#0
+ 150 0010 06D0     	 beq .L6
+ 151              	 .loc 1 52 0 is_stmt 0 discriminator 1
+ 152 0012 7B68     	 ldr r3,[r7,#4]
+ 153 0014 5B7E     	 ldrb r3,[r3,#25]
+ 154 0016 83F00103 	 eor r3,r3,#1
+ 155 001a DBB2     	 uxtb r3,r3
+ 156 001c 002B     	 cmp r3,#0
+ 157 001e 00D0     	 beq .L7
+ 158              	.L6:
+  53:../gsa56_state_machine.c ****         return;
+ 159              	 .loc 1 53 0 is_stmt 1
+ 160 0020 EAE0     	 b .L5
+ 161              	.L7:
+  54:../gsa56_state_machine.c ****     }
+  55:../gsa56_state_machine.c ****     
+  56:../gsa56_state_machine.c ****     /* Store previous controlword for edge detection */
+  57:../gsa56_state_machine.c ****     sm->prev_controlword = sm->controlword;
+ 162              	 .loc 1 57 0
+ 163 0022 7B68     	 ldr r3,[r7,#4]
+ 164 0024 7A68     	 ldr r2,[r7,#4]
+ 165 0026 5288     	 ldrh r2,[r2,#2]
+ 166 0028 9A80     	 strh r2,[r3,#4]
+  58:../gsa56_state_machine.c ****     sm->controlword.raw = controlword;
+ 167              	 .loc 1 58 0
+ 168 002a 7B68     	 ldr r3,[r7,#4]
+ 169 002c 7A88     	 ldrh r2,[r7,#2]
+ 170 002e 5A80     	 strh r2,[r3,#2]
+  59:../gsa56_state_machine.c ****     
+  60:../gsa56_state_machine.c ****     /* Detect fault reset rising edge */
+  61:../gsa56_state_machine.c ****     if (sm->controlword.bits.fault_reset && !sm->prev_controlword.bits.fault_reset) {
+ 171              	 .loc 1 61 0
+ 172 0030 7B68     	 ldr r3,[r7,#4]
+ 173 0032 9B78     	 ldrb r3,[r3,#2]
+ 174 0034 23F07F03 	 bic r3,r3,#127
+ 175 0038 DBB2     	 uxtb r3,r3
+ 176 003a 002B     	 cmp r3,#0
+ 177 003c 09D0     	 beq .L9
+ 178              	 .loc 1 61 0 is_stmt 0 discriminator 1
+ 179 003e 7B68     	 ldr r3,[r7,#4]
+ 180 0040 1B79     	 ldrb r3,[r3,#4]
+ 181 0042 23F07F03 	 bic r3,r3,#127
+ 182 0046 DBB2     	 uxtb r3,r3
+ 183 0048 002B     	 cmp r3,#0
+ 184 004a 02D1     	 bne .L9
+  62:../gsa56_state_machine.c ****         sm->fault_reset_edge = true;
+ 185              	 .loc 1 62 0 is_stmt 1
+ 186 004c 7B68     	 ldr r3,[r7,#4]
+ 187 004e 0122     	 movs r2,#1
+ 188 0050 1A76     	 strb r2,[r3,#24]
+ 189              	.L9:
+  63:../gsa56_state_machine.c ****     }
+  64:../gsa56_state_machine.c ****     
+  65:../gsa56_state_machine.c ****     /* State transition based on current state and controlword */
+  66:../gsa56_state_machine.c ****     CiA402State_t new_state = sm->current_state;
+ 190              	 .loc 1 66 0
+ 191 0052 7B68     	 ldr r3,[r7,#4]
+ 192 0054 1B78     	 ldrb r3,[r3]
+ 193 0056 FB73     	 strb r3,[r7,#15]
+  67:../gsa56_state_machine.c ****     
+  68:../gsa56_state_machine.c ****     switch (sm->current_state) {
+ 194              	 .loc 1 68 0
+ 195 0058 7B68     	 ldr r3,[r7,#4]
+ 196 005a 1B78     	 ldrb r3,[r3]
+ 197 005c 072B     	 cmp r3,#7
+ 198 005e 00F2C080 	 bhi .L34
+ 199 0062 01A2     	 adr r2,.L12
+ 200 0064 52F823F0 	 ldr pc,[r2,r3,lsl#2]
+ 201              	 .p2align 2
+ 202              	.L12:
+ 203 0068 E3010000 	 .word .L34+1
+ 204 006c 89000000 	 .word .L13+1
+ 205 0070 A3000000 	 .word .L14+1
+ 206 0074 D5000000 	 .word .L15+1
+ 207 0078 1F010000 	 .word .L16+1
+ 208 007c 8F010000 	 .word .L17+1
+ 209 0080 E3010000 	 .word .L34+1
+ 210 0084 C1010000 	 .word .L19+1
+ 211              	 .p2align 1
+ 212              	.L13:
+  69:../gsa56_state_machine.c ****         case CIA402_NOT_READY_TO_SWITCH_ON:
+  70:../gsa56_state_machine.c ****             /* Automatic transition to SWITCH_ON_DISABLED when ready */
+  71:../gsa56_state_machine.c ****             /* This is handled in GSA56_SM_Update() based on motor status */
+  72:../gsa56_state_machine.c ****             break;
+  73:../gsa56_state_machine.c ****             
+  74:../gsa56_state_machine.c ****         case CIA402_SWITCH_ON_DISABLED:
+  75:../gsa56_state_machine.c ****             /* Transition 2: SWITCH_ON_DISABLED -> READY_TO_SWITCH_ON */
+  76:../gsa56_state_machine.c ****             if (check_controlword_command(controlword, CW_MASK_SHUTDOWN, CW_VALUE_SHUTDOWN)) {
+ 213              	 .loc 1 76 0
+ 214 0088 7B88     	 ldrh r3,[r7,#2]
+ 215 008a 1846     	 mov r0,r3
+ 216 008c 8721     	 movs r1,#135
+ 217 008e 0622     	 movs r2,#6
+ 218 0090 FFF7FEFF 	 bl check_controlword_command
+ 219 0094 0346     	 mov r3,r0
+ 220 0096 002B     	 cmp r3,#0
+ 221 0098 02D0     	 beq .L21
+  77:../gsa56_state_machine.c ****                 new_state = CIA402_READY_TO_SWITCH_ON;
+ 222              	 .loc 1 77 0
+ 223 009a 0223     	 movs r3,#2
+ 224 009c FB73     	 strb r3,[r7,#15]
+  78:../gsa56_state_machine.c ****             }
+  79:../gsa56_state_machine.c ****             break;
+ 225              	 .loc 1 79 0
+ 226 009e A1E0     	 b .L20
+ 227              	.L21:
+ 228 00a0 A0E0     	 b .L20
+ 229              	.L14:
+  80:../gsa56_state_machine.c ****             
+  81:../gsa56_state_machine.c ****         case CIA402_READY_TO_SWITCH_ON:
+  82:../gsa56_state_machine.c ****             /* Transition 3: READY_TO_SWITCH_ON -> SWITCHED_ON */
+  83:../gsa56_state_machine.c ****             if (check_controlword_command(controlword, CW_MASK_SWITCH_ON, CW_VALUE_SWITCH_ON)) {
+ 230              	 .loc 1 83 0
+ 231 00a2 7B88     	 ldrh r3,[r7,#2]
+ 232 00a4 1846     	 mov r0,r3
+ 233 00a6 8F21     	 movs r1,#143
+ 234 00a8 0722     	 movs r2,#7
+ 235 00aa FFF7FEFF 	 bl check_controlword_command
+ 236 00ae 0346     	 mov r3,r0
+ 237 00b0 002B     	 cmp r3,#0
+ 238 00b2 02D0     	 beq .L22
+  84:../gsa56_state_machine.c ****                 new_state = CIA402_SWITCHED_ON;
+ 239              	 .loc 1 84 0
+ 240 00b4 0323     	 movs r3,#3
+ 241 00b6 FB73     	 strb r3,[r7,#15]
+ 242 00b8 0BE0     	 b .L23
+ 243              	.L22:
+  85:../gsa56_state_machine.c ****             }
+  86:../gsa56_state_machine.c ****             /* Transition 7: READY_TO_SWITCH_ON -> SWITCH_ON_DISABLED */
+  87:../gsa56_state_machine.c ****             else if (check_controlword_command(controlword, CW_MASK_DISABLE_VOLTAGE, CW_VALUE_DISAB
+ 244              	 .loc 1 87 0
+ 245 00ba 7B88     	 ldrh r3,[r7,#2]
+ 246 00bc 1846     	 mov r0,r3
+ 247 00be 8221     	 movs r1,#130
+ 248 00c0 0022     	 movs r2,#0
+ 249 00c2 FFF7FEFF 	 bl check_controlword_command
+ 250 00c6 0346     	 mov r3,r0
+ 251 00c8 002B     	 cmp r3,#0
+ 252 00ca 02D0     	 beq .L23
+  88:../gsa56_state_machine.c ****                 new_state = CIA402_SWITCH_ON_DISABLED;
+ 253              	 .loc 1 88 0
+ 254 00cc 0123     	 movs r3,#1
+ 255 00ce FB73     	 strb r3,[r7,#15]
+  89:../gsa56_state_machine.c ****             }
+  90:../gsa56_state_machine.c ****             break;
+ 256              	 .loc 1 90 0
+ 257 00d0 88E0     	 b .L20
+ 258              	.L23:
+ 259 00d2 87E0     	 b .L20
+ 260              	.L15:
+  91:../gsa56_state_machine.c ****             
+  92:../gsa56_state_machine.c ****         case CIA402_SWITCHED_ON:
+  93:../gsa56_state_machine.c ****             /* Transition 4: SWITCHED_ON -> OPERATION_ENABLED */
+  94:../gsa56_state_machine.c ****             if (check_controlword_command(controlword, CW_MASK_ENABLE_OP, CW_VALUE_ENABLE_OP)) {
+ 261              	 .loc 1 94 0
+ 262 00d4 7B88     	 ldrh r3,[r7,#2]
+ 263 00d6 1846     	 mov r0,r3
+ 264 00d8 8F21     	 movs r1,#143
+ 265 00da 0F22     	 movs r2,#15
+ 266 00dc FFF7FEFF 	 bl check_controlword_command
+ 267 00e0 0346     	 mov r3,r0
+ 268 00e2 002B     	 cmp r3,#0
+ 269 00e4 02D0     	 beq .L24
+  95:../gsa56_state_machine.c ****                 new_state = CIA402_OPERATION_ENABLED;
+ 270              	 .loc 1 95 0
+ 271 00e6 0423     	 movs r3,#4
+ 272 00e8 FB73     	 strb r3,[r7,#15]
+ 273 00ea 17E0     	 b .L25
+ 274              	.L24:
+  96:../gsa56_state_machine.c ****             }
+  97:../gsa56_state_machine.c ****             /* Transition 6: SWITCHED_ON -> READY_TO_SWITCH_ON */
+  98:../gsa56_state_machine.c ****             else if (check_controlword_command(controlword, CW_MASK_SHUTDOWN, CW_VALUE_SHUTDOWN)) {
+ 275              	 .loc 1 98 0
+ 276 00ec 7B88     	 ldrh r3,[r7,#2]
+ 277 00ee 1846     	 mov r0,r3
+ 278 00f0 8721     	 movs r1,#135
+ 279 00f2 0622     	 movs r2,#6
+ 280 00f4 FFF7FEFF 	 bl check_controlword_command
+ 281 00f8 0346     	 mov r3,r0
+ 282 00fa 002B     	 cmp r3,#0
+ 283 00fc 02D0     	 beq .L26
+  99:../gsa56_state_machine.c ****                 new_state = CIA402_READY_TO_SWITCH_ON;
+ 284              	 .loc 1 99 0
+ 285 00fe 0223     	 movs r3,#2
+ 286 0100 FB73     	 strb r3,[r7,#15]
+ 287 0102 0BE0     	 b .L25
+ 288              	.L26:
+ 100:../gsa56_state_machine.c ****             }
+ 101:../gsa56_state_machine.c ****             /* Transition 10: SWITCHED_ON -> SWITCH_ON_DISABLED */
+ 102:../gsa56_state_machine.c ****             else if (check_controlword_command(controlword, CW_MASK_DISABLE_VOLTAGE, CW_VALUE_DISAB
+ 289              	 .loc 1 102 0
+ 290 0104 7B88     	 ldrh r3,[r7,#2]
+ 291 0106 1846     	 mov r0,r3
+ 292 0108 8221     	 movs r1,#130
+ 293 010a 0022     	 movs r2,#0
+ 294 010c FFF7FEFF 	 bl check_controlword_command
+ 295 0110 0346     	 mov r3,r0
+ 296 0112 002B     	 cmp r3,#0
+ 297 0114 02D0     	 beq .L25
+ 103:../gsa56_state_machine.c ****                 new_state = CIA402_SWITCH_ON_DISABLED;
+ 298              	 .loc 1 103 0
+ 299 0116 0123     	 movs r3,#1
+ 300 0118 FB73     	 strb r3,[r7,#15]
+ 104:../gsa56_state_machine.c ****             }
+ 105:../gsa56_state_machine.c ****             break;
+ 301              	 .loc 1 105 0
+ 302 011a 63E0     	 b .L20
+ 303              	.L25:
+ 304 011c 62E0     	 b .L20
+ 305              	.L16:
+ 106:../gsa56_state_machine.c ****             
+ 107:../gsa56_state_machine.c ****         case CIA402_OPERATION_ENABLED:
+ 108:../gsa56_state_machine.c ****             /* Transition 5: OPERATION_ENABLED -> SWITCHED_ON */
+ 109:../gsa56_state_machine.c ****             if (check_controlword_command(controlword, CW_MASK_DISABLE_OP, CW_VALUE_DISABLE_OP) &&
+ 306              	 .loc 1 109 0
+ 307 011e 7B88     	 ldrh r3,[r7,#2]
+ 308 0120 1846     	 mov r0,r3
+ 309 0122 8F21     	 movs r1,#143
+ 310 0124 0722     	 movs r2,#7
+ 311 0126 FFF7FEFF 	 bl check_controlword_command
+ 312 012a 0346     	 mov r3,r0
+ 313 012c 002B     	 cmp r3,#0
+ 314 012e 09D0     	 beq .L27
+ 110:../gsa56_state_machine.c ****                 !sm->controlword.bits.enable_operation) {
+ 315              	 .loc 1 110 0 discriminator 1
+ 316 0130 7B68     	 ldr r3,[r7,#4]
+ 317 0132 9B78     	 ldrb r3,[r3,#2]
+ 318 0134 03F00803 	 and r3,r3,#8
+ 319 0138 DBB2     	 uxtb r3,r3
+ 109:../gsa56_state_machine.c ****                 !sm->controlword.bits.enable_operation) {
+ 320              	 .loc 1 109 0 discriminator 1
+ 321 013a 002B     	 cmp r3,#0
+ 322 013c 02D1     	 bne .L27
+ 111:../gsa56_state_machine.c ****                 new_state = CIA402_SWITCHED_ON;
+ 323              	 .loc 1 111 0
+ 324 013e 0323     	 movs r3,#3
+ 325 0140 FB73     	 strb r3,[r7,#15]
+ 326 0142 23E0     	 b .L28
+ 327              	.L27:
+ 112:../gsa56_state_machine.c ****             }
+ 113:../gsa56_state_machine.c ****             /* Transition 8: OPERATION_ENABLED -> READY_TO_SWITCH_ON */
+ 114:../gsa56_state_machine.c ****             else if (check_controlword_command(controlword, CW_MASK_SHUTDOWN, CW_VALUE_SHUTDOWN)) {
+ 328              	 .loc 1 114 0
+ 329 0144 7B88     	 ldrh r3,[r7,#2]
+ 330 0146 1846     	 mov r0,r3
+ 331 0148 8721     	 movs r1,#135
+ 332 014a 0622     	 movs r2,#6
+ 333 014c FFF7FEFF 	 bl check_controlword_command
+ 334 0150 0346     	 mov r3,r0
+ 335 0152 002B     	 cmp r3,#0
+ 336 0154 02D0     	 beq .L29
+ 115:../gsa56_state_machine.c ****                 new_state = CIA402_READY_TO_SWITCH_ON;
+ 337              	 .loc 1 115 0
+ 338 0156 0223     	 movs r3,#2
+ 339 0158 FB73     	 strb r3,[r7,#15]
+ 340 015a 17E0     	 b .L28
+ 341              	.L29:
+ 116:../gsa56_state_machine.c ****             }
+ 117:../gsa56_state_machine.c ****             /* Transition 9: OPERATION_ENABLED -> SWITCH_ON_DISABLED */
+ 118:../gsa56_state_machine.c ****             else if (check_controlword_command(controlword, CW_MASK_DISABLE_VOLTAGE, CW_VALUE_DISAB
+ 342              	 .loc 1 118 0
+ 343 015c 7B88     	 ldrh r3,[r7,#2]
+ 344 015e 1846     	 mov r0,r3
+ 345 0160 8221     	 movs r1,#130
+ 346 0162 0022     	 movs r2,#0
+ 347 0164 FFF7FEFF 	 bl check_controlword_command
+ 348 0168 0346     	 mov r3,r0
+ 349 016a 002B     	 cmp r3,#0
+ 350 016c 02D0     	 beq .L30
+ 119:../gsa56_state_machine.c ****                 new_state = CIA402_SWITCH_ON_DISABLED;
+ 351              	 .loc 1 119 0
+ 352 016e 0123     	 movs r3,#1
+ 353 0170 FB73     	 strb r3,[r7,#15]
+ 354 0172 0BE0     	 b .L28
+ 355              	.L30:
+ 120:../gsa56_state_machine.c ****             }
+ 121:../gsa56_state_machine.c ****             /* Transition 11: OPERATION_ENABLED -> QUICK_STOP_ACTIVE */
+ 122:../gsa56_state_machine.c ****             else if (check_controlword_command(controlword, CW_MASK_QUICK_STOP, CW_VALUE_QUICK_STOP
+ 356              	 .loc 1 122 0
+ 357 0174 7B88     	 ldrh r3,[r7,#2]
+ 358 0176 1846     	 mov r0,r3
+ 359 0178 8621     	 movs r1,#134
+ 360 017a 0222     	 movs r2,#2
+ 361 017c FFF7FEFF 	 bl check_controlword_command
+ 362 0180 0346     	 mov r3,r0
+ 363 0182 002B     	 cmp r3,#0
+ 364 0184 02D0     	 beq .L28
+ 123:../gsa56_state_machine.c ****                 new_state = CIA402_QUICK_STOP_ACTIVE;
+ 365              	 .loc 1 123 0
+ 366 0186 0523     	 movs r3,#5
+ 367 0188 FB73     	 strb r3,[r7,#15]
+ 124:../gsa56_state_machine.c ****             }
+ 125:../gsa56_state_machine.c ****             break;
+ 368              	 .loc 1 125 0
+ 369 018a 2BE0     	 b .L20
+ 370              	.L28:
+ 371 018c 2AE0     	 b .L20
+ 372              	.L17:
+ 126:../gsa56_state_machine.c ****             
+ 127:../gsa56_state_machine.c ****         case CIA402_QUICK_STOP_ACTIVE:
+ 128:../gsa56_state_machine.c ****             /* Transition 12: QUICK_STOP_ACTIVE -> SWITCH_ON_DISABLED */
+ 129:../gsa56_state_machine.c ****             if (check_controlword_command(controlword, CW_MASK_DISABLE_VOLTAGE, CW_VALUE_DISABLE_VO
+ 373              	 .loc 1 129 0
+ 374 018e 7B88     	 ldrh r3,[r7,#2]
+ 375 0190 1846     	 mov r0,r3
+ 376 0192 8221     	 movs r1,#130
+ 377 0194 0022     	 movs r2,#0
+ 378 0196 FFF7FEFF 	 bl check_controlword_command
+ 379 019a 0346     	 mov r3,r0
+ 380 019c 002B     	 cmp r3,#0
+ 381 019e 02D0     	 beq .L31
+ 130:../gsa56_state_machine.c ****                 new_state = CIA402_SWITCH_ON_DISABLED;
+ 382              	 .loc 1 130 0
+ 383 01a0 0123     	 movs r3,#1
+ 384 01a2 FB73     	 strb r3,[r7,#15]
+ 385 01a4 0BE0     	 b .L32
+ 386              	.L31:
+ 131:../gsa56_state_machine.c ****             }
+ 132:../gsa56_state_machine.c ****             /* Transition 16: QUICK_STOP_ACTIVE -> OPERATION_ENABLED (if enabled) */
+ 133:../gsa56_state_machine.c ****             else if (check_controlword_command(controlword, CW_MASK_ENABLE_OP, CW_VALUE_ENABLE_OP))
+ 387              	 .loc 1 133 0
+ 388 01a6 7B88     	 ldrh r3,[r7,#2]
+ 389 01a8 1846     	 mov r0,r3
+ 390 01aa 8F21     	 movs r1,#143
+ 391 01ac 0F22     	 movs r2,#15
+ 392 01ae FFF7FEFF 	 bl check_controlword_command
+ 393 01b2 0346     	 mov r3,r0
+ 394 01b4 002B     	 cmp r3,#0
+ 395 01b6 02D0     	 beq .L32
+ 134:../gsa56_state_machine.c ****                 new_state = CIA402_OPERATION_ENABLED;
+ 396              	 .loc 1 134 0
+ 397 01b8 0423     	 movs r3,#4
+ 398 01ba FB73     	 strb r3,[r7,#15]
+ 135:../gsa56_state_machine.c ****             }
+ 136:../gsa56_state_machine.c ****             break;
+ 399              	 .loc 1 136 0
+ 400 01bc 12E0     	 b .L20
+ 401              	.L32:
+ 402 01be 11E0     	 b .L20
+ 403              	.L19:
+ 137:../gsa56_state_machine.c ****             
+ 138:../gsa56_state_machine.c ****         case CIA402_FAULT_REACTION_ACTIVE:
+ 139:../gsa56_state_machine.c ****             /* Automatic transition to FAULT when reaction complete */
+ 140:../gsa56_state_machine.c ****             /* Handled in GSA56_SM_Update() */
+ 141:../gsa56_state_machine.c ****             break;
+ 142:../gsa56_state_machine.c ****             
+ 143:../gsa56_state_machine.c ****         case CIA402_FAULT:
+ 144:../gsa56_state_machine.c ****             /* Transition 15: FAULT -> SWITCH_ON_DISABLED (fault reset) */
+ 145:../gsa56_state_machine.c ****             if (sm->fault_reset_edge) {
+ 404              	 .loc 1 145 0
+ 405 01c0 7B68     	 ldr r3,[r7,#4]
+ 406 01c2 1B7E     	 ldrb r3,[r3,#24]
+ 407 01c4 002B     	 cmp r3,#0
+ 408 01c6 0BD0     	 beq .L33
+ 146:../gsa56_state_machine.c ****                 new_state = CIA402_SWITCH_ON_DISABLED;
+ 409              	 .loc 1 146 0
+ 410 01c8 0123     	 movs r3,#1
+ 411 01ca FB73     	 strb r3,[r7,#15]
+ 147:../gsa56_state_machine.c ****                 sm->fault_reset_edge = false;
+ 412              	 .loc 1 147 0
+ 413 01cc 7B68     	 ldr r3,[r7,#4]
+ 414 01ce 0022     	 movs r2,#0
+ 415 01d0 1A76     	 strb r2,[r3,#24]
+ 148:../gsa56_state_machine.c ****                 sm->fault_code = 0;
+ 416              	 .loc 1 148 0
+ 417 01d2 7B68     	 ldr r3,[r7,#4]
+ 418 01d4 0022     	 movs r2,#0
+ 419 01d6 1A61     	 str r2,[r3,#16]
+ 149:../gsa56_state_machine.c ****                 sm->auto_recovery_cnt = 0;
+ 420              	 .loc 1 149 0
+ 421 01d8 7B68     	 ldr r3,[r7,#4]
+ 422 01da 0022     	 movs r2,#0
+ 423 01dc 5A61     	 str r2,[r3,#20]
+ 150:../gsa56_state_machine.c ****             }
+ 151:../gsa56_state_machine.c ****             break;
+ 424              	 .loc 1 151 0
+ 425 01de 01E0     	 b .L20
+ 426              	.L33:
+ 427 01e0 00E0     	 b .L20
+ 428              	.L34:
+ 152:../gsa56_state_machine.c ****             
+ 153:../gsa56_state_machine.c ****         default:
+ 154:../gsa56_state_machine.c ****             break;
+ 429              	 .loc 1 154 0
+ 430 01e2 00BF     	 nop
+ 431              	.L20:
+ 155:../gsa56_state_machine.c ****     }
+ 156:../gsa56_state_machine.c ****     
+ 157:../gsa56_state_machine.c ****     /* Execute state transition if changed */
+ 158:../gsa56_state_machine.c ****     if (new_state != sm->current_state) {
+ 432              	 .loc 1 158 0
+ 433 01e4 7B68     	 ldr r3,[r7,#4]
+ 434 01e6 1B78     	 ldrb r3,[r3]
+ 435 01e8 FA7B     	 ldrb r2,[r7,#15]
+ 436 01ea 9A42     	 cmp r2,r3
+ 437 01ec 04D0     	 beq .L5
+ 159:../gsa56_state_machine.c ****         execute_state_transition(sm, new_state);
+ 438              	 .loc 1 159 0
+ 439 01ee FB7B     	 ldrb r3,[r7,#15]
+ 440 01f0 7868     	 ldr r0,[r7,#4]
+ 441 01f2 1946     	 mov r1,r3
+ 442 01f4 FFF7FEFF 	 bl execute_state_transition
+ 443              	.L5:
+ 160:../gsa56_state_machine.c ****     }
+ 161:../gsa56_state_machine.c **** }
+ 444              	 .loc 1 161 0
+ 445 01f8 1037     	 adds r7,r7,#16
+ 446              	.LCFI8:
+ 447              	 .cfi_def_cfa_offset 8
+ 448 01fa BD46     	 mov sp,r7
+ 449              	.LCFI9:
+ 450              	 .cfi_def_cfa_register 13
+ 451              	 
+ 452 01fc 80BD     	 pop {r7,pc}
+ 453              	 .cfi_endproc
+ 454              	.LFE424:
+ 456 01fe 00BF     	 .section .text.GSA56_SM_Update,"ax",%progbits
+ 457              	 .align 2
+ 458              	 .global GSA56_SM_Update
+ 459              	 .thumb
+ 460              	 .thumb_func
+ 462              	GSA56_SM_Update:
+ 463              	.LFB425:
+ 162:../gsa56_state_machine.c **** 
+ 163:../gsa56_state_machine.c **** void GSA56_SM_Update(GSA56_StateMachine_t* sm)
+ 164:../gsa56_state_machine.c **** {
+ 464              	 .loc 1 164 0
+ 465              	 .cfi_startproc
+ 466              	 
+ 467              	 
+ 468 0000 80B5     	 push {r7,lr}
+ 469              	.LCFI10:
+ 470              	 .cfi_def_cfa_offset 8
+ 471              	 .cfi_offset 7,-8
+ 472              	 .cfi_offset 14,-4
+ 473 0002 84B0     	 sub sp,sp,#16
+ 474              	.LCFI11:
+ 475              	 .cfi_def_cfa_offset 24
+ 476 0004 00AF     	 add r7,sp,#0
+ 477              	.LCFI12:
+ 478              	 .cfi_def_cfa_register 7
+ 479 0006 7860     	 str r0,[r7,#4]
+ 165:../gsa56_state_machine.c ****     if (sm == NULL) {
+ 480              	 .loc 1 165 0
+ 481 0008 7B68     	 ldr r3,[r7,#4]
+ 482 000a 002B     	 cmp r3,#0
+ 483 000c 00D1     	 bne .L36
+ 166:../gsa56_state_machine.c ****         return;
+ 484              	 .loc 1 166 0
+ 485 000e 5DE0     	 b .L35
+ 486              	.L36:
+ 167:../gsa56_state_machine.c ****     }
+ 168:../gsa56_state_machine.c ****     if (!sm->initialized) {
+ 487              	 .loc 1 168 0
+ 488 0010 7B68     	 ldr r3,[r7,#4]
+ 489 0012 5B7E     	 ldrb r3,[r3,#25]
+ 490 0014 83F00103 	 eor r3,r3,#1
+ 491 0018 DBB2     	 uxtb r3,r3
+ 492 001a 002B     	 cmp r3,#0
+ 493 001c 00D0     	 beq .L38
+ 169:../gsa56_state_machine.c ****         // Debug: sm not initialized - this causes SM to stay at 0
+ 170:../gsa56_state_machine.c ****         return;
+ 494              	 .loc 1 170 0 discriminator 2
+ 495 001e 55E0     	 b .L35
+ 496              	.L38:
+ 171:../gsa56_state_machine.c ****     }
+ 172:../gsa56_state_machine.c ****     if (sm->motor == NULL) {
+ 497              	 .loc 1 172 0
+ 498 0020 7B68     	 ldr r3,[r7,#4]
+ 499 0022 9B68     	 ldr r3,[r3,#8]
+ 500 0024 002B     	 cmp r3,#0
+ 501 0026 00D1     	 bne .L39
+ 173:../gsa56_state_machine.c ****         return;
+ 502              	 .loc 1 173 0 discriminator 3
+ 503 0028 50E0     	 b .L35
+ 504              	.L39:
+ 174:../gsa56_state_machine.c ****     }
+ 175:../gsa56_state_machine.c ****     
+ 176:../gsa56_state_machine.c ****     uint16_t dm_status = sm->motor->status;
+ 505              	 .loc 1 176 0
+ 506 002a 7B68     	 ldr r3,[r7,#4]
+ 507 002c 9B68     	 ldr r3,[r3,#8]
+ 508 002e 1B88     	 ldrh r3,[r3]
+ 509 0030 FB81     	 strh r3,[r7,#14]
+ 177:../gsa56_state_machine.c ****     
+ 178:../gsa56_state_machine.c ****     // Auto-transition from NOT_READY_TO_SWITCH_ON
+ 179:../gsa56_state_machine.c ****     if (sm->current_state == CIA402_NOT_READY_TO_SWITCH_ON) {
+ 510              	 .loc 1 179 0
+ 511 0032 7B68     	 ldr r3,[r7,#4]
+ 512 0034 1B78     	 ldrb r3,[r3]
+ 513 0036 002B     	 cmp r3,#0
+ 514 0038 09D1     	 bne .L40
+ 180:../gsa56_state_machine.c ****         if (dm_status == DM_DISABLED || dm_status == DM_ENABLED) {
+ 515              	 .loc 1 180 0
+ 516 003a FB89     	 ldrh r3,[r7,#14]
+ 517 003c 002B     	 cmp r3,#0
+ 518 003e 02D0     	 beq .L41
+ 519              	 .loc 1 180 0 is_stmt 0 discriminator 1
+ 520 0040 FB89     	 ldrh r3,[r7,#14]
+ 521 0042 012B     	 cmp r3,#1
+ 522 0044 03D1     	 bne .L40
+ 523              	.L41:
+ 181:../gsa56_state_machine.c ****             execute_state_transition(sm, CIA402_SWITCH_ON_DISABLED);
+ 524              	 .loc 1 181 0 is_stmt 1
+ 525 0046 7868     	 ldr r0,[r7,#4]
+ 526 0048 0121     	 movs r1,#1
+ 527 004a FFF7FEFF 	 bl execute_state_transition
+ 528              	.L40:
+ 182:../gsa56_state_machine.c ****         }
+ 183:../gsa56_state_machine.c ****     }
+ 184:../gsa56_state_machine.c ****     
+ 185:../gsa56_state_machine.c ****     /* Check for fault conditions from GSA56 motor */
+ 186:../gsa56_state_machine.c ****     if (dm_status >= DM_OVER_VOLT && dm_status <= DM_OVER_LOAD) {
+ 529              	 .loc 1 186 0
+ 530 004e FB89     	 ldrh r3,[r7,#14]
+ 531 0050 072B     	 cmp r3,#7
+ 532 0052 24D9     	 bls .L42
+ 533              	 .loc 1 186 0 is_stmt 0 discriminator 1
+ 534 0054 FB89     	 ldrh r3,[r7,#14]
+ 535 0056 0E2B     	 cmp r3,#14
+ 536 0058 21D8     	 bhi .L42
+ 187:../gsa56_state_machine.c ****         /* Fault detected */
+ 188:../gsa56_state_machine.c ****         if (sm->current_state != CIA402_FAULT && 
+ 537              	 .loc 1 188 0 is_stmt 1
+ 538 005a 7B68     	 ldr r3,[r7,#4]
+ 539 005c 1B78     	 ldrb r3,[r3]
+ 540 005e 072B     	 cmp r3,#7
+ 541 0060 0ED0     	 beq .L43
+ 189:../gsa56_state_machine.c ****             sm->current_state != CIA402_FAULT_REACTION_ACTIVE) {
+ 542              	 .loc 1 189 0 discriminator 1
+ 543 0062 7B68     	 ldr r3,[r7,#4]
+ 544 0064 1B78     	 ldrb r3,[r3]
+ 188:../gsa56_state_machine.c ****             sm->current_state != CIA402_FAULT_REACTION_ACTIVE) {
+ 545              	 .loc 1 188 0 discriminator 1
+ 546 0066 062B     	 cmp r3,#6
+ 547 0068 0AD0     	 beq .L43
+ 190:../gsa56_state_machine.c ****             sm->fault_code = dm_status;
+ 548              	 .loc 1 190 0
+ 549 006a FA89     	 ldrh r2,[r7,#14]
+ 550 006c 7B68     	 ldr r3,[r7,#4]
+ 551 006e 1A61     	 str r2,[r3,#16]
+ 191:../gsa56_state_machine.c ****             execute_state_transition(sm, CIA402_FAULT_REACTION_ACTIVE);
+ 552              	 .loc 1 191 0
+ 553 0070 7868     	 ldr r0,[r7,#4]
+ 554 0072 0621     	 movs r1,#6
+ 555 0074 FFF7FEFF 	 bl execute_state_transition
+ 192:../gsa56_state_machine.c ****             /* Quick transition to FAULT (fault reaction complete) */
+ 193:../gsa56_state_machine.c ****             execute_state_transition(sm, CIA402_FAULT);
+ 556              	 .loc 1 193 0
+ 557 0078 7868     	 ldr r0,[r7,#4]
+ 558 007a 0721     	 movs r1,#7
+ 559 007c FFF7FEFF 	 bl execute_state_transition
+ 560              	.L43:
+ 194:../gsa56_state_machine.c ****         }
+ 195:../gsa56_state_machine.c ****         
+ 196:../gsa56_state_machine.c ****         /* Auto recovery attempt */
+ 197:../gsa56_state_machine.c ****         if (sm->current_state == CIA402_FAULT && 
+ 561              	 .loc 1 197 0
+ 562 0080 7B68     	 ldr r3,[r7,#4]
+ 563 0082 1B78     	 ldrb r3,[r3]
+ 564 0084 072B     	 cmp r3,#7
+ 565 0086 09D1     	 bne .L44
+ 198:../gsa56_state_machine.c ****             sm->auto_recovery_cnt < AUTO_RECOVERY_MAX_ATTEMPTS) {
+ 566              	 .loc 1 198 0 discriminator 1
+ 567 0088 7B68     	 ldr r3,[r7,#4]
+ 568 008a 5B69     	 ldr r3,[r3,#20]
+ 197:../gsa56_state_machine.c ****             sm->auto_recovery_cnt < AUTO_RECOVERY_MAX_ATTEMPTS) {
+ 569              	 .loc 1 197 0 discriminator 1
+ 570 008c 022B     	 cmp r3,#2
+ 571 008e 05D8     	 bhi .L44
+ 199:../gsa56_state_machine.c ****             sm->auto_recovery_cnt++;
+ 572              	 .loc 1 199 0
+ 573 0090 7B68     	 ldr r3,[r7,#4]
+ 574 0092 5B69     	 ldr r3,[r3,#20]
+ 575 0094 5A1C     	 adds r2,r3,#1
+ 576 0096 7B68     	 ldr r3,[r7,#4]
+ 577 0098 5A61     	 str r2,[r3,#20]
+ 197:../gsa56_state_machine.c ****             sm->auto_recovery_cnt < AUTO_RECOVERY_MAX_ATTEMPTS) {
+ 578              	 .loc 1 197 0
+ 579 009a 14E0     	 b .L45
+ 580              	.L44:
+ 581 009c 13E0     	 b .L45
+ 582              	.L42:
+ 200:../gsa56_state_machine.c ****             /* Try to clear fault by checking if condition resolved */
+ 201:../gsa56_state_machine.c ****             /* Note: actual fault clearing depends on motor status update */
+ 202:../gsa56_state_machine.c ****         }
+ 203:../gsa56_state_machine.c ****     }
+ 204:../gsa56_state_machine.c ****     else {
+ 205:../gsa56_state_machine.c ****         /* No fault - handle normal state progression */
+ 206:../gsa56_state_machine.c ****         switch (sm->current_state) {
+ 583              	 .loc 1 206 0
+ 584 009e 7B68     	 ldr r3,[r7,#4]
+ 585 00a0 1B78     	 ldrb r3,[r3]
+ 586 00a2 002B     	 cmp r3,#0
+ 587 00a4 02D0     	 beq .L47
+ 588 00a6 072B     	 cmp r3,#7
+ 589 00a8 0CD0     	 beq .L51
+ 207:../gsa56_state_machine.c ****             case CIA402_NOT_READY_TO_SWITCH_ON:
+ 208:../gsa56_state_machine.c ****                 /* Transition 1: Automatic when drive is ready */
+ 209:../gsa56_state_machine.c ****                 if (dm_status == DM_DISABLED || dm_status == DM_ENABLED) {
+ 210:../gsa56_state_machine.c ****                     execute_state_transition(sm, CIA402_SWITCH_ON_DISABLED);
+ 211:../gsa56_state_machine.c ****                 }
+ 212:../gsa56_state_machine.c ****                 break;
+ 213:../gsa56_state_machine.c ****                 
+ 214:../gsa56_state_machine.c ****             case CIA402_FAULT:
+ 215:../gsa56_state_machine.c ****                 /* Auto recovery: if fault clears, allow state machine to be reset */
+ 216:../gsa56_state_machine.c ****                 /* User still needs to send fault reset command */
+ 217:../gsa56_state_machine.c ****                 break;
+ 218:../gsa56_state_machine.c ****                 
+ 219:../gsa56_state_machine.c ****             default:
+ 220:../gsa56_state_machine.c ****                 break;
+ 590              	 .loc 1 220 0
+ 591 00aa 0CE0     	 b .L45
+ 592              	.L47:
+ 209:../gsa56_state_machine.c ****                     execute_state_transition(sm, CIA402_SWITCH_ON_DISABLED);
+ 593              	 .loc 1 209 0
+ 594 00ac FB89     	 ldrh r3,[r7,#14]
+ 595 00ae 002B     	 cmp r3,#0
+ 596 00b0 02D0     	 beq .L49
+ 209:../gsa56_state_machine.c ****                     execute_state_transition(sm, CIA402_SWITCH_ON_DISABLED);
+ 597              	 .loc 1 209 0 is_stmt 0 discriminator 1
+ 598 00b2 FB89     	 ldrh r3,[r7,#14]
+ 599 00b4 012B     	 cmp r3,#1
+ 600 00b6 04D1     	 bne .L50
+ 601              	.L49:
+ 210:../gsa56_state_machine.c ****                 }
+ 602              	 .loc 1 210 0 is_stmt 1
+ 603 00b8 7868     	 ldr r0,[r7,#4]
+ 604 00ba 0121     	 movs r1,#1
+ 605 00bc FFF7FEFF 	 bl execute_state_transition
+ 212:../gsa56_state_machine.c ****                 
+ 606              	 .loc 1 212 0
+ 607 00c0 01E0     	 b .L45
+ 608              	.L50:
+ 609 00c2 00E0     	 b .L45
+ 610              	.L51:
+ 217:../gsa56_state_machine.c ****                 
+ 611              	 .loc 1 217 0
+ 612 00c4 00BF     	 nop
+ 613              	.L45:
+ 221:../gsa56_state_machine.c ****         }
+ 222:../gsa56_state_machine.c ****     }
+ 223:../gsa56_state_machine.c ****     
+ 224:../gsa56_state_machine.c ****     /* Update statusword based on current state */
+ 225:../gsa56_state_machine.c ****     update_statusword(sm);
+ 614              	 .loc 1 225 0
+ 615 00c6 7868     	 ldr r0,[r7,#4]
+ 616 00c8 FFF7FEFF 	 bl update_statusword
+ 617              	.L35:
+ 226:../gsa56_state_machine.c **** }
+ 618              	 .loc 1 226 0
+ 619 00cc 1037     	 adds r7,r7,#16
+ 620              	.LCFI13:
+ 621              	 .cfi_def_cfa_offset 8
+ 622 00ce BD46     	 mov sp,r7
+ 623              	.LCFI14:
+ 624              	 .cfi_def_cfa_register 13
+ 625              	 
+ 626 00d0 80BD     	 pop {r7,pc}
+ 627              	 .cfi_endproc
+ 628              	.LFE425:
+ 630 00d2 00BF     	 .section .text.GSA56_SM_GetStatusWord,"ax",%progbits
+ 631              	 .align 2
+ 632              	 .global GSA56_SM_GetStatusWord
+ 633              	 .thumb
+ 634              	 .thumb_func
+ 636              	GSA56_SM_GetStatusWord:
+ 637              	.LFB426:
+ 227:../gsa56_state_machine.c **** 
+ 228:../gsa56_state_machine.c **** uint16_t GSA56_SM_GetStatusWord(GSA56_StateMachine_t* sm)
+ 229:../gsa56_state_machine.c **** {
+ 638              	 .loc 1 229 0
+ 639              	 .cfi_startproc
+ 640              	 
+ 641              	 
+ 642              	 
+ 643 0000 80B4     	 push {r7}
+ 644              	.LCFI15:
+ 645              	 .cfi_def_cfa_offset 4
+ 646              	 .cfi_offset 7,-4
+ 647 0002 83B0     	 sub sp,sp,#12
+ 648              	.LCFI16:
+ 649              	 .cfi_def_cfa_offset 16
+ 650 0004 00AF     	 add r7,sp,#0
+ 651              	.LCFI17:
+ 652              	 .cfi_def_cfa_register 7
+ 653 0006 7860     	 str r0,[r7,#4]
+ 230:../gsa56_state_machine.c ****     if (sm == NULL) {
+ 654              	 .loc 1 230 0
+ 655 0008 7B68     	 ldr r3,[r7,#4]
+ 656 000a 002B     	 cmp r3,#0
+ 657 000c 01D1     	 bne .L53
+ 231:../gsa56_state_machine.c ****         return 0;
+ 658              	 .loc 1 231 0
+ 659 000e 0023     	 movs r3,#0
+ 660 0010 01E0     	 b .L54
+ 661              	.L53:
+ 232:../gsa56_state_machine.c ****     }
+ 233:../gsa56_state_machine.c ****     return sm->statusword.raw;
+ 662              	 .loc 1 233 0
+ 663 0012 7B68     	 ldr r3,[r7,#4]
+ 664 0014 DB88     	 ldrh r3,[r3,#6]
+ 665              	.L54:
+ 234:../gsa56_state_machine.c **** }
+ 666              	 .loc 1 234 0
+ 667 0016 1846     	 mov r0,r3
+ 668 0018 0C37     	 adds r7,r7,#12
+ 669              	.LCFI18:
+ 670              	 .cfi_def_cfa_offset 4
+ 671 001a BD46     	 mov sp,r7
+ 672              	.LCFI19:
+ 673              	 .cfi_def_cfa_register 13
+ 674              	 
+ 675 001c 5DF8047B 	 ldr r7,[sp],#4
+ 676              	.LCFI20:
+ 677              	 .cfi_restore 7
+ 678              	 .cfi_def_cfa_offset 0
+ 679 0020 7047     	 bx lr
+ 680              	 .cfi_endproc
+ 681              	.LFE426:
+ 683 0022 00BF     	 .section .text.GSA56_SM_GetState,"ax",%progbits
+ 684              	 .align 2
+ 685              	 .global GSA56_SM_GetState
+ 686              	 .thumb
+ 687              	 .thumb_func
+ 689              	GSA56_SM_GetState:
+ 690              	.LFB427:
+ 235:../gsa56_state_machine.c **** 
+ 236:../gsa56_state_machine.c **** CiA402State_t GSA56_SM_GetState(GSA56_StateMachine_t* sm)
+ 237:../gsa56_state_machine.c **** {
+ 691              	 .loc 1 237 0
+ 692              	 .cfi_startproc
+ 693              	 
+ 694              	 
+ 695              	 
+ 696 0000 80B4     	 push {r7}
+ 697              	.LCFI21:
+ 698              	 .cfi_def_cfa_offset 4
+ 699              	 .cfi_offset 7,-4
+ 700 0002 83B0     	 sub sp,sp,#12
+ 701              	.LCFI22:
+ 702              	 .cfi_def_cfa_offset 16
+ 703 0004 00AF     	 add r7,sp,#0
+ 704              	.LCFI23:
+ 705              	 .cfi_def_cfa_register 7
+ 706 0006 7860     	 str r0,[r7,#4]
+ 238:../gsa56_state_machine.c ****     if (sm == NULL) {
+ 707              	 .loc 1 238 0
+ 708 0008 7B68     	 ldr r3,[r7,#4]
+ 709 000a 002B     	 cmp r3,#0
+ 710 000c 01D1     	 bne .L56
+ 239:../gsa56_state_machine.c ****         return CIA402_NOT_READY_TO_SWITCH_ON;
+ 711              	 .loc 1 239 0
+ 712 000e 0023     	 movs r3,#0
+ 713 0010 01E0     	 b .L57
+ 714              	.L56:
+ 240:../gsa56_state_machine.c ****     }
+ 241:../gsa56_state_machine.c ****     return sm->current_state;
+ 715              	 .loc 1 241 0
+ 716 0012 7B68     	 ldr r3,[r7,#4]
+ 717 0014 1B78     	 ldrb r3,[r3]
+ 718              	.L57:
+ 242:../gsa56_state_machine.c **** }
+ 719              	 .loc 1 242 0
+ 720 0016 1846     	 mov r0,r3
+ 721 0018 0C37     	 adds r7,r7,#12
+ 722              	.LCFI24:
+ 723              	 .cfi_def_cfa_offset 4
+ 724 001a BD46     	 mov sp,r7
+ 725              	.LCFI25:
+ 726              	 .cfi_def_cfa_register 13
+ 727              	 
+ 728 001c 5DF8047B 	 ldr r7,[sp],#4
+ 729              	.LCFI26:
+ 730              	 .cfi_restore 7
+ 731              	 .cfi_def_cfa_offset 0
+ 732 0020 7047     	 bx lr
+ 733              	 .cfi_endproc
+ 734              	.LFE427:
+ 736 0022 00BF     	 .section .text.GSA56_SM_IsOperationEnabled,"ax",%progbits
+ 737              	 .align 2
+ 738              	 .global GSA56_SM_IsOperationEnabled
+ 739              	 .thumb
+ 740              	 .thumb_func
+ 742              	GSA56_SM_IsOperationEnabled:
+ 743              	.LFB428:
+ 243:../gsa56_state_machine.c **** 
+ 244:../gsa56_state_machine.c **** bool GSA56_SM_IsOperationEnabled(GSA56_StateMachine_t* sm)
+ 245:../gsa56_state_machine.c **** {
+ 744              	 .loc 1 245 0
+ 745              	 .cfi_startproc
+ 746              	 
+ 747              	 
+ 748              	 
+ 749 0000 80B4     	 push {r7}
+ 750              	.LCFI27:
+ 751              	 .cfi_def_cfa_offset 4
+ 752              	 .cfi_offset 7,-4
+ 753 0002 83B0     	 sub sp,sp,#12
+ 754              	.LCFI28:
+ 755              	 .cfi_def_cfa_offset 16
+ 756 0004 00AF     	 add r7,sp,#0
+ 757              	.LCFI29:
+ 758              	 .cfi_def_cfa_register 7
+ 759 0006 7860     	 str r0,[r7,#4]
+ 246:../gsa56_state_machine.c ****     if (sm == NULL) {
+ 760              	 .loc 1 246 0
+ 761 0008 7B68     	 ldr r3,[r7,#4]
+ 762 000a 002B     	 cmp r3,#0
+ 763 000c 01D1     	 bne .L59
+ 247:../gsa56_state_machine.c ****         return false;
+ 764              	 .loc 1 247 0
+ 765 000e 0023     	 movs r3,#0
+ 766 0010 06E0     	 b .L60
+ 767              	.L59:
+ 248:../gsa56_state_machine.c ****     }
+ 249:../gsa56_state_machine.c ****     return (sm->current_state == CIA402_OPERATION_ENABLED);
+ 768              	 .loc 1 249 0
+ 769 0012 7B68     	 ldr r3,[r7,#4]
+ 770 0014 1B78     	 ldrb r3,[r3]
+ 771 0016 042B     	 cmp r3,#4
+ 772 0018 0CBF     	 ite eq
+ 773 001a 0123     	 moveq r3,#1
+ 774 001c 0023     	 movne r3,#0
+ 775 001e DBB2     	 uxtb r3,r3
+ 776              	.L60:
+ 250:../gsa56_state_machine.c **** }
+ 777              	 .loc 1 250 0
+ 778 0020 1846     	 mov r0,r3
+ 779 0022 0C37     	 adds r7,r7,#12
+ 780              	.LCFI30:
+ 781              	 .cfi_def_cfa_offset 4
+ 782 0024 BD46     	 mov sp,r7
+ 783              	.LCFI31:
+ 784              	 .cfi_def_cfa_register 13
+ 785              	 
+ 786 0026 5DF8047B 	 ldr r7,[sp],#4
+ 787              	.LCFI32:
+ 788              	 .cfi_restore 7
+ 789              	 .cfi_def_cfa_offset 0
+ 790 002a 7047     	 bx lr
+ 791              	 .cfi_endproc
+ 792              	.LFE428:
+ 794              	 .section .text.GSA56_SM_GetFaultCode,"ax",%progbits
+ 795              	 .align 2
+ 796              	 .global GSA56_SM_GetFaultCode
+ 797              	 .thumb
+ 798              	 .thumb_func
+ 800              	GSA56_SM_GetFaultCode:
+ 801              	.LFB429:
+ 251:../gsa56_state_machine.c **** 
+ 252:../gsa56_state_machine.c **** uint32_t GSA56_SM_GetFaultCode(GSA56_StateMachine_t* sm)
+ 253:../gsa56_state_machine.c **** {
+ 802              	 .loc 1 253 0
+ 803              	 .cfi_startproc
+ 804              	 
+ 805              	 
+ 806              	 
+ 807 0000 80B4     	 push {r7}
+ 808              	.LCFI33:
+ 809              	 .cfi_def_cfa_offset 4
+ 810              	 .cfi_offset 7,-4
+ 811 0002 83B0     	 sub sp,sp,#12
+ 812              	.LCFI34:
+ 813              	 .cfi_def_cfa_offset 16
+ 814 0004 00AF     	 add r7,sp,#0
+ 815              	.LCFI35:
+ 816              	 .cfi_def_cfa_register 7
+ 817 0006 7860     	 str r0,[r7,#4]
+ 254:../gsa56_state_machine.c ****     if (sm == NULL) {
+ 818              	 .loc 1 254 0
+ 819 0008 7B68     	 ldr r3,[r7,#4]
+ 820 000a 002B     	 cmp r3,#0
+ 821 000c 01D1     	 bne .L62
+ 255:../gsa56_state_machine.c ****         return 0;
+ 822              	 .loc 1 255 0
+ 823 000e 0023     	 movs r3,#0
+ 824 0010 01E0     	 b .L63
+ 825              	.L62:
+ 256:../gsa56_state_machine.c ****     }
+ 257:../gsa56_state_machine.c ****     return sm->fault_code;
+ 826              	 .loc 1 257 0
+ 827 0012 7B68     	 ldr r3,[r7,#4]
+ 828 0014 1B69     	 ldr r3,[r3,#16]
+ 829              	.L63:
+ 258:../gsa56_state_machine.c **** }
+ 830              	 .loc 1 258 0
+ 831 0016 1846     	 mov r0,r3
+ 832 0018 0C37     	 adds r7,r7,#12
+ 833              	.LCFI36:
+ 834              	 .cfi_def_cfa_offset 4
+ 835 001a BD46     	 mov sp,r7
+ 836              	.LCFI37:
+ 837              	 .cfi_def_cfa_register 13
+ 838              	 
+ 839 001c 5DF8047B 	 ldr r7,[sp],#4
+ 840              	.LCFI38:
+ 841              	 .cfi_restore 7
+ 842              	 .cfi_def_cfa_offset 0
+ 843 0020 7047     	 bx lr
+ 844              	 .cfi_endproc
+ 845              	.LFE429:
+ 847 0022 00BF     	 .section .text.GSA56_SM_MapDMStatus,"ax",%progbits
+ 848              	 .align 2
+ 849              	 .global GSA56_SM_MapDMStatus
+ 850              	 .thumb
+ 851              	 .thumb_func
+ 853              	GSA56_SM_MapDMStatus:
+ 854              	.LFB430:
+ 259:../gsa56_state_machine.c **** 
+ 260:../gsa56_state_machine.c **** CiA402State_t GSA56_SM_MapDMStatus(uint16_t dm_status)
+ 261:../gsa56_state_machine.c **** {
+ 855              	 .loc 1 261 0
+ 856              	 .cfi_startproc
+ 857              	 
+ 858              	 
+ 859              	 
+ 860 0000 80B4     	 push {r7}
+ 861              	.LCFI39:
+ 862              	 .cfi_def_cfa_offset 4
+ 863              	 .cfi_offset 7,-4
+ 864 0002 83B0     	 sub sp,sp,#12
+ 865              	.LCFI40:
+ 866              	 .cfi_def_cfa_offset 16
+ 867 0004 00AF     	 add r7,sp,#0
+ 868              	.LCFI41:
+ 869              	 .cfi_def_cfa_register 7
+ 870 0006 0346     	 mov r3,r0
+ 871 0008 FB80     	 strh r3,[r7,#6]
+ 262:../gsa56_state_machine.c ****     switch (dm_status) {
+ 872              	 .loc 1 262 0
+ 873 000a FB88     	 ldrh r3,[r7,#6]
+ 874 000c 0E2B     	 cmp r3,#14
+ 875 000e 27D8     	 bhi .L65
+ 876 0010 01A2     	 adr r2,.L67
+ 877 0012 52F823F0 	 ldr pc,[r2,r3,lsl#2]
+ 878 0016 00BF     	 .p2align 2
+ 879              	.L67:
+ 880 0018 55000000 	 .word .L66+1
+ 881 001c 59000000 	 .word .L68+1
+ 882 0020 61000000 	 .word .L65+1
+ 883 0024 61000000 	 .word .L65+1
+ 884 0028 61000000 	 .word .L65+1
+ 885 002c 61000000 	 .word .L65+1
+ 886 0030 61000000 	 .word .L65+1
+ 887 0034 61000000 	 .word .L65+1
+ 888 0038 5D000000 	 .word .L69+1
+ 889 003c 5D000000 	 .word .L69+1
+ 890 0040 5D000000 	 .word .L69+1
+ 891 0044 5D000000 	 .word .L69+1
+ 892 0048 5D000000 	 .word .L69+1
+ 893 004c 5D000000 	 .word .L69+1
+ 894 0050 5D000000 	 .word .L69+1
+ 895              	 .p2align 1
+ 896              	.L66:
+ 263:../gsa56_state_machine.c ****         case DM_DISABLED:
+ 264:../gsa56_state_machine.c ****             return CIA402_SWITCH_ON_DISABLED;
+ 897              	 .loc 1 264 0
+ 898 0054 0123     	 movs r3,#1
+ 899 0056 04E0     	 b .L70
+ 900              	.L68:
+ 265:../gsa56_state_machine.c ****         case DM_ENABLED:
+ 266:../gsa56_state_machine.c ****             return CIA402_OPERATION_ENABLED;
+ 901              	 .loc 1 266 0
+ 902 0058 0423     	 movs r3,#4
+ 903 005a 02E0     	 b .L70
+ 904              	.L69:
+ 267:../gsa56_state_machine.c ****         case DM_OVER_VOLT:
+ 268:../gsa56_state_machine.c ****         case DM_UNDER_VOLT:
+ 269:../gsa56_state_machine.c ****         case DM_OVER_CURRENT:
+ 270:../gsa56_state_machine.c ****         case DM_MOSFET_OVER_HEAT:
+ 271:../gsa56_state_machine.c ****         case DM_COIL_OVER_HEAT:
+ 272:../gsa56_state_machine.c ****         case DM_COM_LOSS:
+ 273:../gsa56_state_machine.c ****         case DM_OVER_LOAD:
+ 274:../gsa56_state_machine.c ****             return CIA402_FAULT;
+ 905              	 .loc 1 274 0
+ 906 005c 0723     	 movs r3,#7
+ 907 005e 00E0     	 b .L70
+ 908              	.L65:
+ 275:../gsa56_state_machine.c ****         default:
+ 276:../gsa56_state_machine.c ****             return CIA402_NOT_READY_TO_SWITCH_ON;
+ 909              	 .loc 1 276 0
+ 910 0060 0023     	 movs r3,#0
+ 911              	.L70:
+ 277:../gsa56_state_machine.c ****     }
+ 278:../gsa56_state_machine.c **** }
+ 912              	 .loc 1 278 0
+ 913 0062 1846     	 mov r0,r3
+ 914 0064 0C37     	 adds r7,r7,#12
+ 915              	.LCFI42:
+ 916              	 .cfi_def_cfa_offset 4
+ 917 0066 BD46     	 mov sp,r7
+ 918              	.LCFI43:
+ 919              	 .cfi_def_cfa_register 13
+ 920              	 
+ 921 0068 5DF8047B 	 ldr r7,[sp],#4
+ 922              	.LCFI44:
+ 923              	 .cfi_restore 7
+ 924              	 .cfi_def_cfa_offset 0
+ 925 006c 7047     	 bx lr
+ 926              	 .cfi_endproc
+ 927              	.LFE430:
+ 929 006e 00BF     	 .section .text.update_statusword,"ax",%progbits
+ 930              	 .align 2
+ 931              	 .thumb
+ 932              	 .thumb_func
+ 934              	update_statusword:
+ 935              	.LFB431:
+ 279:../gsa56_state_machine.c **** 
+ 280:../gsa56_state_machine.c **** /*******************************************************************************
+ 281:../gsa56_state_machine.c ****  * Private Function Implementation
+ 282:../gsa56_state_machine.c ****  ******************************************************************************/
+ 283:../gsa56_state_machine.c **** 
+ 284:../gsa56_state_machine.c **** static void update_statusword(GSA56_StateMachine_t* sm)
+ 285:../gsa56_state_machine.c **** {
+ 936              	 .loc 1 285 0
+ 937              	 .cfi_startproc
+ 938              	 
+ 939              	 
+ 940              	 
+ 941 0000 80B4     	 push {r7}
+ 942              	.LCFI45:
+ 943              	 .cfi_def_cfa_offset 4
+ 944              	 .cfi_offset 7,-4
+ 945 0002 85B0     	 sub sp,sp,#20
+ 946              	.LCFI46:
+ 947              	 .cfi_def_cfa_offset 24
+ 948 0004 00AF     	 add r7,sp,#0
+ 949              	.LCFI47:
+ 950              	 .cfi_def_cfa_register 7
+ 951 0006 7860     	 str r0,[r7,#4]
+ 286:../gsa56_state_machine.c ****     uint16_t base_sw = 0;
+ 952              	 .loc 1 286 0
+ 953 0008 0023     	 movs r3,#0
+ 954 000a FB81     	 strh r3,[r7,#14]
+ 287:../gsa56_state_machine.c ****     
+ 288:../gsa56_state_machine.c ****     /* Set base statusword based on current state */
+ 289:../gsa56_state_machine.c ****     switch (sm->current_state) {
+ 955              	 .loc 1 289 0
+ 956 000c 7B68     	 ldr r3,[r7,#4]
+ 957 000e 1B78     	 ldrb r3,[r3]
+ 958 0010 072B     	 cmp r3,#7
+ 959 0012 2BD8     	 bhi .L72
+ 960 0014 01A2     	 adr r2,.L74
+ 961 0016 52F823F0 	 ldr pc,[r2,r3,lsl#2]
+ 962 001a 00BF     	 .p2align 2
+ 963              	.L74:
+ 964 001c 3D000000 	 .word .L73+1
+ 965 0020 43000000 	 .word .L75+1
+ 966 0024 49000000 	 .word .L76+1
+ 967 0028 4F000000 	 .word .L77+1
+ 968 002c 55000000 	 .word .L78+1
+ 969 0030 5B000000 	 .word .L79+1
+ 970 0034 61000000 	 .word .L80+1
+ 971 0038 67000000 	 .word .L81+1
+ 972              	 .p2align 1
+ 973              	.L73:
+ 290:../gsa56_state_machine.c ****         case CIA402_NOT_READY_TO_SWITCH_ON:
+ 291:../gsa56_state_machine.c ****             base_sw = SW_NOT_READY_TO_SWITCH_ON;
+ 974              	 .loc 1 291 0
+ 975 003c 0023     	 movs r3,#0
+ 976 003e FB81     	 strh r3,[r7,#14]
+ 292:../gsa56_state_machine.c ****             break;
+ 977              	 .loc 1 292 0
+ 978 0040 17E0     	 b .L82
+ 979              	.L75:
+ 293:../gsa56_state_machine.c ****         case CIA402_SWITCH_ON_DISABLED:
+ 294:../gsa56_state_machine.c ****             base_sw = SW_SWITCH_ON_DISABLED;
+ 980              	 .loc 1 294 0
+ 981 0042 4023     	 movs r3,#64
+ 982 0044 FB81     	 strh r3,[r7,#14]
+ 295:../gsa56_state_machine.c ****             break;
+ 983              	 .loc 1 295 0
+ 984 0046 14E0     	 b .L82
+ 985              	.L76:
+ 296:../gsa56_state_machine.c ****         case CIA402_READY_TO_SWITCH_ON:
+ 297:../gsa56_state_machine.c ****             base_sw = SW_READY_TO_SWITCH_ON;
+ 986              	 .loc 1 297 0
+ 987 0048 2123     	 movs r3,#33
+ 988 004a FB81     	 strh r3,[r7,#14]
+ 298:../gsa56_state_machine.c ****             break;
+ 989              	 .loc 1 298 0
+ 990 004c 11E0     	 b .L82
+ 991              	.L77:
+ 299:../gsa56_state_machine.c ****         case CIA402_SWITCHED_ON:
+ 300:../gsa56_state_machine.c ****             base_sw = SW_SWITCHED_ON;
+ 992              	 .loc 1 300 0
+ 993 004e 2323     	 movs r3,#35
+ 994 0050 FB81     	 strh r3,[r7,#14]
+ 301:../gsa56_state_machine.c ****             break;
+ 995              	 .loc 1 301 0
+ 996 0052 0EE0     	 b .L82
+ 997              	.L78:
+ 302:../gsa56_state_machine.c ****         case CIA402_OPERATION_ENABLED:
+ 303:../gsa56_state_machine.c ****             base_sw = SW_OPERATION_ENABLED;
+ 998              	 .loc 1 303 0
+ 999 0054 2723     	 movs r3,#39
+ 1000 0056 FB81     	 strh r3,[r7,#14]
+ 304:../gsa56_state_machine.c ****             break;
+ 1001              	 .loc 1 304 0
+ 1002 0058 0BE0     	 b .L82
+ 1003              	.L79:
+ 305:../gsa56_state_machine.c ****         case CIA402_QUICK_STOP_ACTIVE:
+ 306:../gsa56_state_machine.c ****             base_sw = SW_QUICK_STOP_ACTIVE;
+ 1004              	 .loc 1 306 0
+ 1005 005a 0723     	 movs r3,#7
+ 1006 005c FB81     	 strh r3,[r7,#14]
+ 307:../gsa56_state_machine.c ****             break;
+ 1007              	 .loc 1 307 0
+ 1008 005e 08E0     	 b .L82
+ 1009              	.L80:
+ 308:../gsa56_state_machine.c ****         case CIA402_FAULT_REACTION_ACTIVE:
+ 309:../gsa56_state_machine.c ****             base_sw = SW_FAULT_REACTION_ACTIVE;
+ 1010              	 .loc 1 309 0
+ 1011 0060 0F23     	 movs r3,#15
+ 1012 0062 FB81     	 strh r3,[r7,#14]
+ 310:../gsa56_state_machine.c ****             break;
+ 1013              	 .loc 1 310 0
+ 1014 0064 05E0     	 b .L82
+ 1015              	.L81:
+ 311:../gsa56_state_machine.c ****         case CIA402_FAULT:
+ 312:../gsa56_state_machine.c ****             base_sw = SW_FAULT;
+ 1016              	 .loc 1 312 0
+ 1017 0066 0823     	 movs r3,#8
+ 1018 0068 FB81     	 strh r3,[r7,#14]
+ 313:../gsa56_state_machine.c ****             break;
+ 1019              	 .loc 1 313 0
+ 1020 006a 02E0     	 b .L82
+ 1021              	.L72:
+ 314:../gsa56_state_machine.c ****         default:
+ 315:../gsa56_state_machine.c ****             base_sw = SW_NOT_READY_TO_SWITCH_ON;
+ 1022              	 .loc 1 315 0
+ 1023 006c 0023     	 movs r3,#0
+ 1024 006e FB81     	 strh r3,[r7,#14]
+ 316:../gsa56_state_machine.c ****             break;
+ 1025              	 .loc 1 316 0
+ 1026 0070 00BF     	 nop
+ 1027              	.L82:
+ 317:../gsa56_state_machine.c ****     }
+ 318:../gsa56_state_machine.c ****     
+ 319:../gsa56_state_machine.c ****     sm->statusword.raw = base_sw;
+ 1028              	 .loc 1 319 0
+ 1029 0072 7B68     	 ldr r3,[r7,#4]
+ 1030 0074 FA89     	 ldrh r2,[r7,#14]
+ 1031 0076 DA80     	 strh r2,[r3,#6]
+ 320:../gsa56_state_machine.c ****     
+ 321:../gsa56_state_machine.c ****     /* Always set remote bit for EtherCAT */
+ 322:../gsa56_state_machine.c ****     sm->statusword.bits.remote = 1;
+ 1032              	 .loc 1 322 0
+ 1033 0078 7A68     	 ldr r2,[r7,#4]
+ 1034 007a D379     	 ldrb r3,[r2,#7]
+ 1035 007c 43F00203 	 orr r3,r3,#2
+ 1036 0080 D371     	 strb r3,[r2,#7]
+ 323:../gsa56_state_machine.c ****     
+ 324:../gsa56_state_machine.c ****     /* Set voltage enabled if motor is powered */
+ 325:../gsa56_state_machine.c ****     if (sm->motor != NULL && sm->motor->status != DM_DISABLED) {
+ 1037              	 .loc 1 325 0
+ 1038 0082 7B68     	 ldr r3,[r7,#4]
+ 1039 0084 9B68     	 ldr r3,[r3,#8]
+ 1040 0086 002B     	 cmp r3,#0
+ 1041 0088 09D0     	 beq .L83
+ 1042              	 .loc 1 325 0 is_stmt 0 discriminator 1
+ 1043 008a 7B68     	 ldr r3,[r7,#4]
+ 1044 008c 9B68     	 ldr r3,[r3,#8]
+ 1045 008e 1B88     	 ldrh r3,[r3]
+ 1046 0090 002B     	 cmp r3,#0
+ 1047 0092 04D0     	 beq .L83
+ 326:../gsa56_state_machine.c ****         sm->statusword.bits.voltage_enabled = 1;
+ 1048              	 .loc 1 326 0 is_stmt 1
+ 1049 0094 7A68     	 ldr r2,[r7,#4]
+ 1050 0096 9379     	 ldrb r3,[r2,#6]
+ 1051 0098 43F01003 	 orr r3,r3,#16
+ 1052 009c 9371     	 strb r3,[r2,#6]
+ 1053              	.L83:
+ 327:../gsa56_state_machine.c ****     }
+ 328:../gsa56_state_machine.c ****     
+ 329:../gsa56_state_machine.c ****     /* Set warning bit for high temperature */
+ 330:../gsa56_state_machine.c ****     if (sm->motor != NULL && sm->motor->temp > 70.0f) {
+ 1054              	 .loc 1 330 0
+ 1055 009e 7B68     	 ldr r3,[r7,#4]
+ 1056 00a0 9B68     	 ldr r3,[r3,#8]
+ 1057 00a2 002B     	 cmp r3,#0
+ 1058 00a4 0FD0     	 beq .L71
+ 1059              	 .loc 1 330 0 is_stmt 0 discriminator 1
+ 1060 00a6 7B68     	 ldr r3,[r7,#4]
+ 1061 00a8 9B68     	 ldr r3,[r3,#8]
+ 1062 00aa D3ED067A 	 flds s15,[r3,#24]
+ 1063 00ae 9FED087A 	 flds s14,.L87
+ 1064 00b2 F4EEC77A 	 fcmpes s15,s14
+ 1065 00b6 F1EE10FA 	 fmstat
+ 1066 00ba 04DD     	 ble .L71
+ 331:../gsa56_state_machine.c ****         sm->statusword.bits.warning = 1;
+ 1067              	 .loc 1 331 0 is_stmt 1
+ 1068 00bc 7A68     	 ldr r2,[r7,#4]
+ 1069 00be 9379     	 ldrb r3,[r2,#6]
+ 1070 00c0 43F08003 	 orr r3,r3,#128
+ 1071 00c4 9371     	 strb r3,[r2,#6]
+ 1072              	.L71:
+ 332:../gsa56_state_machine.c ****     }
+ 333:../gsa56_state_machine.c ****     
+ 334:../gsa56_state_machine.c ****     /* Target reached is handled by motion control (mode-specific) */
+ 335:../gsa56_state_machine.c ****     /* Internal limit is set if position/velocity/torque limit is active */
+ 336:../gsa56_state_machine.c **** }
+ 1073              	 .loc 1 336 0
+ 1074 00c6 1437     	 adds r7,r7,#20
+ 1075              	.LCFI48:
+ 1076              	 .cfi_def_cfa_offset 4
+ 1077 00c8 BD46     	 mov sp,r7
+ 1078              	.LCFI49:
+ 1079              	 .cfi_def_cfa_register 13
+ 1080              	 
+ 1081 00ca 5DF8047B 	 ldr r7,[sp],#4
+ 1082              	.LCFI50:
+ 1083              	 .cfi_restore 7
+ 1084              	 .cfi_def_cfa_offset 0
+ 1085 00ce 7047     	 bx lr
+ 1086              	.L88:
+ 1087              	 .align 2
+ 1088              	.L87:
+ 1089 00d0 00008C42 	 .word 1116471296
+ 1090              	 .cfi_endproc
+ 1091              	.LFE431:
+ 1093              	 .section .text.check_controlword_command,"ax",%progbits
+ 1094              	 .align 2
+ 1095              	 .thumb
+ 1096              	 .thumb_func
+ 1098              	check_controlword_command:
+ 1099              	.LFB432:
+ 337:../gsa56_state_machine.c **** 
+ 338:../gsa56_state_machine.c **** static bool check_controlword_command(uint16_t cw, uint16_t mask, uint16_t value)
+ 339:../gsa56_state_machine.c **** {
+ 1100              	 .loc 1 339 0
+ 1101              	 .cfi_startproc
+ 1102              	 
+ 1103              	 
+ 1104              	 
+ 1105 0000 80B4     	 push {r7}
+ 1106              	.LCFI51:
+ 1107              	 .cfi_def_cfa_offset 4
+ 1108              	 .cfi_offset 7,-4
+ 1109 0002 83B0     	 sub sp,sp,#12
+ 1110              	.LCFI52:
+ 1111              	 .cfi_def_cfa_offset 16
+ 1112 0004 00AF     	 add r7,sp,#0
+ 1113              	.LCFI53:
+ 1114              	 .cfi_def_cfa_register 7
+ 1115 0006 0346     	 mov r3,r0
+ 1116 0008 FB80     	 strh r3,[r7,#6]
+ 1117 000a 0B46     	 mov r3,r1
+ 1118 000c BB80     	 strh r3,[r7,#4]
+ 1119 000e 1346     	 mov r3,r2
+ 1120 0010 7B80     	 strh r3,[r7,#2]
+ 340:../gsa56_state_machine.c ****     return ((cw & mask) == value);
+ 1121              	 .loc 1 340 0
+ 1122 0012 FA88     	 ldrh r2,[r7,#6]
+ 1123 0014 BB88     	 ldrh r3,[r7,#4]
+ 1124 0016 1340     	 ands r3,r3,r2
+ 1125 0018 9BB2     	 uxth r3,r3
+ 1126 001a 7A88     	 ldrh r2,[r7,#2]
+ 1127 001c 9A42     	 cmp r2,r3
+ 1128 001e 0CBF     	 ite eq
+ 1129 0020 0123     	 moveq r3,#1
+ 1130 0022 0023     	 movne r3,#0
+ 1131 0024 DBB2     	 uxtb r3,r3
+ 341:../gsa56_state_machine.c **** }
+ 1132              	 .loc 1 341 0
+ 1133 0026 1846     	 mov r0,r3
+ 1134 0028 0C37     	 adds r7,r7,#12
+ 1135              	.LCFI54:
+ 1136              	 .cfi_def_cfa_offset 4
+ 1137 002a BD46     	 mov sp,r7
+ 1138              	.LCFI55:
+ 1139              	 .cfi_def_cfa_register 13
+ 1140              	 
+ 1141 002c 5DF8047B 	 ldr r7,[sp],#4
+ 1142              	.LCFI56:
+ 1143              	 .cfi_restore 7
+ 1144              	 .cfi_def_cfa_offset 0
+ 1145 0030 7047     	 bx lr
+ 1146              	 .cfi_endproc
+ 1147              	.LFE432:
+ 1149 0032 00BF     	 .section .text.execute_state_transition,"ax",%progbits
+ 1150              	 .align 2
+ 1151              	 .thumb
+ 1152              	 .thumb_func
+ 1154              	execute_state_transition:
+ 1155              	.LFB433:
+ 342:../gsa56_state_machine.c **** 
+ 343:../gsa56_state_machine.c **** static void execute_state_transition(GSA56_StateMachine_t* sm, CiA402State_t new_state)
+ 344:../gsa56_state_machine.c **** {
+ 1156              	 .loc 1 344 0
+ 1157              	 .cfi_startproc
+ 1158              	 
+ 1159              	 
+ 1160 0000 80B5     	 push {r7,lr}
+ 1161              	.LCFI57:
+ 1162              	 .cfi_def_cfa_offset 8
+ 1163              	 .cfi_offset 7,-8
+ 1164              	 .cfi_offset 14,-4
+ 1165 0002 84B0     	 sub sp,sp,#16
+ 1166              	.LCFI58:
+ 1167              	 .cfi_def_cfa_offset 24
+ 1168 0004 00AF     	 add r7,sp,#0
+ 1169              	.LCFI59:
+ 1170              	 .cfi_def_cfa_register 7
+ 1171 0006 7860     	 str r0,[r7,#4]
+ 1172 0008 0B46     	 mov r3,r1
+ 1173 000a FB70     	 strb r3,[r7,#3]
+ 345:../gsa56_state_machine.c ****     if (sm == NULL || new_state == sm->current_state) {
+ 1174              	 .loc 1 345 0
+ 1175 000c 7B68     	 ldr r3,[r7,#4]
+ 1176 000e 002B     	 cmp r3,#0
+ 1177 0010 04D0     	 beq .L92
+ 1178              	 .loc 1 345 0 is_stmt 0 discriminator 1
+ 1179 0012 7B68     	 ldr r3,[r7,#4]
+ 1180 0014 1B78     	 ldrb r3,[r3]
+ 1181 0016 FA78     	 ldrb r2,[r7,#3]
+ 1182 0018 9A42     	 cmp r2,r3
+ 1183 001a 00D1     	 bne .L93
+ 1184              	.L92:
+ 346:../gsa56_state_machine.c ****         return;
+ 1185              	 .loc 1 346 0 is_stmt 1
+ 1186 001c 12E0     	 b .L91
+ 1187              	.L93:
+ 347:../gsa56_state_machine.c ****     }
+ 348:../gsa56_state_machine.c ****     
+ 349:../gsa56_state_machine.c ****     CiA402State_t old_state = sm->current_state;
+ 1188              	 .loc 1 349 0
+ 1189 001e 7B68     	 ldr r3,[r7,#4]
+ 1190 0020 1B78     	 ldrb r3,[r3]
+ 1191 0022 FB73     	 strb r3,[r7,#15]
+ 350:../gsa56_state_machine.c ****     
+ 351:../gsa56_state_machine.c ****     /* Execute GSA56-specific actions for state transition */
+ 352:../gsa56_state_machine.c ****     handle_gsa56_actions(sm, old_state, new_state);
+ 1192              	 .loc 1 352 0
+ 1193 0024 FA7B     	 ldrb r2,[r7,#15]
+ 1194 0026 FB78     	 ldrb r3,[r7,#3]
+ 1195 0028 7868     	 ldr r0,[r7,#4]
+ 1196 002a 1146     	 mov r1,r2
+ 1197 002c 1A46     	 mov r2,r3
+ 1198 002e FFF7FEFF 	 bl handle_gsa56_actions
+ 353:../gsa56_state_machine.c ****     
+ 354:../gsa56_state_machine.c ****     /* Update state */
+ 355:../gsa56_state_machine.c ****     sm->prev_state = old_state;
+ 1199              	 .loc 1 355 0
+ 1200 0032 7B68     	 ldr r3,[r7,#4]
+ 1201 0034 FA7B     	 ldrb r2,[r7,#15]
+ 1202 0036 5A70     	 strb r2,[r3,#1]
+ 356:../gsa56_state_machine.c ****     sm->current_state = new_state;
+ 1203              	 .loc 1 356 0
+ 1204 0038 7B68     	 ldr r3,[r7,#4]
+ 1205 003a FA78     	 ldrb r2,[r7,#3]
+ 1206 003c 1A70     	 strb r2,[r3]
+ 357:../gsa56_state_machine.c ****     
+ 358:../gsa56_state_machine.c ****     /* Update statusword immediately */
+ 359:../gsa56_state_machine.c ****     update_statusword(sm);
+ 1207              	 .loc 1 359 0
+ 1208 003e 7868     	 ldr r0,[r7,#4]
+ 1209 0040 FFF7FEFF 	 bl update_statusword
+ 1210              	.L91:
+ 360:../gsa56_state_machine.c **** }
+ 1211              	 .loc 1 360 0
+ 1212 0044 1037     	 adds r7,r7,#16
+ 1213              	.LCFI60:
+ 1214              	 .cfi_def_cfa_offset 8
+ 1215 0046 BD46     	 mov sp,r7
+ 1216              	.LCFI61:
+ 1217              	 .cfi_def_cfa_register 13
+ 1218              	 
+ 1219 0048 80BD     	 pop {r7,pc}
+ 1220              	 .cfi_endproc
+ 1221              	.LFE433:
+ 1223 004a 00BF     	 .section .text.handle_gsa56_actions,"ax",%progbits
+ 1224              	 .align 2
+ 1225              	 .thumb
+ 1226              	 .thumb_func
+ 1228              	handle_gsa56_actions:
+ 1229              	.LFB434:
+ 361:../gsa56_state_machine.c **** 
+ 362:../gsa56_state_machine.c **** static void handle_gsa56_actions(GSA56_StateMachine_t* sm, CiA402State_t from, CiA402State_t to)
+ 363:../gsa56_state_machine.c **** {
+ 1230              	 .loc 1 363 0
+ 1231              	 .cfi_startproc
+ 1232              	 
+ 1233              	 
+ 1234 0000 80B5     	 push {r7,lr}
+ 1235              	.LCFI62:
+ 1236              	 .cfi_def_cfa_offset 8
+ 1237              	 .cfi_offset 7,-8
+ 1238              	 .cfi_offset 14,-4
+ 1239 0002 86B0     	 sub sp,sp,#24
+ 1240              	.LCFI63:
+ 1241              	 .cfi_def_cfa_offset 32
+ 1242 0004 04AF     	 add r7,sp,#16
+ 1243              	.LCFI64:
+ 1244              	 .cfi_def_cfa 7,16
+ 1245 0006 7860     	 str r0,[r7,#4]
+ 1246 0008 0B46     	 mov r3,r1
+ 1247 000a FB70     	 strb r3,[r7,#3]
+ 1248 000c 1346     	 mov r3,r2
+ 1249 000e BB70     	 strb r3,[r7,#2]
+ 364:../gsa56_state_machine.c ****     if (sm == NULL || sm->motor == NULL || sm->motor_ctrl == NULL) {
+ 1250              	 .loc 1 364 0
+ 1251 0010 7B68     	 ldr r3,[r7,#4]
+ 1252 0012 002B     	 cmp r3,#0
+ 1253 0014 07D0     	 beq .L96
+ 1254              	 .loc 1 364 0 is_stmt 0 discriminator 1
+ 1255 0016 7B68     	 ldr r3,[r7,#4]
+ 1256 0018 9B68     	 ldr r3,[r3,#8]
+ 1257 001a 002B     	 cmp r3,#0
+ 1258 001c 03D0     	 beq .L96
+ 1259              	 .loc 1 364 0 discriminator 2
+ 1260 001e 7B68     	 ldr r3,[r7,#4]
+ 1261 0020 DB68     	 ldr r3,[r3,#12]
+ 1262 0022 002B     	 cmp r3,#0
+ 1263 0024 00D1     	 bne .L97
+ 1264              	.L96:
+ 365:../gsa56_state_machine.c ****         return;
+ 1265              	 .loc 1 365 0 is_stmt 1
+ 1266 0026 78E0     	 b .L95
+ 1267              	.L97:
+ 366:../gsa56_state_machine.c ****     }
+ 367:../gsa56_state_machine.c ****     
+ 368:../gsa56_state_machine.c ****     /* Perform GSA56 CAN commands based on state transitions */
+ 369:../gsa56_state_machine.c ****     switch (to) {
+ 1268              	 .loc 1 369 0
+ 1269 0028 BB78     	 ldrb r3,[r7,#2]
+ 1270 002a 013B     	 subs r3,r3,#1
+ 1271 002c 062B     	 cmp r3,#6
+ 1272 002e 73D8     	 bhi .L113
+ 1273 0030 01A2     	 adr r2,.L101
+ 1274 0032 52F823F0 	 ldr pc,[r2,r3,lsl#2]
+ 1275 0036 00BF     	 .p2align 2
+ 1276              	.L101:
+ 1277 0038 F9000000 	 .word .L100+1
+ 1278 003c B7000000 	 .word .L102+1
+ 1279 0040 7B000000 	 .word .L103+1
+ 1280 0044 55000000 	 .word .L104+1
+ 1281 0048 09010000 	 .word .L105+1
+ 1282 004c 19010000 	 .word .L113+1
+ 1283 0050 11010000 	 .word .L106+1
+ 1284              	 .p2align 1
+ 1285              	.L104:
+ 370:../gsa56_state_machine.c ****         case CIA402_OPERATION_ENABLED:
+ 371:../gsa56_state_machine.c ****             /* Enable the GSA56 motor */
+ 372:../gsa56_state_machine.c ****             if (from == CIA402_SWITCHED_ON || from == CIA402_QUICK_STOP_ACTIVE) {
+ 1286              	 .loc 1 372 0
+ 1287 0054 FB78     	 ldrb r3,[r7,#3]
+ 1288 0056 032B     	 cmp r3,#3
+ 1289 0058 02D0     	 beq .L107
+ 1290              	 .loc 1 372 0 is_stmt 0 discriminator 1
+ 1291 005a FB78     	 ldrb r3,[r7,#3]
+ 1292 005c 052B     	 cmp r3,#5
+ 1293 005e 0BD1     	 bne .L108
+ 1294              	.L107:
+ 373:../gsa56_state_machine.c ****                 enable(sm->motor_ctrl, sm->motor);
+ 1295              	 .loc 1 373 0 is_stmt 1
+ 1296 0060 7B68     	 ldr r3,[r7,#4]
+ 1297 0062 DA68     	 ldr r2,[r3,#12]
+ 1298 0064 7B68     	 ldr r3,[r7,#4]
+ 1299 0066 9B68     	 ldr r3,[r3,#8]
+ 1300 0068 1046     	 mov r0,r2
+ 1301 006a 1946     	 mov r1,r3
+ 1302 006c FFF7FEFF 	 bl enable
+ 374:../gsa56_state_machine.c ****                 delay_ms(1);
+ 1303              	 .loc 1 374 0
+ 1304 0070 0120     	 movs r0,#1
+ 1305 0072 FFF7FEFF 	 bl delay_ms
+ 375:../gsa56_state_machine.c ****             }
+ 376:../gsa56_state_machine.c ****             break;
+ 1306              	 .loc 1 376 0
+ 1307 0076 50E0     	 b .L95
+ 1308              	.L108:
+ 1309 0078 4FE0     	 b .L95
+ 1310              	.L103:
+ 377:../gsa56_state_machine.c ****             
+ 378:../gsa56_state_machine.c ****         case CIA402_SWITCHED_ON:
+ 379:../gsa56_state_machine.c ****             /* Disable operation but keep motor ready */
+ 380:../gsa56_state_machine.c ****             if (from == CIA402_OPERATION_ENABLED) {
+ 1311              	 .loc 1 380 0
+ 1312 007a FB78     	 ldrb r3,[r7,#3]
+ 1313 007c 042B     	 cmp r3,#4
+ 1314 007e 19D1     	 bne .L109
+ 381:../gsa56_state_machine.c ****                 /* Send idle/zero torque command to stop motion gracefully */
+ 382:../gsa56_state_machine.c ****                 controlMIT(sm->motor_ctrl, sm->motor, 0.0f, 0.0f, 
+ 1315              	 .loc 1 382 0
+ 1316 0080 7B68     	 ldr r3,[r7,#4]
+ 1317 0082 D968     	 ldr r1,[r3,#12]
+ 1318 0084 7B68     	 ldr r3,[r7,#4]
+ 1319 0086 9A68     	 ldr r2,[r3,#8]
+ 383:../gsa56_state_machine.c ****                           sm->motor->state_q, 0.0f, 0.0f);
+ 1320              	 .loc 1 383 0
+ 1321 0088 7B68     	 ldr r3,[r7,#4]
+ 1322 008a 9B68     	 ldr r3,[r3,#8]
+ 382:../gsa56_state_machine.c ****                           sm->motor->state_q, 0.0f, 0.0f);
+ 1323              	 .loc 1 382 0
+ 1324 008c DB68     	 ldr r3,[r3,#12]
+ 1325 008e 0093     	 str r3,[sp]
+ 1326 0090 4FF00003 	 mov r3,#0
+ 1327 0094 0193     	 str r3,[sp,#4]
+ 1328 0096 4FF00003 	 mov r3,#0
+ 1329 009a 0293     	 str r3,[sp,#8]
+ 1330 009c 0846     	 mov r0,r1
+ 1331 009e 1146     	 mov r1,r2
+ 1332 00a0 4FF00002 	 mov r2,#0
+ 1333 00a4 4FF00003 	 mov r3,#0
+ 1334 00a8 FFF7FEFF 	 bl controlMIT
+ 384:../gsa56_state_machine.c ****                 delay_ms(1);
+ 1335              	 .loc 1 384 0
+ 1336 00ac 0120     	 movs r0,#1
+ 1337 00ae FFF7FEFF 	 bl delay_ms
+ 385:../gsa56_state_machine.c ****             }
+ 386:../gsa56_state_machine.c ****             break;
+ 1338              	 .loc 1 386 0
+ 1339 00b2 32E0     	 b .L95
+ 1340              	.L109:
+ 1341 00b4 31E0     	 b .L95
+ 1342              	.L102:
+ 387:../gsa56_state_machine.c ****             
+ 388:../gsa56_state_machine.c ****         case CIA402_READY_TO_SWITCH_ON:
+ 389:../gsa56_state_machine.c ****             /* Motor is ready but not switched on */
+ 390:../gsa56_state_machine.c ****             if (from == CIA402_OPERATION_ENABLED || from == CIA402_SWITCHED_ON) {
+ 1343              	 .loc 1 390 0
+ 1344 00b6 FB78     	 ldrb r3,[r7,#3]
+ 1345 00b8 042B     	 cmp r3,#4
+ 1346 00ba 02D0     	 beq .L110
+ 1347              	 .loc 1 390 0 is_stmt 0 discriminator 1
+ 1348 00bc FB78     	 ldrb r3,[r7,#3]
+ 1349 00be 032B     	 cmp r3,#3
+ 1350 00c0 19D1     	 bne .L111
+ 1351              	.L110:
+ 391:../gsa56_state_machine.c ****                 /* Send idle command */
+ 392:../gsa56_state_machine.c ****                 controlMIT(sm->motor_ctrl, sm->motor, 0.0f, 0.0f, 
+ 1352              	 .loc 1 392 0 is_stmt 1
+ 1353 00c2 7B68     	 ldr r3,[r7,#4]
+ 1354 00c4 D968     	 ldr r1,[r3,#12]
+ 1355 00c6 7B68     	 ldr r3,[r7,#4]
+ 1356 00c8 9A68     	 ldr r2,[r3,#8]
+ 393:../gsa56_state_machine.c ****                           sm->motor->state_q, 0.0f, 0.0f);
+ 1357              	 .loc 1 393 0
+ 1358 00ca 7B68     	 ldr r3,[r7,#4]
+ 1359 00cc 9B68     	 ldr r3,[r3,#8]
+ 392:../gsa56_state_machine.c ****                           sm->motor->state_q, 0.0f, 0.0f);
+ 1360              	 .loc 1 392 0
+ 1361 00ce DB68     	 ldr r3,[r3,#12]
+ 1362 00d0 0093     	 str r3,[sp]
+ 1363 00d2 4FF00003 	 mov r3,#0
+ 1364 00d6 0193     	 str r3,[sp,#4]
+ 1365 00d8 4FF00003 	 mov r3,#0
+ 1366 00dc 0293     	 str r3,[sp,#8]
+ 1367 00de 0846     	 mov r0,r1
+ 1368 00e0 1146     	 mov r1,r2
+ 1369 00e2 4FF00002 	 mov r2,#0
+ 1370 00e6 4FF00003 	 mov r3,#0
+ 1371 00ea FFF7FEFF 	 bl controlMIT
+ 394:../gsa56_state_machine.c ****                 delay_ms(1);
+ 1372              	 .loc 1 394 0
+ 1373 00ee 0120     	 movs r0,#1
+ 1374 00f0 FFF7FEFF 	 bl delay_ms
+ 395:../gsa56_state_machine.c ****             }
+ 396:../gsa56_state_machine.c ****             break;
+ 1375              	 .loc 1 396 0
+ 1376 00f4 11E0     	 b .L95
+ 1377              	.L111:
+ 1378 00f6 10E0     	 b .L95
+ 1379              	.L100:
+ 397:../gsa56_state_machine.c ****             
+ 398:../gsa56_state_machine.c ****         case CIA402_SWITCH_ON_DISABLED:
+ 399:../gsa56_state_machine.c ****             /* Disable the motor */
+ 400:../gsa56_state_machine.c ****             if (from != CIA402_NOT_READY_TO_SWITCH_ON) {
+ 1380              	 .loc 1 400 0
+ 1381 00f8 FB78     	 ldrb r3,[r7,#3]
+ 1382 00fa 002B     	 cmp r3,#0
+ 1383 00fc 03D0     	 beq .L112
+ 401:../gsa56_state_machine.c ****                 // disable(sm->motor_ctrl, sm->motor);  // GSA56: Keep motor enabled for brake hold
+ 402:../gsa56_state_machine.c ****                 delay_ms(1);
+ 1384              	 .loc 1 402 0
+ 1385 00fe 0120     	 movs r0,#1
+ 1386 0100 FFF7FEFF 	 bl delay_ms
+ 403:../gsa56_state_machine.c ****             }
+ 404:../gsa56_state_machine.c ****             break;
+ 1387              	 .loc 1 404 0
+ 1388 0104 09E0     	 b .L95
+ 1389              	.L112:
+ 1390 0106 08E0     	 b .L95
+ 1391              	.L105:
+ 405:../gsa56_state_machine.c ****             
+ 406:../gsa56_state_machine.c ****         case CIA402_QUICK_STOP_ACTIVE:
+ 407:../gsa56_state_machine.c ****             /* Execute quick stop - disable motor immediately */
+ 408:../gsa56_state_machine.c ****             // disable(sm->motor_ctrl, sm->motor);  // GSA56: Keep motor enabled for brake hold
+ 409:../gsa56_state_machine.c ****             delay_ms(1);
+ 1392              	 .loc 1 409 0
+ 1393 0108 0120     	 movs r0,#1
+ 1394 010a FFF7FEFF 	 bl delay_ms
+ 410:../gsa56_state_machine.c ****             break;
+ 1395              	 .loc 1 410 0
+ 1396 010e 04E0     	 b .L95
+ 1397              	.L106:
+ 411:../gsa56_state_machine.c ****             
+ 412:../gsa56_state_machine.c ****         case CIA402_FAULT:
+ 413:../gsa56_state_machine.c ****             /* Enter fault state - ensure motor is disabled */
+ 414:../gsa56_state_machine.c ****             // disable(sm->motor_ctrl, sm->motor);  // GSA56: Keep motor enabled for brake hold
+ 415:../gsa56_state_machine.c ****             delay_ms(1);
+ 1398              	 .loc 1 415 0
+ 1399 0110 0120     	 movs r0,#1
+ 1400 0112 FFF7FEFF 	 bl delay_ms
+ 416:../gsa56_state_machine.c ****             break;
+ 1401              	 .loc 1 416 0
+ 1402 0116 00E0     	 b .L95
+ 1403              	.L113:
+ 417:../gsa56_state_machine.c ****             
+ 418:../gsa56_state_machine.c ****         default:
+ 419:../gsa56_state_machine.c ****             break;
+ 1404              	 .loc 1 419 0
+ 1405 0118 00BF     	 nop
+ 1406              	.L95:
+ 420:../gsa56_state_machine.c ****     }
+ 421:../gsa56_state_machine.c **** }
+ 1407              	 .loc 1 421 0
+ 1408 011a 0837     	 adds r7,r7,#8
+ 1409              	.LCFI65:
+ 1410              	 .cfi_def_cfa_offset 8
+ 1411 011c BD46     	 mov sp,r7
+ 1412              	.LCFI66:
+ 1413              	 .cfi_def_cfa_register 13
+ 1414              	 
+ 1415 011e 80BD     	 pop {r7,pc}
+ 1416              	 .cfi_endproc
+ 1417              	.LFE434:
+ 1419              	 .text
+ 1420              	.Letext0:
+ 1421              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 1422              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 1423              	 .file 4 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V3_1/Libraries/CMSIS/Infineon/XMC4800_series/Include/XMC4800.h"
+ 1424              	 .file 5 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V3_1/Libraries/XMCLib/inc/xmc_can.h"
+ 1425              	 .file 6 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V3_1/Dave/Generated/CAN_NODE/can_node.h"
+ 1426              	 .file 7 "../dmcan.h"
+ 1427              	 .file 8 "../gsa56_state_machine.h"
+ 1428              	 .file 9 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V3_1/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 1429              	 .file 10 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V3_1/Libraries/CMSIS/Include/core_cm4.h"
+ 1430              	 .file 11 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V3_1/Libraries/CMSIS/Infineon/XMC4800_series/Include/system_XMC4800.h"
+ 1431              	 .file 12 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V3_1/Dave/Generated/CAN_NODE/can_node_extern.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 gsa56_state_machine.c
+    {standard input}:20     .text.GSA56_SM_Init:00000000 $t
+    {standard input}:25     .text.GSA56_SM_Init:00000000 GSA56_SM_Init
+    {standard input}:122    .text.GSA56_SM_ProcessControlWord:00000000 $t
+    {standard input}:127    .text.GSA56_SM_ProcessControlWord:00000000 GSA56_SM_ProcessControlWord
+    {standard input}:203    .text.GSA56_SM_ProcessControlWord:00000068 $d
+    {standard input}:211    .text.GSA56_SM_ProcessControlWord:00000088 $t
+    {standard input}:1098   .text.check_controlword_command:00000000 check_controlword_command
+    {standard input}:1154   .text.execute_state_transition:00000000 execute_state_transition
+    {standard input}:457    .text.GSA56_SM_Update:00000000 $t
+    {standard input}:462    .text.GSA56_SM_Update:00000000 GSA56_SM_Update
+    {standard input}:934    .text.update_statusword:00000000 update_statusword
+    {standard input}:631    .text.GSA56_SM_GetStatusWord:00000000 $t
+    {standard input}:636    .text.GSA56_SM_GetStatusWord:00000000 GSA56_SM_GetStatusWord
+    {standard input}:684    .text.GSA56_SM_GetState:00000000 $t
+    {standard input}:689    .text.GSA56_SM_GetState:00000000 GSA56_SM_GetState
+    {standard input}:737    .text.GSA56_SM_IsOperationEnabled:00000000 $t
+    {standard input}:742    .text.GSA56_SM_IsOperationEnabled:00000000 GSA56_SM_IsOperationEnabled
+    {standard input}:795    .text.GSA56_SM_GetFaultCode:00000000 $t
+    {standard input}:800    .text.GSA56_SM_GetFaultCode:00000000 GSA56_SM_GetFaultCode
+    {standard input}:848    .text.GSA56_SM_MapDMStatus:00000000 $t
+    {standard input}:853    .text.GSA56_SM_MapDMStatus:00000000 GSA56_SM_MapDMStatus
+    {standard input}:880    .text.GSA56_SM_MapDMStatus:00000018 $d
+    {standard input}:895    .text.GSA56_SM_MapDMStatus:00000054 $t
+    {standard input}:930    .text.update_statusword:00000000 $t
+    {standard input}:964    .text.update_statusword:0000001c $d
+    {standard input}:972    .text.update_statusword:0000003c $t
+    {standard input}:1089   .text.update_statusword:000000d0 $d
+    {standard input}:1094   .text.check_controlword_command:00000000 $t
+    {standard input}:1150   .text.execute_state_transition:00000000 $t
+    {standard input}:1228   .text.handle_gsa56_actions:00000000 handle_gsa56_actions
+    {standard input}:1224   .text.handle_gsa56_actions:00000000 $t
+    {standard input}:1277   .text.handle_gsa56_actions:00000038 $d
+    {standard input}:1284   .text.handle_gsa56_actions:00000054 $t
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+memset
+enable
+delay_ms
+controlMIT

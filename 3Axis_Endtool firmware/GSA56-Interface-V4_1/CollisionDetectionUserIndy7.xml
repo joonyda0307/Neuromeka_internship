@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<CollisionThreshold>
+
+<threshold index="5" jTorqueBase="  6.307300" jTorqueTangent="  0.932700" tTorqueBase="  5.431700" tTorqueTangent="  1.067900" tConstVelTorqueBase="  1.779800" tConstVelTorqueTangent="  3.314700" ErrBase="  0.001000" ErrTangent="  0.000100"></threshold>
+
+<threshold index="4" jTorqueBase="  3.942103" jTorqueTangent="  0.685436" tTorqueBase="  4.283775" tTorqueTangent="  1.024208" tConstVelTorqueBase="  0.000000" tConstVelTorqueTangent="  4.913591" ErrBase="  0.000504" ErrTangent="  0.000143"></threshold>
+
+<threshold index="3" jTorqueBase="  4.142762" jTorqueTangent="  0.818846" tTorqueBase="  7.077791" tTorqueTangent="  0.536251" tConstVelTorqueBase="  4.350993" tConstVelTorqueTangent="  3.514415" ErrBase="  0.000563" ErrTangent="  0.000117"></threshold>
+
+<threshold index="2" jTorqueBase="  9.467100" jTorqueTangent="  1.471800" tTorqueBase=" 12.305900" tTorqueTangent="  2.723800" tConstVelTorqueBase="  2.103900" tConstVelTorqueTangent=" 12.364600" ErrBase="  0.002000" ErrTangent="  0.000200"></threshold>
+
+<threshold index="1" jTorqueBase=" 16.742156" jTorqueTangent="  3.570031" tTorqueBase=" 34.414168" tTorqueTangent="  5.116902" tConstVelTorqueBase=" 17.047982" tConstVelTorqueTangent=" 20.586242" ErrBase="  0.005763" ErrTangent="  0.000189"></threshold>
+
+<threshold index="0" jTorqueBase=" 22.222400" jTorqueTangent="  3.256000" tTorqueBase=" 37.726400" tTorqueTangent="  7.482300" tConstVelTorqueBase=" 15.762400" tConstVelTorqueTangent=" 22.712700" ErrBase="  0.006500" ErrTangent="  0.000200"></threshold>
+
+</CollisionThreshold>

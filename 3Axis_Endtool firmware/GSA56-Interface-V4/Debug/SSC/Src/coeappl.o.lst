@@ -1,0 +1,3941 @@
+   1              	 .syntax unified
+   2              	 .cpu cortex-m4
+   3              	 .eabi_attribute 27,3
+   4              	 .fpu fpv4-sp-d16
+   5              	 .eabi_attribute 20,1
+   6              	 .eabi_attribute 21,1
+   7              	 .eabi_attribute 23,3
+   8              	 .eabi_attribute 24,1
+   9              	 .eabi_attribute 25,1
+  10              	 .eabi_attribute 26,1
+  11              	 .eabi_attribute 30,6
+  12              	 .eabi_attribute 34,1
+  13              	 .eabi_attribute 18,4
+  14              	 .thumb
+  15              	 .file "coeappl.c"
+  16              	 .text
+  17              	.Ltext0:
+  18              	 .cfi_sections .debug_frame
+  19              	 .global asEntryDesc0x6040
+  20              	 .section .rodata.asEntryDesc0x6040,"a",%progbits
+  21              	 .align 2
+  24              	asEntryDesc0x6040:
+  25 0000 0600     	 .short 6
+  26 0002 1000     	 .short 16
+  27 0004 7F00     	 .short 127
+  28              	 .global aName0x6040
+  29 0006 0000     	 .section .rodata.aName0x6040,"a",%progbits
+  30              	 .align 2
+  33              	aName0x6040:
+  34 0000 436F6E74 	 .ascii "ControlWord1\000\377\000"
+  34      726F6C57 
+  34      6F726431 
+  34      00FF00
+  35              	 .global asEntryDesc0x6440
+  36 000f 00       	 .section .rodata.asEntryDesc0x6440,"a",%progbits
+  37              	 .align 2
+  40              	asEntryDesc0x6440:
+  41 0000 0600     	 .short 6
+  42 0002 1000     	 .short 16
+  43 0004 7F00     	 .short 127
+  44              	 .global aName0x6440
+  45 0006 0000     	 .section .rodata.aName0x6440,"a",%progbits
+  46              	 .align 2
+  49              	aName0x6440:
+  50 0000 436F6E74 	 .ascii "ControlWord2\000\377\000"
+  50      726F6C57 
+  50      6F726432 
+  50      00FF00
+  51              	 .global asEntryDesc0x6840
+  52 000f 00       	 .section .rodata.asEntryDesc0x6840,"a",%progbits
+  53              	 .align 2
+  56              	asEntryDesc0x6840:
+  57 0000 0600     	 .short 6
+  58 0002 1000     	 .short 16
+  59 0004 7F00     	 .short 127
+  60              	 .global aName0x6840
+  61 0006 0000     	 .section .rodata.aName0x6840,"a",%progbits
+  62              	 .align 2
+  65              	aName0x6840:
+  66 0000 436F6E74 	 .ascii "ControlWord3\000\377\000"
+  66      726F6C57 
+  66      6F726433 
+  66      00FF00
+  67              	 .global asEntryDesc0x607A
+  68 000f 00       	 .section .rodata.asEntryDesc0x607A,"a",%progbits
+  69              	 .align 2
+  72              	asEntryDesc0x607A:
+  73 0000 0400     	 .short 4
+  74 0002 2000     	 .short 32
+  75 0004 7F00     	 .short 127
+  76              	 .global aName0x607A
+  77 0006 0000     	 .section .rodata.aName0x607A,"a",%progbits
+  78              	 .align 2
+  81              	aName0x607A:
+  82 0000 54617267 	 .ascii "TargetPosition1\000\377\000"
+  82      6574506F 
+  82      73697469 
+  82      6F6E3100 
+  82      FF00
+  83              	 .global asEntryDesc0x647A
+  84 0012 0000     	 .section .rodata.asEntryDesc0x647A,"a",%progbits
+  85              	 .align 2
+  88              	asEntryDesc0x647A:
+  89 0000 0400     	 .short 4
+  90 0002 2000     	 .short 32
+  91 0004 7F00     	 .short 127
+  92              	 .global aName0x647A
+  93 0006 0000     	 .section .rodata.aName0x647A,"a",%progbits
+  94              	 .align 2
+  97              	aName0x647A:
+  98 0000 54617267 	 .ascii "TargetPosition2\000\377\000"
+  98      6574506F 
+  98      73697469 
+  98      6F6E3200 
+  98      FF00
+  99              	 .global asEntryDesc0x687A
+ 100 0012 0000     	 .section .rodata.asEntryDesc0x687A,"a",%progbits
+ 101              	 .align 2
+ 104              	asEntryDesc0x687A:
+ 105 0000 0400     	 .short 4
+ 106 0002 2000     	 .short 32
+ 107 0004 7F00     	 .short 127
+ 108              	 .global aName0x687A
+ 109 0006 0000     	 .section .rodata.aName0x687A,"a",%progbits
+ 110              	 .align 2
+ 113              	aName0x687A:
+ 114 0000 54617267 	 .ascii "TargetPosition3\000\377\000"
+ 114      6574506F 
+ 114      73697469 
+ 114      6F6E3300 
+ 114      FF00
+ 115              	 .global asEntryDesc0x60FF
+ 116 0012 0000     	 .section .rodata.asEntryDesc0x60FF,"a",%progbits
+ 117              	 .align 2
+ 120              	asEntryDesc0x60FF:
+ 121 0000 0400     	 .short 4
+ 122 0002 2000     	 .short 32
+ 123 0004 7F00     	 .short 127
+ 124              	 .global aName0x60FF
+ 125 0006 0000     	 .section .rodata.aName0x60FF,"a",%progbits
+ 126              	 .align 2
+ 129              	aName0x60FF:
+ 130 0000 54617267 	 .ascii "TargetVelocity1\000\377\000"
+ 130      65745665 
+ 130      6C6F6369 
+ 130      74793100 
+ 130      FF00
+ 131              	 .global asEntryDesc0x64FF
+ 132 0012 0000     	 .section .rodata.asEntryDesc0x64FF,"a",%progbits
+ 133              	 .align 2
+ 136              	asEntryDesc0x64FF:
+ 137 0000 0400     	 .short 4
+ 138 0002 2000     	 .short 32
+ 139 0004 7F00     	 .short 127
+ 140              	 .global aName0x64FF
+ 141 0006 0000     	 .section .rodata.aName0x64FF,"a",%progbits
+ 142              	 .align 2
+ 145              	aName0x64FF:
+ 146 0000 54617267 	 .ascii "TargetVelocity2\000\377\000"
+ 146      65745665 
+ 146      6C6F6369 
+ 146      74793200 
+ 146      FF00
+ 147              	 .global asEntryDesc0x68FF
+ 148 0012 0000     	 .section .rodata.asEntryDesc0x68FF,"a",%progbits
+ 149              	 .align 2
+ 152              	asEntryDesc0x68FF:
+ 153 0000 0400     	 .short 4
+ 154 0002 2000     	 .short 32
+ 155 0004 7F00     	 .short 127
+ 156              	 .global aName0x68FF
+ 157 0006 0000     	 .section .rodata.aName0x68FF,"a",%progbits
+ 158              	 .align 2
+ 161              	aName0x68FF:
+ 162 0000 54617267 	 .ascii "TargetVelocity3\000\377\000"
+ 162      65745665 
+ 162      6C6F6369 
+ 162      74793300 
+ 162      FF00
+ 163              	 .global asEntryDesc0x6071
+ 164 0012 0000     	 .section .rodata.asEntryDesc0x6071,"a",%progbits
+ 165              	 .align 2
+ 168              	asEntryDesc0x6071:
+ 169 0000 0300     	 .short 3
+ 170 0002 1000     	 .short 16
+ 171 0004 7F00     	 .short 127
+ 172              	 .global aName0x6071
+ 173 0006 0000     	 .section .rodata.aName0x6071,"a",%progbits
+ 174              	 .align 2
+ 177              	aName0x6071:
+ 178 0000 54617267 	 .ascii "TargetTorque1\000\377\000"
+ 178      6574546F 
+ 178      72717565 
+ 178      3100FF00 
+ 179              	 .global asEntryDesc0x6471
+ 180              	 .section .rodata.asEntryDesc0x6471,"a",%progbits
+ 181              	 .align 2
+ 184              	asEntryDesc0x6471:
+ 185 0000 0300     	 .short 3
+ 186 0002 1000     	 .short 16
+ 187 0004 7F00     	 .short 127
+ 188              	 .global aName0x6471
+ 189 0006 0000     	 .section .rodata.aName0x6471,"a",%progbits
+ 190              	 .align 2
+ 193              	aName0x6471:
+ 194 0000 54617267 	 .ascii "TargetTorque2\000\377\000"
+ 194      6574546F 
+ 194      72717565 
+ 194      3200FF00 
+ 195              	 .global asEntryDesc0x6871
+ 196              	 .section .rodata.asEntryDesc0x6871,"a",%progbits
+ 197              	 .align 2
+ 200              	asEntryDesc0x6871:
+ 201 0000 0300     	 .short 3
+ 202 0002 1000     	 .short 16
+ 203 0004 7F00     	 .short 127
+ 204              	 .global aName0x6871
+ 205 0006 0000     	 .section .rodata.aName0x6871,"a",%progbits
+ 206              	 .align 2
+ 209              	aName0x6871:
+ 210 0000 54617267 	 .ascii "TargetTorque3\000\377\000"
+ 210      6574546F 
+ 210      72717565 
+ 210      3300FF00 
+ 211              	 .global asEntryDesc0x6060
+ 212              	 .section .rodata.asEntryDesc0x6060,"a",%progbits
+ 213              	 .align 2
+ 216              	asEntryDesc0x6060:
+ 217 0000 0200     	 .short 2
+ 218 0002 0800     	 .short 8
+ 219 0004 7F00     	 .short 127
+ 220              	 .global aName0x6060
+ 221 0006 0000     	 .section .rodata.aName0x6060,"a",%progbits
+ 222              	 .align 2
+ 225              	aName0x6060:
+ 226 0000 4D6F6465 	 .ascii "ModesOfOperation1\000\377\000"
+ 226      734F664F 
+ 226      70657261 
+ 226      74696F6E 
+ 226      3100FF00 
+ 227              	 .global asEntryDesc0x6460
+ 228              	 .section .rodata.asEntryDesc0x6460,"a",%progbits
+ 229              	 .align 2
+ 232              	asEntryDesc0x6460:
+ 233 0000 0200     	 .short 2
+ 234 0002 0800     	 .short 8
+ 235 0004 7F00     	 .short 127
+ 236              	 .global aName0x6460
+ 237 0006 0000     	 .section .rodata.aName0x6460,"a",%progbits
+ 238              	 .align 2
+ 241              	aName0x6460:
+ 242 0000 4D6F6465 	 .ascii "ModesOfOperation2\000\377\000"
+ 242      734F664F 
+ 242      70657261 
+ 242      74696F6E 
+ 242      3200FF00 
+ 243              	 .global asEntryDesc0x6860
+ 244              	 .section .rodata.asEntryDesc0x6860,"a",%progbits
+ 245              	 .align 2
+ 248              	asEntryDesc0x6860:
+ 249 0000 0200     	 .short 2
+ 250 0002 0800     	 .short 8
+ 251 0004 7F00     	 .short 127
+ 252              	 .global aName0x6860
+ 253 0006 0000     	 .section .rodata.aName0x6860,"a",%progbits
+ 254              	 .align 2
+ 257              	aName0x6860:
+ 258 0000 4D6F6465 	 .ascii "ModesOfOperation3\000\377\000"
+ 258      734F664F 
+ 258      70657261 
+ 258      74696F6E 
+ 258      3300FF00 
+ 259              	 .global asEntryDesc0x60FE
+ 260              	 .section .rodata.asEntryDesc0x60FE,"a",%progbits
+ 261              	 .align 2
+ 264              	asEntryDesc0x60FE:
+ 265 0000 0500     	 .short 5
+ 266 0002 0800     	 .short 8
+ 267 0004 0700     	 .short 7
+ 268 0006 0700     	 .short 7
+ 269 0008 2000     	 .short 32
+ 270 000a 7F00     	 .short 127
+ 271 000c 0700     	 .short 7
+ 272 000e 2000     	 .short 32
+ 273 0010 7F00     	 .short 127
+ 274              	 .global aName0x60FE
+ 275 0012 0000     	 .section .rodata.aName0x60FE,"a",%progbits
+ 276              	 .align 2
+ 279              	aName0x60FE:
+ 280 0000 50687973 	 .ascii "PhysicalOutputs1\000Kp1\000Kd1\000\377\000"
+ 280      6963616C 
+ 280      4F757470 
+ 280      75747331 
+ 280      004B7031 
+ 281              	 .global asEntryDesc0x64FE
+ 282 001b 00       	 .section .rodata.asEntryDesc0x64FE,"a",%progbits
+ 283              	 .align 2
+ 286              	asEntryDesc0x64FE:
+ 287 0000 0500     	 .short 5
+ 288 0002 0800     	 .short 8
+ 289 0004 0700     	 .short 7
+ 290 0006 0700     	 .short 7
+ 291 0008 2000     	 .short 32
+ 292 000a 7F00     	 .short 127
+ 293 000c 0700     	 .short 7
+ 294 000e 2000     	 .short 32
+ 295 0010 7F00     	 .short 127
+ 296              	 .global aName0x64FE
+ 297 0012 0000     	 .section .rodata.aName0x64FE,"a",%progbits
+ 298              	 .align 2
+ 301              	aName0x64FE:
+ 302 0000 50687973 	 .ascii "PhysicalOutputs2\000Kp2\000Kd2\000\377\000"
+ 302      6963616C 
+ 302      4F757470 
+ 302      75747332 
+ 302      004B7032 
+ 303              	 .global asEntryDesc0x68FE
+ 304 001b 00       	 .section .rodata.asEntryDesc0x68FE,"a",%progbits
+ 305              	 .align 2
+ 308              	asEntryDesc0x68FE:
+ 309 0000 0500     	 .short 5
+ 310 0002 0800     	 .short 8
+ 311 0004 0700     	 .short 7
+ 312 0006 0700     	 .short 7
+ 313 0008 2000     	 .short 32
+ 314 000a 7F00     	 .short 127
+ 315 000c 0700     	 .short 7
+ 316 000e 2000     	 .short 32
+ 317 0010 7F00     	 .short 127
+ 318              	 .global aName0x68FE
+ 319 0012 0000     	 .section .rodata.aName0x68FE,"a",%progbits
+ 320              	 .align 2
+ 323              	aName0x68FE:
+ 324 0000 50687973 	 .ascii "PhysicalOutputs3\000Kp3\000Kd3\000\377\000"
+ 324      6963616C 
+ 324      4F757470 
+ 324      75747333 
+ 324      004B7033 
+ 325              	 .global asEntryDesc0x6041
+ 326 001b 00       	 .section .rodata.asEntryDesc0x6041,"a",%progbits
+ 327              	 .align 2
+ 330              	asEntryDesc0x6041:
+ 331 0000 0600     	 .short 6
+ 332 0002 1000     	 .short 16
+ 333 0004 8700     	 .short 135
+ 334              	 .global aName0x6041
+ 335 0006 0000     	 .section .rodata.aName0x6041,"a",%progbits
+ 336              	 .align 2
+ 339              	aName0x6041:
+ 340 0000 53746174 	 .ascii "StatusWord1\000\377\000"
+ 340      7573576F 
+ 340      72643100 
+ 340      FF00
+ 341              	 .global asEntryDesc0x6441
+ 342 000e 0000     	 .section .rodata.asEntryDesc0x6441,"a",%progbits
+ 343              	 .align 2
+ 346              	asEntryDesc0x6441:
+ 347 0000 0600     	 .short 6
+ 348 0002 1000     	 .short 16
+ 349 0004 8700     	 .short 135
+ 350              	 .global aName0x6441
+ 351 0006 0000     	 .section .rodata.aName0x6441,"a",%progbits
+ 352              	 .align 2
+ 355              	aName0x6441:
+ 356 0000 53746174 	 .ascii "StatusWord2\000\377\000"
+ 356      7573576F 
+ 356      72643200 
+ 356      FF00
+ 357              	 .global asEntryDesc0x6841
+ 358 000e 0000     	 .section .rodata.asEntryDesc0x6841,"a",%progbits
+ 359              	 .align 2
+ 362              	asEntryDesc0x6841:
+ 363 0000 0600     	 .short 6
+ 364 0002 1000     	 .short 16
+ 365 0004 8700     	 .short 135
+ 366              	 .global aName0x6841
+ 367 0006 0000     	 .section .rodata.aName0x6841,"a",%progbits
+ 368              	 .align 2
+ 371              	aName0x6841:
+ 372 0000 53746174 	 .ascii "StatusWord3\000\377\000"
+ 372      7573576F 
+ 372      72643300 
+ 372      FF00
+ 373              	 .global asEntryDesc0x6064
+ 374 000e 0000     	 .section .rodata.asEntryDesc0x6064,"a",%progbits
+ 375              	 .align 2
+ 378              	asEntryDesc0x6064:
+ 379 0000 0400     	 .short 4
+ 380 0002 2000     	 .short 32
+ 381 0004 8700     	 .short 135
+ 382              	 .global aName0x6064
+ 383 0006 0000     	 .section .rodata.aName0x6064,"a",%progbits
+ 384              	 .align 2
+ 387              	aName0x6064:
+ 388 0000 506F7369 	 .ascii "PositionActualValue1\000\377\000"
+ 388      74696F6E 
+ 388      41637475 
+ 388      616C5661 
+ 388      6C756531 
+ 389              	 .global asEntryDesc0x6464
+ 390 0017 00       	 .section .rodata.asEntryDesc0x6464,"a",%progbits
+ 391              	 .align 2
+ 394              	asEntryDesc0x6464:
+ 395 0000 0400     	 .short 4
+ 396 0002 2000     	 .short 32
+ 397 0004 8700     	 .short 135
+ 398              	 .global aName0x6464
+ 399 0006 0000     	 .section .rodata.aName0x6464,"a",%progbits
+ 400              	 .align 2
+ 403              	aName0x6464:
+ 404 0000 506F7369 	 .ascii "PositionActualValue2\000\377\000"
+ 404      74696F6E 
+ 404      41637475 
+ 404      616C5661 
+ 404      6C756532 
+ 405              	 .global asEntryDesc0x6864
+ 406 0017 00       	 .section .rodata.asEntryDesc0x6864,"a",%progbits
+ 407              	 .align 2
+ 410              	asEntryDesc0x6864:
+ 411 0000 0400     	 .short 4
+ 412 0002 2000     	 .short 32
+ 413 0004 8700     	 .short 135
+ 414              	 .global aName0x6864
+ 415 0006 0000     	 .section .rodata.aName0x6864,"a",%progbits
+ 416              	 .align 2
+ 419              	aName0x6864:
+ 420 0000 506F7369 	 .ascii "PositionActualValue3\000\377\000"
+ 420      74696F6E 
+ 420      41637475 
+ 420      616C5661 
+ 420      6C756533 
+ 421              	 .global asEntryDesc0x606C
+ 422 0017 00       	 .section .rodata.asEntryDesc0x606C,"a",%progbits
+ 423              	 .align 2
+ 426              	asEntryDesc0x606C:
+ 427 0000 0400     	 .short 4
+ 428 0002 2000     	 .short 32
+ 429 0004 8700     	 .short 135
+ 430              	 .global aName0x606C
+ 431 0006 0000     	 .section .rodata.aName0x606C,"a",%progbits
+ 432              	 .align 2
+ 435              	aName0x606C:
+ 436 0000 56656C6F 	 .ascii "VelocityActualValue1\000\377\000"
+ 436      63697479 
+ 436      41637475 
+ 436      616C5661 
+ 436      6C756531 
+ 437              	 .global asEntryDesc0x646C
+ 438 0017 00       	 .section .rodata.asEntryDesc0x646C,"a",%progbits
+ 439              	 .align 2
+ 442              	asEntryDesc0x646C:
+ 443 0000 0400     	 .short 4
+ 444 0002 2000     	 .short 32
+ 445 0004 8700     	 .short 135
+ 446              	 .global aName0x646C
+ 447 0006 0000     	 .section .rodata.aName0x646C,"a",%progbits
+ 448              	 .align 2
+ 451              	aName0x646C:
+ 452 0000 56656C6F 	 .ascii "VelocityActualValue2\000\377\000"
+ 452      63697479 
+ 452      41637475 
+ 452      616C5661 
+ 452      6C756532 
+ 453              	 .global asEntryDesc0x686C
+ 454 0017 00       	 .section .rodata.asEntryDesc0x686C,"a",%progbits
+ 455              	 .align 2
+ 458              	asEntryDesc0x686C:
+ 459 0000 0400     	 .short 4
+ 460 0002 2000     	 .short 32
+ 461 0004 8700     	 .short 135
+ 462              	 .global aName0x686C
+ 463 0006 0000     	 .section .rodata.aName0x686C,"a",%progbits
+ 464              	 .align 2
+ 467              	aName0x686C:
+ 468 0000 56656C6F 	 .ascii "VelocityActualValue3\000\377\000"
+ 468      63697479 
+ 468      41637475 
+ 468      616C5661 
+ 468      6C756533 
+ 469              	 .global asEntryDesc0x6077
+ 470 0017 00       	 .section .rodata.asEntryDesc0x6077,"a",%progbits
+ 471              	 .align 2
+ 474              	asEntryDesc0x6077:
+ 475 0000 0300     	 .short 3
+ 476 0002 1000     	 .short 16
+ 477 0004 8700     	 .short 135
+ 478              	 .global aName0x6077
+ 479 0006 0000     	 .section .rodata.aName0x6077,"a",%progbits
+ 480              	 .align 2
+ 483              	aName0x6077:
+ 484 0000 546F7271 	 .ascii "TorqueActualValue1\000\377\000"
+ 484      75654163 
+ 484      7475616C 
+ 484      56616C75 
+ 484      653100FF 
+ 485              	 .global asEntryDesc0x6477
+ 486 0015 000000   	 .section .rodata.asEntryDesc0x6477,"a",%progbits
+ 487              	 .align 2
+ 490              	asEntryDesc0x6477:
+ 491 0000 0300     	 .short 3
+ 492 0002 1000     	 .short 16
+ 493 0004 8700     	 .short 135
+ 494              	 .global aName0x6477
+ 495 0006 0000     	 .section .rodata.aName0x6477,"a",%progbits
+ 496              	 .align 2
+ 499              	aName0x6477:
+ 500 0000 546F7271 	 .ascii "TorqueActualValue2\000\377\000"
+ 500      75654163 
+ 500      7475616C 
+ 500      56616C75 
+ 500      653200FF 
+ 501              	 .global asEntryDesc0x6877
+ 502 0015 000000   	 .section .rodata.asEntryDesc0x6877,"a",%progbits
+ 503              	 .align 2
+ 506              	asEntryDesc0x6877:
+ 507 0000 0300     	 .short 3
+ 508 0002 1000     	 .short 16
+ 509 0004 8700     	 .short 135
+ 510              	 .global aName0x6877
+ 511 0006 0000     	 .section .rodata.aName0x6877,"a",%progbits
+ 512              	 .align 2
+ 515              	aName0x6877:
+ 516 0000 546F7271 	 .ascii "TorqueActualValue3\000\377\000"
+ 516      75654163 
+ 516      7475616C 
+ 516      56616C75 
+ 516      653300FF 
+ 517              	 .global asEntryDesc0x6061
+ 518 0015 000000   	 .section .rodata.asEntryDesc0x6061,"a",%progbits
+ 519              	 .align 2
+ 522              	asEntryDesc0x6061:
+ 523 0000 0200     	 .short 2
+ 524 0002 0800     	 .short 8
+ 525 0004 8700     	 .short 135
+ 526              	 .global aName0x6061
+ 527 0006 0000     	 .section .rodata.aName0x6061,"a",%progbits
+ 528              	 .align 2
+ 531              	aName0x6061:
+ 532 0000 4D6F6465 	 .ascii "ModesOfOperationDisplay1\000\377\000"
+ 532      734F664F 
+ 532      70657261 
+ 532      74696F6E 
+ 532      44697370 
+ 533              	 .global asEntryDesc0x6461
+ 534 001b 00       	 .section .rodata.asEntryDesc0x6461,"a",%progbits
+ 535              	 .align 2
+ 538              	asEntryDesc0x6461:
+ 539 0000 0200     	 .short 2
+ 540 0002 0800     	 .short 8
+ 541 0004 8700     	 .short 135
+ 542              	 .global aName0x6461
+ 543 0006 0000     	 .section .rodata.aName0x6461,"a",%progbits
+ 544              	 .align 2
+ 547              	aName0x6461:
+ 548 0000 4D6F6465 	 .ascii "ModesOfOperationDisplay2\000\377\000"
+ 548      734F664F 
+ 548      70657261 
+ 548      74696F6E 
+ 548      44697370 
+ 549              	 .global asEntryDesc0x6861
+ 550 001b 00       	 .section .rodata.asEntryDesc0x6861,"a",%progbits
+ 551              	 .align 2
+ 554              	asEntryDesc0x6861:
+ 555 0000 0200     	 .short 2
+ 556 0002 0800     	 .short 8
+ 557 0004 8700     	 .short 135
+ 558              	 .global aName0x6861
+ 559 0006 0000     	 .section .rodata.aName0x6861,"a",%progbits
+ 560              	 .align 2
+ 563              	aName0x6861:
+ 564 0000 4D6F6465 	 .ascii "ModesOfOperationDisplay3\000\377\000"
+ 564      734F664F 
+ 564      70657261 
+ 564      74696F6E 
+ 564      44697370 
+ 565              	 .global asEntryDesc0x60FD
+ 566 001b 00       	 .section .rodata.asEntryDesc0x60FD,"a",%progbits
+ 567              	 .align 2
+ 570              	asEntryDesc0x60FD:
+ 571 0000 0500     	 .short 5
+ 572 0002 0800     	 .short 8
+ 573 0004 0700     	 .short 7
+ 574 0006 0700     	 .short 7
+ 575 0008 2000     	 .short 32
+ 576 000a 8700     	 .short 135
+ 577 000c 0700     	 .short 7
+ 578 000e 2000     	 .short 32
+ 579 0010 8700     	 .short 135
+ 580              	 .global aName0x60FD
+ 581 0012 0000     	 .section .rodata.aName0x60FD,"a",%progbits
+ 582              	 .align 2
+ 585              	aName0x60FD:
+ 586 0000 44696769 	 .ascii "DigitalInputs1\000Kp1_echo\000Kd1_echo\000\377\000"
+ 586      74616C49 
+ 586      6E707574 
+ 586      7331004B 
+ 586      70315F65 
+ 587              	 .global asEntryDesc0x64FD
+ 588 0023 00       	 .section .rodata.asEntryDesc0x64FD,"a",%progbits
+ 589              	 .align 2
+ 592              	asEntryDesc0x64FD:
+ 593 0000 0500     	 .short 5
+ 594 0002 0800     	 .short 8
+ 595 0004 0700     	 .short 7
+ 596 0006 0700     	 .short 7
+ 597 0008 2000     	 .short 32
+ 598 000a 8700     	 .short 135
+ 599 000c 0700     	 .short 7
+ 600 000e 2000     	 .short 32
+ 601 0010 8700     	 .short 135
+ 602              	 .global aName0x64FD
+ 603 0012 0000     	 .section .rodata.aName0x64FD,"a",%progbits
+ 604              	 .align 2
+ 607              	aName0x64FD:
+ 608 0000 44696769 	 .ascii "DigitalInputs2\000Kp2_echo\000Kd2_echo\000\377\000"
+ 608      74616C49 
+ 608      6E707574 
+ 608      7332004B 
+ 608      70325F65 
+ 609              	 .global asEntryDesc0x68FD
+ 610 0023 00       	 .section .rodata.asEntryDesc0x68FD,"a",%progbits
+ 611              	 .align 2
+ 614              	asEntryDesc0x68FD:
+ 615 0000 0500     	 .short 5
+ 616 0002 0800     	 .short 8
+ 617 0004 0700     	 .short 7
+ 618 0006 0700     	 .short 7
+ 619 0008 2000     	 .short 32
+ 620 000a 8700     	 .short 135
+ 621 000c 0700     	 .short 7
+ 622 000e 2000     	 .short 32
+ 623 0010 8700     	 .short 135
+ 624              	 .global aName0x68FD
+ 625 0012 0000     	 .section .rodata.aName0x68FD,"a",%progbits
+ 626              	 .align 2
+ 629              	aName0x68FD:
+ 630 0000 44696769 	 .ascii "DigitalInputs3\000Kp3_echo\000Kd3_echo\000\377\000"
+ 630      74616C49 
+ 630      6E707574 
+ 630      7333004B 
+ 630      70335F65 
+ 631              	 .global asEntryDesc0x1600
+ 632 0023 00       	 .section .rodata.asEntryDesc0x1600,"a",%progbits
+ 633              	 .align 2
+ 636              	asEntryDesc0x1600:
+ 637 0000 0500     	 .short 5
+ 638 0002 0800     	 .short 8
+ 639 0004 0700     	 .short 7
+ 640 0006 0700     	 .short 7
+ 641 0008 2000     	 .short 32
+ 642 000a 0700     	 .short 7
+ 643 000c 0700     	 .short 7
+ 644 000e 2000     	 .short 32
+ 645 0010 0700     	 .short 7
+ 646 0012 0700     	 .short 7
+ 647 0014 2000     	 .short 32
+ 648 0016 0700     	 .short 7
+ 649 0018 0700     	 .short 7
+ 650 001a 2000     	 .short 32
+ 651 001c 0700     	 .short 7
+ 652 001e 0700     	 .short 7
+ 653 0020 2000     	 .short 32
+ 654 0022 0700     	 .short 7
+ 655 0024 0700     	 .short 7
+ 656 0026 2000     	 .short 32
+ 657 0028 0700     	 .short 7
+ 658 002a 0700     	 .short 7
+ 659 002c 2000     	 .short 32
+ 660 002e 0700     	 .short 7
+ 661 0030 0700     	 .short 7
+ 662 0032 2000     	 .short 32
+ 663 0034 0700     	 .short 7
+ 664 0036 0700     	 .short 7
+ 665 0038 2000     	 .short 32
+ 666 003a 0700     	 .short 7
+ 667 003c 0700     	 .short 7
+ 668 003e 2000     	 .short 32
+ 669 0040 0700     	 .short 7
+ 670 0042 0700     	 .short 7
+ 671 0044 2000     	 .short 32
+ 672 0046 0700     	 .short 7
+ 673 0048 0700     	 .short 7
+ 674 004a 2000     	 .short 32
+ 675 004c 0700     	 .short 7
+ 676 004e 0700     	 .short 7
+ 677 0050 2000     	 .short 32
+ 678 0052 0700     	 .short 7
+ 679 0054 0700     	 .short 7
+ 680 0056 2000     	 .short 32
+ 681 0058 0700     	 .short 7
+ 682 005a 0700     	 .short 7
+ 683 005c 2000     	 .short 32
+ 684 005e 0700     	 .short 7
+ 685 0060 0700     	 .short 7
+ 686 0062 2000     	 .short 32
+ 687 0064 0700     	 .short 7
+ 688 0066 0700     	 .short 7
+ 689 0068 2000     	 .short 32
+ 690 006a 0700     	 .short 7
+ 691 006c 0700     	 .short 7
+ 692 006e 2000     	 .short 32
+ 693 0070 0700     	 .short 7
+ 694 0072 0700     	 .short 7
+ 695 0074 2000     	 .short 32
+ 696 0076 0700     	 .short 7
+ 697 0078 0700     	 .short 7
+ 698 007a 2000     	 .short 32
+ 699 007c 0700     	 .short 7
+ 700 007e 0700     	 .short 7
+ 701 0080 2000     	 .short 32
+ 702 0082 0700     	 .short 7
+ 703              	 .global aName0x1600
+ 704              	 .section .rodata.aName0x1600,"a",%progbits
+ 705              	 .align 2
+ 708              	aName0x1600:
+ 709 0000 52785044 	 .ascii "RxPDO Mapping\000ControlWord1\000TargetPosition1\000"
+ 709      4F204D61 
+ 709      7070696E 
+ 709      6700436F 
+ 709      6E74726F 
+ 710 002b 54617267 	 .ascii "TargetVelocity1\000TargetTorque1\000ModesOfOperatio"
+ 710      65745665 
+ 710      6C6F6369 
+ 710      74793100 
+ 710      54617267 
+ 711 0058 6E31004B 	 .ascii "n1\000Kp1\000Kd1\000ControlWord2\000TargetPosition2"
+ 711      7031004B 
+ 711      64310043 
+ 711      6F6E7472 
+ 711      6F6C576F 
+ 712 007f 00546172 	 .ascii "\000TargetVelocity2\000TargetTorque2\000ModesOfOper"
+ 712      67657456 
+ 712      656C6F63 
+ 712      69747932 
+ 712      00546172 
+ 713 00a9 6174696F 	 .ascii "ation2\000Kp2\000Kd2\000ControlWord3\000TargetPosit"
+ 713      6E32004B 
+ 713      7032004B 
+ 713      64320043 
+ 713      6F6E7472 
+ 714 00d0 696F6E33 	 .ascii "ion3\000TargetVelocity3\000TargetTorque3\000ModesOf"
+ 714      00546172 
+ 714      67657456 
+ 714      656C6F63 
+ 714      69747933 
+ 715 00fa 4F706572 	 .ascii "Operation3\000Kp3\000Kd3\000\377\000"
+ 715      6174696F 
+ 715      6E33004B 
+ 715      7033004B 
+ 715      643300FF 
+ 716              	 .global asEntryDesc0x1A00
+ 717 010f 00       	 .section .rodata.asEntryDesc0x1A00,"a",%progbits
+ 718              	 .align 2
+ 721              	asEntryDesc0x1A00:
+ 722 0000 0500     	 .short 5
+ 723 0002 0800     	 .short 8
+ 724 0004 0700     	 .short 7
+ 725 0006 0700     	 .short 7
+ 726 0008 2000     	 .short 32
+ 727 000a 0700     	 .short 7
+ 728 000c 0700     	 .short 7
+ 729 000e 2000     	 .short 32
+ 730 0010 0700     	 .short 7
+ 731 0012 0700     	 .short 7
+ 732 0014 2000     	 .short 32
+ 733 0016 0700     	 .short 7
+ 734 0018 0700     	 .short 7
+ 735 001a 2000     	 .short 32
+ 736 001c 0700     	 .short 7
+ 737 001e 0700     	 .short 7
+ 738 0020 2000     	 .short 32
+ 739 0022 0700     	 .short 7
+ 740 0024 0700     	 .short 7
+ 741 0026 2000     	 .short 32
+ 742 0028 0700     	 .short 7
+ 743 002a 0700     	 .short 7
+ 744 002c 2000     	 .short 32
+ 745 002e 0700     	 .short 7
+ 746 0030 0700     	 .short 7
+ 747 0032 2000     	 .short 32
+ 748 0034 0700     	 .short 7
+ 749 0036 0700     	 .short 7
+ 750 0038 2000     	 .short 32
+ 751 003a 0700     	 .short 7
+ 752 003c 0700     	 .short 7
+ 753 003e 2000     	 .short 32
+ 754 0040 0700     	 .short 7
+ 755 0042 0700     	 .short 7
+ 756 0044 2000     	 .short 32
+ 757 0046 0700     	 .short 7
+ 758 0048 0700     	 .short 7
+ 759 004a 2000     	 .short 32
+ 760 004c 0700     	 .short 7
+ 761 004e 0700     	 .short 7
+ 762 0050 2000     	 .short 32
+ 763 0052 0700     	 .short 7
+ 764 0054 0700     	 .short 7
+ 765 0056 2000     	 .short 32
+ 766 0058 0700     	 .short 7
+ 767 005a 0700     	 .short 7
+ 768 005c 2000     	 .short 32
+ 769 005e 0700     	 .short 7
+ 770 0060 0700     	 .short 7
+ 771 0062 2000     	 .short 32
+ 772 0064 0700     	 .short 7
+ 773 0066 0700     	 .short 7
+ 774 0068 2000     	 .short 32
+ 775 006a 0700     	 .short 7
+ 776 006c 0700     	 .short 7
+ 777 006e 2000     	 .short 32
+ 778 0070 0700     	 .short 7
+ 779 0072 0700     	 .short 7
+ 780 0074 2000     	 .short 32
+ 781 0076 0700     	 .short 7
+ 782 0078 0700     	 .short 7
+ 783 007a 2000     	 .short 32
+ 784 007c 0700     	 .short 7
+ 785 007e 0700     	 .short 7
+ 786 0080 2000     	 .short 32
+ 787 0082 0700     	 .short 7
+ 788              	 .global aName0x1A00
+ 789              	 .section .rodata.aName0x1A00,"a",%progbits
+ 790              	 .align 2
+ 793              	aName0x1A00:
+ 794 0000 54785044 	 .ascii "TxPDO Mapping\000StatusWord1\000PositionActualValue"
+ 794      4F204D61 
+ 794      7070696E 
+ 794      67005374 
+ 794      61747573 
+ 795 002d 31005665 	 .ascii "1\000VelocityActualValue1\000TorqueActualValue1\000"
+ 795      6C6F6369 
+ 795      74794163 
+ 795      7475616C 
+ 795      56616C75 
+ 796 0057 4D6F6465 	 .ascii "ModesOfOperationDisplay1\000Kp1_echo\000Kd1_echo\000"
+ 796      734F664F 
+ 796      70657261 
+ 796      74696F6E 
+ 796      44697370 
+ 797 0082 53746174 	 .ascii "StatusWord2\000PositionActualValue2\000VelocityActu"
+ 797      7573576F 
+ 797      72643200 
+ 797      506F7369 
+ 797      74696F6E 
+ 798 00af 616C5661 	 .ascii "alValue2\000TorqueActualValue2\000ModesOfOperationD"
+ 798      6C756532 
+ 798      00546F72 
+ 798      71756541 
+ 798      63747561 
+ 799 00dc 6973706C 	 .ascii "isplay2\000Kp2_echo\000Kd2_echo\000StatusWord3\000P"
+ 799      61793200 
+ 799      4B70325F 
+ 799      6563686F 
+ 799      004B6432 
+ 800 0103 6F736974 	 .ascii "ositionActualValue3\000VelocityActualValue3\000Torq"
+ 800      696F6E41 
+ 800      63747561 
+ 800      6C56616C 
+ 800      75653300 
+ 801 0130 75654163 	 .ascii "ueActualValue3\000ModesOfOperationDisplay3\000Kp3_e"
+ 801      7475616C 
+ 801      56616C75 
+ 801      6533004D 
+ 801      6F646573 
+ 802 015d 63686F00 	 .ascii "cho\000Kd3_echo\000\377\000"
+ 802      4B64335F 
+ 802      6563686F 
+ 802      00FF00
+ 803              	 .global asEntryDesc0x1C12
+ 804              	 .section .rodata.asEntryDesc0x1C12,"a",%progbits
+ 805              	 .align 2
+ 808              	asEntryDesc0x1C12:
+ 809 0000 0500     	 .short 5
+ 810 0002 0800     	 .short 8
+ 811 0004 0700     	 .short 7
+ 812 0006 0600     	 .short 6
+ 813 0008 1000     	 .short 16
+ 814 000a 0700     	 .short 7
+ 815              	 .global aName0x1C12
+ 816              	 .section .rodata.aName0x1C12,"a",%progbits
+ 817              	 .align 2
+ 820              	aName0x1C12:
+ 821 0000 53796E63 	 .ascii "SyncManager 2 assignment\000\377\000"
+ 821      4D616E61 
+ 821      67657220 
+ 821      32206173 
+ 821      7369676E 
+ 822              	 .global asEntryDesc0x1C13
+ 823 001b 00       	 .section .rodata.asEntryDesc0x1C13,"a",%progbits
+ 824              	 .align 2
+ 827              	asEntryDesc0x1C13:
+ 828 0000 0500     	 .short 5
+ 829 0002 0800     	 .short 8
+ 830 0004 0700     	 .short 7
+ 831 0006 0600     	 .short 6
+ 832 0008 1000     	 .short 16
+ 833 000a 0700     	 .short 7
+ 834              	 .global aName0x1C13
+ 835              	 .section .rodata.aName0x1C13,"a",%progbits
+ 836              	 .align 2
+ 839              	aName0x1C13:
+ 840 0000 53796E63 	 .ascii "SyncManager 3 assignment\000\377\000"
+ 840      4D616E61 
+ 840      67657220 
+ 840      33206173 
+ 840      7369676E 
+ 841              	 .global ApplicationObjDic
+ 842 001b 00       	 .section .data.ApplicationObjDic,"aw",%progbits
+ 843              	 .align 2
+ 846              	ApplicationObjDic:
+ 847 0000 00000000 	 .word 0
+ 848 0004 00000000 	 .word 0
+ 849 0008 0016     	 .short 5632
+ 850 000a 2100     	 .short 33
+ 851 000c 1509     	 .short 2325
+ 852 000e 0000     	 .space 2
+ 853 0010 00000000 	 .word asEntryDesc0x1600
+ 854 0014 00000000 	 .word aName0x1600
+ 855 0018 00000000 	 .word RxPDOMapping0x1600
+ 856 001c 00000000 	 .word 0
+ 857 0020 00000000 	 .word 0
+ 858 0024 0000     	 .short 0
+ 859 0026 0000     	 .space 2
+ 860 0028 00000000 	 .word 0
+ 861 002c 00000000 	 .word 0
+ 862 0030 001A     	 .short 6656
+ 863 0032 2100     	 .short 33
+ 864 0034 1509     	 .short 2325
+ 865 0036 0000     	 .space 2
+ 866 0038 00000000 	 .word asEntryDesc0x1A00
+ 867 003c 00000000 	 .word aName0x1A00
+ 868 0040 00000000 	 .word TxPDOMapping0x1A00
+ 869 0044 00000000 	 .word 0
+ 870 0048 00000000 	 .word 0
+ 871 004c 0000     	 .short 0
+ 872 004e 0000     	 .space 2
+ 873 0050 00000000 	 .word 0
+ 874 0054 00000000 	 .word 0
+ 875 0058 121C     	 .short 7186
+ 876 005a 0600     	 .short 6
+ 877 005c 0108     	 .short 2049
+ 878 005e 0000     	 .space 2
+ 879 0060 00000000 	 .word asEntryDesc0x1C12
+ 880 0064 00000000 	 .word aName0x1C12
+ 881 0068 00000000 	 .word sRxPDOassign
+ 882 006c 00000000 	 .word 0
+ 883 0070 00000000 	 .word 0
+ 884 0074 0000     	 .short 0
+ 885 0076 0000     	 .space 2
+ 886 0078 00000000 	 .word 0
+ 887 007c 00000000 	 .word 0
+ 888 0080 131C     	 .short 7187
+ 889 0082 0600     	 .short 6
+ 890 0084 0108     	 .short 2049
+ 891 0086 0000     	 .space 2
+ 892 0088 00000000 	 .word asEntryDesc0x1C13
+ 893 008c 00000000 	 .word aName0x1C13
+ 894 0090 00000000 	 .word sTxPDOassign
+ 895 0094 00000000 	 .word 0
+ 896 0098 00000000 	 .word 0
+ 897 009c 0000     	 .short 0
+ 898 009e 0000     	 .space 2
+ 899 00a0 00000000 	 .word 0
+ 900 00a4 00000000 	 .word 0
+ 901 00a8 4060     	 .short 24640
+ 902 00aa 0600     	 .short 6
+ 903 00ac 0007     	 .short 1792
+ 904 00ae 0000     	 .space 2
+ 905 00b0 00000000 	 .word asEntryDesc0x6040
+ 906 00b4 00000000 	 .word aName0x6040
+ 907 00b8 00000000 	 .word ControlWord0x6040
+ 908 00bc 00000000 	 .word 0
+ 909 00c0 00000000 	 .word 0
+ 910 00c4 0000     	 .short 0
+ 911 00c6 0000     	 .space 2
+ 912 00c8 00000000 	 .word 0
+ 913 00cc 00000000 	 .word 0
+ 914 00d0 6060     	 .short 24672
+ 915 00d2 0200     	 .short 2
+ 916 00d4 0007     	 .short 1792
+ 917 00d6 0000     	 .space 2
+ 918 00d8 00000000 	 .word asEntryDesc0x6060
+ 919 00dc 00000000 	 .word aName0x6060
+ 920 00e0 00000000 	 .word ModesOfOperation0x6060
+ 921 00e4 00000000 	 .word 0
+ 922 00e8 00000000 	 .word 0
+ 923 00ec 0000     	 .short 0
+ 924 00ee 0000     	 .space 2
+ 925 00f0 00000000 	 .word 0
+ 926 00f4 00000000 	 .word 0
+ 927 00f8 7160     	 .short 24689
+ 928 00fa 0300     	 .short 3
+ 929 00fc 0007     	 .short 1792
+ 930 00fe 0000     	 .space 2
+ 931 0100 00000000 	 .word asEntryDesc0x6071
+ 932 0104 00000000 	 .word aName0x6071
+ 933 0108 00000000 	 .word TargetTorque0x6071
+ 934 010c 00000000 	 .word 0
+ 935 0110 00000000 	 .word 0
+ 936 0114 0000     	 .short 0
+ 937 0116 0000     	 .space 2
+ 938 0118 00000000 	 .word 0
+ 939 011c 00000000 	 .word 0
+ 940 0120 7A60     	 .short 24698
+ 941 0122 0400     	 .short 4
+ 942 0124 0007     	 .short 1792
+ 943 0126 0000     	 .space 2
+ 944 0128 00000000 	 .word asEntryDesc0x607A
+ 945 012c 00000000 	 .word aName0x607A
+ 946 0130 00000000 	 .word TargetPosition0x607A
+ 947 0134 00000000 	 .word 0
+ 948 0138 00000000 	 .word 0
+ 949 013c 0000     	 .short 0
+ 950 013e 0000     	 .space 2
+ 951 0140 00000000 	 .word 0
+ 952 0144 00000000 	 .word 0
+ 953 0148 FE60     	 .short 24830
+ 954 014a 2A00     	 .short 42
+ 955 014c 0209     	 .short 2306
+ 956 014e 0000     	 .space 2
+ 957 0150 00000000 	 .word asEntryDesc0x60FE
+ 958 0154 00000000 	 .word aName0x60FE
+ 959 0158 00000000 	 .word PhysicalOutputs0x60FE
+ 960 015c 00000000 	 .word 0
+ 961 0160 00000000 	 .word 0
+ 962 0164 0000     	 .short 0
+ 963 0166 0000     	 .space 2
+ 964 0168 00000000 	 .word 0
+ 965 016c 00000000 	 .word 0
+ 966 0170 FF60     	 .short 24831
+ 967 0172 0400     	 .short 4
+ 968 0174 0007     	 .short 1792
+ 969 0176 0000     	 .space 2
+ 970 0178 00000000 	 .word asEntryDesc0x60FF
+ 971 017c 00000000 	 .word aName0x60FF
+ 972 0180 00000000 	 .word TargetVelocity0x60FF
+ 973 0184 00000000 	 .word 0
+ 974 0188 00000000 	 .word 0
+ 975 018c 0000     	 .short 0
+ 976 018e 0000     	 .space 2
+ 977 0190 00000000 	 .word 0
+ 978 0194 00000000 	 .word 0
+ 979 0198 4160     	 .short 24641
+ 980 019a 0600     	 .short 6
+ 981 019c 0007     	 .short 1792
+ 982 019e 0000     	 .space 2
+ 983 01a0 00000000 	 .word asEntryDesc0x6041
+ 984 01a4 00000000 	 .word aName0x6041
+ 985 01a8 00000000 	 .word StatusWord0x6041
+ 986 01ac 00000000 	 .word 0
+ 987 01b0 00000000 	 .word 0
+ 988 01b4 0000     	 .short 0
+ 989 01b6 0000     	 .space 2
+ 990 01b8 00000000 	 .word 0
+ 991 01bc 00000000 	 .word 0
+ 992 01c0 6160     	 .short 24673
+ 993 01c2 0200     	 .short 2
+ 994 01c4 0007     	 .short 1792
+ 995 01c6 0000     	 .space 2
+ 996 01c8 00000000 	 .word asEntryDesc0x6061
+ 997 01cc 00000000 	 .word aName0x6061
+ 998 01d0 00000000 	 .word ModesOfOperationDisplay0x6061
+ 999 01d4 00000000 	 .word 0
+ 1000 01d8 00000000 	 .word 0
+ 1001 01dc 0000     	 .short 0
+ 1002 01de 0000     	 .space 2
+ 1003 01e0 00000000 	 .word 0
+ 1004 01e4 00000000 	 .word 0
+ 1005 01e8 6460     	 .short 24676
+ 1006 01ea 0400     	 .short 4
+ 1007 01ec 0007     	 .short 1792
+ 1008 01ee 0000     	 .space 2
+ 1009 01f0 00000000 	 .word asEntryDesc0x6064
+ 1010 01f4 00000000 	 .word aName0x6064
+ 1011 01f8 00000000 	 .word PositionActualValue0x6064
+ 1012 01fc 00000000 	 .word 0
+ 1013 0200 00000000 	 .word 0
+ 1014 0204 0000     	 .short 0
+ 1015 0206 0000     	 .space 2
+ 1016 0208 00000000 	 .word 0
+ 1017 020c 00000000 	 .word 0
+ 1018 0210 6C60     	 .short 24684
+ 1019 0212 0400     	 .short 4
+ 1020 0214 0007     	 .short 1792
+ 1021 0216 0000     	 .space 2
+ 1022 0218 00000000 	 .word asEntryDesc0x606C
+ 1023 021c 00000000 	 .word aName0x606C
+ 1024 0220 00000000 	 .word VelocityActualValue0x606C
+ 1025 0224 00000000 	 .word 0
+ 1026 0228 00000000 	 .word 0
+ 1027 022c 0000     	 .short 0
+ 1028 022e 0000     	 .space 2
+ 1029 0230 00000000 	 .word 0
+ 1030 0234 00000000 	 .word 0
+ 1031 0238 7760     	 .short 24695
+ 1032 023a 0300     	 .short 3
+ 1033 023c 0007     	 .short 1792
+ 1034 023e 0000     	 .space 2
+ 1035 0240 00000000 	 .word asEntryDesc0x6077
+ 1036 0244 00000000 	 .word aName0x6077
+ 1037 0248 00000000 	 .word TorqueActualValue0x6077
+ 1038 024c 00000000 	 .word 0
+ 1039 0250 00000000 	 .word 0
+ 1040 0254 0000     	 .short 0
+ 1041 0256 0000     	 .space 2
+ 1042 0258 00000000 	 .word 0
+ 1043 025c 00000000 	 .word 0
+ 1044 0260 FD60     	 .short 24829
+ 1045 0262 2A00     	 .short 42
+ 1046 0264 0209     	 .short 2306
+ 1047 0266 0000     	 .space 2
+ 1048 0268 00000000 	 .word asEntryDesc0x60FD
+ 1049 026c 00000000 	 .word aName0x60FD
+ 1050 0270 00000000 	 .word DigitalInputs0x60FD
+ 1051 0274 00000000 	 .word 0
+ 1052 0278 00000000 	 .word 0
+ 1053 027c 0000     	 .short 0
+ 1054 027e 0000     	 .space 2
+ 1055 0280 00000000 	 .word 0
+ 1056 0284 00000000 	 .word 0
+ 1057 0288 4064     	 .short 25664
+ 1058 028a 0600     	 .short 6
+ 1059 028c 0007     	 .short 1792
+ 1060 028e 0000     	 .space 2
+ 1061 0290 00000000 	 .word asEntryDesc0x6440
+ 1062 0294 00000000 	 .word aName0x6440
+ 1063 0298 00000000 	 .word ControlWord0x6440
+ 1064 029c 00000000 	 .word 0
+ 1065 02a0 00000000 	 .word 0
+ 1066 02a4 0000     	 .short 0
+ 1067 02a6 0000     	 .space 2
+ 1068 02a8 00000000 	 .word 0
+ 1069 02ac 00000000 	 .word 0
+ 1070 02b0 6064     	 .short 25696
+ 1071 02b2 0200     	 .short 2
+ 1072 02b4 0007     	 .short 1792
+ 1073 02b6 0000     	 .space 2
+ 1074 02b8 00000000 	 .word asEntryDesc0x6460
+ 1075 02bc 00000000 	 .word aName0x6460
+ 1076 02c0 00000000 	 .word ModesOfOperation0x6460
+ 1077 02c4 00000000 	 .word 0
+ 1078 02c8 00000000 	 .word 0
+ 1079 02cc 0000     	 .short 0
+ 1080 02ce 0000     	 .space 2
+ 1081 02d0 00000000 	 .word 0
+ 1082 02d4 00000000 	 .word 0
+ 1083 02d8 7164     	 .short 25713
+ 1084 02da 0300     	 .short 3
+ 1085 02dc 0007     	 .short 1792
+ 1086 02de 0000     	 .space 2
+ 1087 02e0 00000000 	 .word asEntryDesc0x6471
+ 1088 02e4 00000000 	 .word aName0x6471
+ 1089 02e8 00000000 	 .word TargetTorque0x6471
+ 1090 02ec 00000000 	 .word 0
+ 1091 02f0 00000000 	 .word 0
+ 1092 02f4 0000     	 .short 0
+ 1093 02f6 0000     	 .space 2
+ 1094 02f8 00000000 	 .word 0
+ 1095 02fc 00000000 	 .word 0
+ 1096 0300 7A64     	 .short 25722
+ 1097 0302 0400     	 .short 4
+ 1098 0304 0007     	 .short 1792
+ 1099 0306 0000     	 .space 2
+ 1100 0308 00000000 	 .word asEntryDesc0x647A
+ 1101 030c 00000000 	 .word aName0x647A
+ 1102 0310 00000000 	 .word TargetPosition0x647A
+ 1103 0314 00000000 	 .word 0
+ 1104 0318 00000000 	 .word 0
+ 1105 031c 0000     	 .short 0
+ 1106 031e 0000     	 .space 2
+ 1107 0320 00000000 	 .word 0
+ 1108 0324 00000000 	 .word 0
+ 1109 0328 FE64     	 .short 25854
+ 1110 032a 2A00     	 .short 42
+ 1111 032c 0209     	 .short 2306
+ 1112 032e 0000     	 .space 2
+ 1113 0330 00000000 	 .word asEntryDesc0x64FE
+ 1114 0334 00000000 	 .word aName0x64FE
+ 1115 0338 00000000 	 .word PhysicalOutputs0x64FE
+ 1116 033c 00000000 	 .word 0
+ 1117 0340 00000000 	 .word 0
+ 1118 0344 0000     	 .short 0
+ 1119 0346 0000     	 .space 2
+ 1120 0348 00000000 	 .word 0
+ 1121 034c 00000000 	 .word 0
+ 1122 0350 FF64     	 .short 25855
+ 1123 0352 0400     	 .short 4
+ 1124 0354 0007     	 .short 1792
+ 1125 0356 0000     	 .space 2
+ 1126 0358 00000000 	 .word asEntryDesc0x64FF
+ 1127 035c 00000000 	 .word aName0x64FF
+ 1128 0360 00000000 	 .word TargetVelocity0x64FF
+ 1129 0364 00000000 	 .word 0
+ 1130 0368 00000000 	 .word 0
+ 1131 036c 0000     	 .short 0
+ 1132 036e 0000     	 .space 2
+ 1133 0370 00000000 	 .word 0
+ 1134 0374 00000000 	 .word 0
+ 1135 0378 4164     	 .short 25665
+ 1136 037a 0600     	 .short 6
+ 1137 037c 0007     	 .short 1792
+ 1138 037e 0000     	 .space 2
+ 1139 0380 00000000 	 .word asEntryDesc0x6441
+ 1140 0384 00000000 	 .word aName0x6441
+ 1141 0388 00000000 	 .word StatusWord0x6441
+ 1142 038c 00000000 	 .word 0
+ 1143 0390 00000000 	 .word 0
+ 1144 0394 0000     	 .short 0
+ 1145 0396 0000     	 .space 2
+ 1146 0398 00000000 	 .word 0
+ 1147 039c 00000000 	 .word 0
+ 1148 03a0 6164     	 .short 25697
+ 1149 03a2 0200     	 .short 2
+ 1150 03a4 0007     	 .short 1792
+ 1151 03a6 0000     	 .space 2
+ 1152 03a8 00000000 	 .word asEntryDesc0x6461
+ 1153 03ac 00000000 	 .word aName0x6461
+ 1154 03b0 00000000 	 .word ModesOfOperationDisplay0x6461
+ 1155 03b4 00000000 	 .word 0
+ 1156 03b8 00000000 	 .word 0
+ 1157 03bc 0000     	 .short 0
+ 1158 03be 0000     	 .space 2
+ 1159 03c0 00000000 	 .word 0
+ 1160 03c4 00000000 	 .word 0
+ 1161 03c8 6464     	 .short 25700
+ 1162 03ca 0400     	 .short 4
+ 1163 03cc 0007     	 .short 1792
+ 1164 03ce 0000     	 .space 2
+ 1165 03d0 00000000 	 .word asEntryDesc0x6464
+ 1166 03d4 00000000 	 .word aName0x6464
+ 1167 03d8 00000000 	 .word PositionActualValue0x6464
+ 1168 03dc 00000000 	 .word 0
+ 1169 03e0 00000000 	 .word 0
+ 1170 03e4 0000     	 .short 0
+ 1171 03e6 0000     	 .space 2
+ 1172 03e8 00000000 	 .word 0
+ 1173 03ec 00000000 	 .word 0
+ 1174 03f0 6C64     	 .short 25708
+ 1175 03f2 0400     	 .short 4
+ 1176 03f4 0007     	 .short 1792
+ 1177 03f6 0000     	 .space 2
+ 1178 03f8 00000000 	 .word asEntryDesc0x646C
+ 1179 03fc 00000000 	 .word aName0x646C
+ 1180 0400 00000000 	 .word VelocityActualValue0x646C
+ 1181 0404 00000000 	 .word 0
+ 1182 0408 00000000 	 .word 0
+ 1183 040c 0000     	 .short 0
+ 1184 040e 0000     	 .space 2
+ 1185 0410 00000000 	 .word 0
+ 1186 0414 00000000 	 .word 0
+ 1187 0418 7764     	 .short 25719
+ 1188 041a 0300     	 .short 3
+ 1189 041c 0007     	 .short 1792
+ 1190 041e 0000     	 .space 2
+ 1191 0420 00000000 	 .word asEntryDesc0x6477
+ 1192 0424 00000000 	 .word aName0x6477
+ 1193 0428 00000000 	 .word TorqueActualValue0x6477
+ 1194 042c 00000000 	 .word 0
+ 1195 0430 00000000 	 .word 0
+ 1196 0434 0000     	 .short 0
+ 1197 0436 0000     	 .space 2
+ 1198 0438 00000000 	 .word 0
+ 1199 043c 00000000 	 .word 0
+ 1200 0440 FD64     	 .short 25853
+ 1201 0442 2A00     	 .short 42
+ 1202 0444 0209     	 .short 2306
+ 1203 0446 0000     	 .space 2
+ 1204 0448 00000000 	 .word asEntryDesc0x64FD
+ 1205 044c 00000000 	 .word aName0x64FD
+ 1206 0450 00000000 	 .word DigitalInputs0x64FD
+ 1207 0454 00000000 	 .word 0
+ 1208 0458 00000000 	 .word 0
+ 1209 045c 0000     	 .short 0
+ 1210 045e 0000     	 .space 2
+ 1211 0460 00000000 	 .word 0
+ 1212 0464 00000000 	 .word 0
+ 1213 0468 4068     	 .short 26688
+ 1214 046a 0600     	 .short 6
+ 1215 046c 0007     	 .short 1792
+ 1216 046e 0000     	 .space 2
+ 1217 0470 00000000 	 .word asEntryDesc0x6840
+ 1218 0474 00000000 	 .word aName0x6840
+ 1219 0478 00000000 	 .word ControlWord0x6840
+ 1220 047c 00000000 	 .word 0
+ 1221 0480 00000000 	 .word 0
+ 1222 0484 0000     	 .short 0
+ 1223 0486 0000     	 .space 2
+ 1224 0488 00000000 	 .word 0
+ 1225 048c 00000000 	 .word 0
+ 1226 0490 6068     	 .short 26720
+ 1227 0492 0200     	 .short 2
+ 1228 0494 0007     	 .short 1792
+ 1229 0496 0000     	 .space 2
+ 1230 0498 00000000 	 .word asEntryDesc0x6860
+ 1231 049c 00000000 	 .word aName0x6860
+ 1232 04a0 00000000 	 .word ModesOfOperation0x6860
+ 1233 04a4 00000000 	 .word 0
+ 1234 04a8 00000000 	 .word 0
+ 1235 04ac 0000     	 .short 0
+ 1236 04ae 0000     	 .space 2
+ 1237 04b0 00000000 	 .word 0
+ 1238 04b4 00000000 	 .word 0
+ 1239 04b8 7168     	 .short 26737
+ 1240 04ba 0300     	 .short 3
+ 1241 04bc 0007     	 .short 1792
+ 1242 04be 0000     	 .space 2
+ 1243 04c0 00000000 	 .word asEntryDesc0x6871
+ 1244 04c4 00000000 	 .word aName0x6871
+ 1245 04c8 00000000 	 .word TargetTorque0x6871
+ 1246 04cc 00000000 	 .word 0
+ 1247 04d0 00000000 	 .word 0
+ 1248 04d4 0000     	 .short 0
+ 1249 04d6 0000     	 .space 2
+ 1250 04d8 00000000 	 .word 0
+ 1251 04dc 00000000 	 .word 0
+ 1252 04e0 7A68     	 .short 26746
+ 1253 04e2 0400     	 .short 4
+ 1254 04e4 0007     	 .short 1792
+ 1255 04e6 0000     	 .space 2
+ 1256 04e8 00000000 	 .word asEntryDesc0x687A
+ 1257 04ec 00000000 	 .word aName0x687A
+ 1258 04f0 00000000 	 .word TargetPosition0x687A
+ 1259 04f4 00000000 	 .word 0
+ 1260 04f8 00000000 	 .word 0
+ 1261 04fc 0000     	 .short 0
+ 1262 04fe 0000     	 .space 2
+ 1263 0500 00000000 	 .word 0
+ 1264 0504 00000000 	 .word 0
+ 1265 0508 FE68     	 .short 26878
+ 1266 050a 2A00     	 .short 42
+ 1267 050c 0209     	 .short 2306
+ 1268 050e 0000     	 .space 2
+ 1269 0510 00000000 	 .word asEntryDesc0x68FE
+ 1270 0514 00000000 	 .word aName0x68FE
+ 1271 0518 00000000 	 .word PhysicalOutputs0x68FE
+ 1272 051c 00000000 	 .word 0
+ 1273 0520 00000000 	 .word 0
+ 1274 0524 0000     	 .short 0
+ 1275 0526 0000     	 .space 2
+ 1276 0528 00000000 	 .word 0
+ 1277 052c 00000000 	 .word 0
+ 1278 0530 FF68     	 .short 26879
+ 1279 0532 0400     	 .short 4
+ 1280 0534 0007     	 .short 1792
+ 1281 0536 0000     	 .space 2
+ 1282 0538 00000000 	 .word asEntryDesc0x68FF
+ 1283 053c 00000000 	 .word aName0x68FF
+ 1284 0540 00000000 	 .word TargetVelocity0x68FF
+ 1285 0544 00000000 	 .word 0
+ 1286 0548 00000000 	 .word 0
+ 1287 054c 0000     	 .short 0
+ 1288 054e 0000     	 .space 2
+ 1289 0550 00000000 	 .word 0
+ 1290 0554 00000000 	 .word 0
+ 1291 0558 4168     	 .short 26689
+ 1292 055a 0600     	 .short 6
+ 1293 055c 0007     	 .short 1792
+ 1294 055e 0000     	 .space 2
+ 1295 0560 00000000 	 .word asEntryDesc0x6841
+ 1296 0564 00000000 	 .word aName0x6841
+ 1297 0568 00000000 	 .word StatusWord0x6841
+ 1298 056c 00000000 	 .word 0
+ 1299 0570 00000000 	 .word 0
+ 1300 0574 0000     	 .short 0
+ 1301 0576 0000     	 .space 2
+ 1302 0578 00000000 	 .word 0
+ 1303 057c 00000000 	 .word 0
+ 1304 0580 6168     	 .short 26721
+ 1305 0582 0200     	 .short 2
+ 1306 0584 0007     	 .short 1792
+ 1307 0586 0000     	 .space 2
+ 1308 0588 00000000 	 .word asEntryDesc0x6861
+ 1309 058c 00000000 	 .word aName0x6861
+ 1310 0590 00000000 	 .word ModesOfOperationDisplay0x6861
+ 1311 0594 00000000 	 .word 0
+ 1312 0598 00000000 	 .word 0
+ 1313 059c 0000     	 .short 0
+ 1314 059e 0000     	 .space 2
+ 1315 05a0 00000000 	 .word 0
+ 1316 05a4 00000000 	 .word 0
+ 1317 05a8 6468     	 .short 26724
+ 1318 05aa 0400     	 .short 4
+ 1319 05ac 0007     	 .short 1792
+ 1320 05ae 0000     	 .space 2
+ 1321 05b0 00000000 	 .word asEntryDesc0x6864
+ 1322 05b4 00000000 	 .word aName0x6864
+ 1323 05b8 00000000 	 .word PositionActualValue0x6864
+ 1324 05bc 00000000 	 .word 0
+ 1325 05c0 00000000 	 .word 0
+ 1326 05c4 0000     	 .short 0
+ 1327 05c6 0000     	 .space 2
+ 1328 05c8 00000000 	 .word 0
+ 1329 05cc 00000000 	 .word 0
+ 1330 05d0 6C68     	 .short 26732
+ 1331 05d2 0400     	 .short 4
+ 1332 05d4 0007     	 .short 1792
+ 1333 05d6 0000     	 .space 2
+ 1334 05d8 00000000 	 .word asEntryDesc0x686C
+ 1335 05dc 00000000 	 .word aName0x686C
+ 1336 05e0 00000000 	 .word VelocityActualValue0x686C
+ 1337 05e4 00000000 	 .word 0
+ 1338 05e8 00000000 	 .word 0
+ 1339 05ec 0000     	 .short 0
+ 1340 05ee 0000     	 .space 2
+ 1341 05f0 00000000 	 .word 0
+ 1342 05f4 00000000 	 .word 0
+ 1343 05f8 7768     	 .short 26743
+ 1344 05fa 0300     	 .short 3
+ 1345 05fc 0007     	 .short 1792
+ 1346 05fe 0000     	 .space 2
+ 1347 0600 00000000 	 .word asEntryDesc0x6877
+ 1348 0604 00000000 	 .word aName0x6877
+ 1349 0608 00000000 	 .word TorqueActualValue0x6877
+ 1350 060c 00000000 	 .word 0
+ 1351 0610 00000000 	 .word 0
+ 1352 0614 0000     	 .short 0
+ 1353 0616 0000     	 .space 2
+ 1354 0618 00000000 	 .word 0
+ 1355 061c 00000000 	 .word 0
+ 1356 0620 FD68     	 .short 26877
+ 1357 0622 2A00     	 .short 42
+ 1358 0624 0209     	 .short 2306
+ 1359 0626 0000     	 .space 2
+ 1360 0628 00000000 	 .word asEntryDesc0x68FD
+ 1361 062c 00000000 	 .word aName0x68FD
+ 1362 0630 00000000 	 .word DigitalInputs0x68FD
+ 1363 0634 00000000 	 .word 0
+ 1364 0638 00000000 	 .word 0
+ 1365 063c 0000     	 .short 0
+ 1366 063e 0000     	 .space 2
+ 1367 0640 00000000 	 .word 0
+ 1368 0644 00000000 	 .word 0
+ 1369 0648 FFFF     	 .short -1
+ 1370 064a 0000     	 .short 0
+ 1371 064c 0000     	 .short 0
+ 1372 064e 0000     	 .space 2
+ 1373 0650 00000000 	 .word 0
+ 1374 0654 00000000 	 .word 0
+ 1375 0658 00000000 	 .word 0
+ 1376 065c 00000000 	 .word 0
+ 1377 0660 00000000 	 .word 0
+ 1378 0664 0000     	 .short 0
+ 1379 0666 0000     	 .space 2
+ 1380              	 .global u32Devicetype
+ 1381              	 .section .data.u32Devicetype,"aw",%progbits
+ 1382              	 .align 2
+ 1385              	u32Devicetype:
+ 1386 0000 89130000 	 .word 5001
+ 1387              	 .global sEntryDesc0x1000
+ 1388              	 .section .rodata.sEntryDesc0x1000,"a",%progbits
+ 1389              	 .align 2
+ 1392              	sEntryDesc0x1000:
+ 1393 0000 0700     	 .short 7
+ 1394 0002 2000     	 .short 32
+ 1395 0004 0700     	 .short 7
+ 1396              	 .global aName0x1000
+ 1397 0006 0000     	 .section .rodata.aName0x1000,"a",%progbits
+ 1398              	 .align 2
+ 1401              	aName0x1000:
+ 1402 0000 44657669 	 .ascii "Device type\000"
+ 1402      63652074 
+ 1402      79706500 
+ 1403              	 .global u16ErrorRegister
+ 1404              	 .section .bss.u16ErrorRegister,"aw",%nobits
+ 1405              	 .align 1
+ 1408              	u16ErrorRegister:
+ 1409 0000 0000     	 .space 2
+ 1410              	 .global sEntryDesc0x1001
+ 1411              	 .section .rodata.sEntryDesc0x1001,"a",%progbits
+ 1412              	 .align 2
+ 1415              	sEntryDesc0x1001:
+ 1416 0000 0500     	 .short 5
+ 1417 0002 0800     	 .short 8
+ 1418 0004 0700     	 .short 7
+ 1419              	 .global aName0x1001
+ 1420 0006 0000     	 .section .rodata.aName0x1001,"a",%progbits
+ 1421              	 .align 2
+ 1424              	aName0x1001:
+ 1425 0000 4572726F 	 .ascii "Error register\000"
+ 1425      72207265 
+ 1425      67697374 
+ 1425      657200
+ 1426              	 .global acDevicename
+ 1427 000f 00       	 .section .data.acDevicename,"aw",%progbits
+ 1428              	 .align 2
+ 1431              	acDevicename:
+ 1432 0000 456E6474 	 .ascii "Endtool_3Axis\000"
+ 1432      6F6F6C5F 
+ 1432      33417869 
+ 1432      7300
+ 1433              	 .global sEntryDesc0x1008
+ 1434 000e 0000     	 .section .rodata.sEntryDesc0x1008,"a",%progbits
+ 1435              	 .align 2
+ 1438              	sEntryDesc0x1008:
+ 1439 0000 0900     	 .short 9
+ 1440 0002 6800     	 .short 104
+ 1441 0004 0700     	 .short 7
+ 1442              	 .global aName0x1008
+ 1443 0006 0000     	 .section .rodata.aName0x1008,"a",%progbits
+ 1444              	 .align 2
+ 1447              	aName0x1008:
+ 1448 0000 44657669 	 .ascii "Device name\000"
+ 1448      6365206E 
+ 1448      616D6500 
+ 1449              	 .global acHardwareversion
+ 1450              	 .section .data.acHardwareversion,"aw",%progbits
+ 1451              	 .align 2
+ 1454              	acHardwareversion:
+ 1455 0000 312E3000 	 .ascii "1.0\000"
+ 1456              	 .global sEntryDesc0x1009
+ 1457              	 .section .rodata.sEntryDesc0x1009,"a",%progbits
+ 1458              	 .align 2
+ 1461              	sEntryDesc0x1009:
+ 1462 0000 0900     	 .short 9
+ 1463 0002 1800     	 .short 24
+ 1464 0004 0700     	 .short 7
+ 1465              	 .global aName0x1009
+ 1466 0006 0000     	 .section .rodata.aName0x1009,"a",%progbits
+ 1467              	 .align 2
+ 1470              	aName0x1009:
+ 1471 0000 48617264 	 .ascii "Hardware version\000"
+ 1471      77617265 
+ 1471      20766572 
+ 1471      73696F6E 
+ 1471      00
+ 1472              	 .global acSoftwareversion
+ 1473 0011 000000   	 .section .data.acSoftwareversion,"aw",%progbits
+ 1474              	 .align 2
+ 1477              	acSoftwareversion:
+ 1478 0000 352E3600 	 .ascii "5.6\000"
+ 1479              	 .global sEntryDesc0x100A
+ 1480              	 .section .rodata.sEntryDesc0x100A,"a",%progbits
+ 1481              	 .align 2
+ 1484              	sEntryDesc0x100A:
+ 1485 0000 0900     	 .short 9
+ 1486 0002 1800     	 .short 24
+ 1487 0004 0700     	 .short 7
+ 1488              	 .global aName0x100A
+ 1489 0006 0000     	 .section .rodata.aName0x100A,"a",%progbits
+ 1490              	 .align 2
+ 1493              	aName0x100A:
+ 1494 0000 536F6674 	 .ascii "Software version\000"
+ 1494      77617265 
+ 1494      20766572 
+ 1494      73696F6E 
+ 1494      00
+ 1495              	 .global sIdentity
+ 1496 0011 000000   	 .section .data.sIdentity,"aw",%progbits
+ 1497              	 .align 2
+ 1500              	sIdentity:
+ 1501 0000 0400     	 .short 4
+ 1502 0002 0000     	 .space 2
+ 1503 0004 9A080000 	 .word 2202
+ 1504 0008 07000010 	 .word 268435463
+ 1505 000c 00000000 	 .word 0
+ 1506 0010 00000000 	 .word 0
+ 1507              	 .global asEntryDesc0x1018
+ 1508              	 .section .rodata.asEntryDesc0x1018,"a",%progbits
+ 1509              	 .align 2
+ 1512              	asEntryDesc0x1018:
+ 1513 0000 0500     	 .short 5
+ 1514 0002 0800     	 .short 8
+ 1515 0004 0700     	 .short 7
+ 1516 0006 0700     	 .short 7
+ 1517 0008 2000     	 .short 32
+ 1518 000a 0700     	 .short 7
+ 1519 000c 0700     	 .short 7
+ 1520 000e 2000     	 .short 32
+ 1521 0010 0700     	 .short 7
+ 1522 0012 0700     	 .short 7
+ 1523 0014 2000     	 .short 32
+ 1524 0016 0700     	 .short 7
+ 1525 0018 0700     	 .short 7
+ 1526 001a 2000     	 .short 32
+ 1527 001c 0700     	 .short 7
+ 1528              	 .global aName0x1018
+ 1529 001e 0000     	 .section .rodata.aName0x1018,"a",%progbits
+ 1530              	 .align 2
+ 1533              	aName0x1018:
+ 1534 0000 4964656E 	 .ascii "Identity\000Vendor ID\000Product code\000Revision\000"
+ 1534      74697479 
+ 1534      0056656E 
+ 1534      646F7220 
+ 1534      49440050 
+ 1535 0029 53657269 	 .ascii "Serial number\000\377\000"
+ 1535      616C206E 
+ 1535      756D6265 
+ 1535      7200FF00 
+ 1536              	 .global asEntryDesc0x10F1
+ 1537 0039 000000   	 .section .rodata.asEntryDesc0x10F1,"a",%progbits
+ 1538              	 .align 2
+ 1541              	asEntryDesc0x10F1:
+ 1542 0000 0500     	 .short 5
+ 1543 0002 0800     	 .short 8
+ 1544 0004 0700     	 .short 7
+ 1545 0006 0700     	 .short 7
+ 1546 0008 2000     	 .short 32
+ 1547 000a 3F00     	 .short 63
+ 1548 000c 0600     	 .short 6
+ 1549 000e 1000     	 .short 16
+ 1550 0010 3F00     	 .short 63
+ 1551              	 .global aName0x10F1
+ 1552 0012 0000     	 .section .rodata.aName0x10F1,"a",%progbits
+ 1553              	 .align 2
+ 1556              	aName0x10F1:
+ 1557 0000 4572726F 	 .ascii "Error Settings\000Local Error Reaction\000Sync Erro"
+ 1557      72205365 
+ 1557      7474696E 
+ 1557      6773004C 
+ 1557      6F63616C 
+ 1558 002d 7220436F 	 .ascii "r Counter Limit\000\377\000"
+ 1558      756E7465 
+ 1558      72204C69 
+ 1558      6D697400 
+ 1558      FF00
+ 1559              	 .global sSyncmanagertype
+ 1560 003f 00       	 .section .data.sSyncmanagertype,"aw",%progbits
+ 1561              	 .align 2
+ 1564              	sSyncmanagertype:
+ 1565 0000 0400     	 .short 4
+ 1566 0002 01       	 .byte 1
+ 1567 0003 02       	 .byte 2
+ 1568 0004 03       	 .byte 3
+ 1569 0005 04       	 .byte 4
+ 1570              	 .global asEntryDesc0x1C00
+ 1571 0006 0000     	 .section .rodata.asEntryDesc0x1C00,"a",%progbits
+ 1572              	 .align 2
+ 1575              	asEntryDesc0x1C00:
+ 1576 0000 0500     	 .short 5
+ 1577 0002 0800     	 .short 8
+ 1578 0004 0700     	 .short 7
+ 1579 0006 0500     	 .short 5
+ 1580 0008 0800     	 .short 8
+ 1581 000a 0700     	 .short 7
+ 1582              	 .global aName0x1C00
+ 1583              	 .section .rodata.aName0x1C00,"a",%progbits
+ 1584              	 .align 2
+ 1587              	aName0x1C00:
+ 1588 0000 53796E63 	 .ascii "Sync manager type\000"
+ 1588      206D616E 
+ 1588      61676572 
+ 1588      20747970 
+ 1588      6500
+ 1589              	 .global asEntryDesc0x1C3x
+ 1590 0012 0000     	 .section .rodata.asEntryDesc0x1C3x,"a",%progbits
+ 1591              	 .align 2
+ 1594              	asEntryDesc0x1C3x:
+ 1595 0000 0500     	 .short 5
+ 1596 0002 0800     	 .short 8
+ 1597 0004 0700     	 .short 7
+ 1598 0006 0600     	 .short 6
+ 1599 0008 1000     	 .short 16
+ 1600 000a 0F00     	 .short 15
+ 1601 000c 0700     	 .short 7
+ 1602 000e 2000     	 .short 32
+ 1603 0010 0700     	 .short 7
+ 1604 0012 0000     	 .short 0
+ 1605 0014 2000     	 .short 32
+ 1606 0016 0000     	 .short 0
+ 1607 0018 0600     	 .short 6
+ 1608 001a 1000     	 .short 16
+ 1609 001c 0700     	 .short 7
+ 1610 001e 0700     	 .short 7
+ 1611 0020 2000     	 .short 32
+ 1612 0022 0700     	 .short 7
+ 1613 0024 0700     	 .short 7
+ 1614 0026 2000     	 .short 32
+ 1615 0028 0700     	 .short 7
+ 1616 002a 0000     	 .short 0
+ 1617 002c 2000     	 .short 32
+ 1618 002e 0000     	 .short 0
+ 1619 0030 0600     	 .short 6
+ 1620 0032 1000     	 .short 16
+ 1621 0034 3F00     	 .short 63
+ 1622 0036 0700     	 .short 7
+ 1623 0038 2000     	 .short 32
+ 1624 003a 0700     	 .short 7
+ 1625 003c 0700     	 .short 7
+ 1626 003e 2000     	 .short 32
+ 1627 0040 3F00     	 .short 63
+ 1628 0042 0600     	 .short 6
+ 1629 0044 1000     	 .short 16
+ 1630 0046 0700     	 .short 7
+ 1631 0048 0600     	 .short 6
+ 1632 004a 1000     	 .short 16
+ 1633 004c 0700     	 .short 7
+ 1634 004e 0000     	 .short 0
+ 1635 0050 1000     	 .short 16
+ 1636 0052 0000     	 .short 0
+ 1637 0054 0000     	 .short 0
+ 1638 0056 1000     	 .short 16
+ 1639 0058 0000     	 .short 0
+ 1640 005a 0000     	 .short 0
+ 1641 005c 2000     	 .short 32
+ 1642 005e 0000     	 .short 0
+ 1643 0060 0000     	 .short 0
+ 1644 0062 2000     	 .short 32
+ 1645 0064 0000     	 .short 0
+ 1646 0066 0000     	 .short 0
+ 1647 0068 2000     	 .short 32
+ 1648 006a 0000     	 .short 0
+ 1649 006c 0000     	 .short 0
+ 1650 006e 2000     	 .short 32
+ 1651 0070 0000     	 .short 0
+ 1652 0072 0000     	 .short 0
+ 1653 0074 0000     	 .short 0
+ 1654 0076 0000     	 .short 0
+ 1655 0078 0000     	 .short 0
+ 1656 007a 0000     	 .short 0
+ 1657 007c 0000     	 .short 0
+ 1658 007e 0000     	 .short 0
+ 1659 0080 0000     	 .short 0
+ 1660 0082 0000     	 .short 0
+ 1661 0084 0000     	 .short 0
+ 1662 0086 0000     	 .short 0
+ 1663 0088 0000     	 .short 0
+ 1664 008a 0000     	 .short 0
+ 1665 008c 0000     	 .short 0
+ 1666 008e 0000     	 .short 0
+ 1667 0090 0000     	 .short 0
+ 1668 0092 0000     	 .short 0
+ 1669 0094 0000     	 .short 0
+ 1670 0096 0000     	 .short 0
+ 1671 0098 0000     	 .short 0
+ 1672 009a 0000     	 .short 0
+ 1673 009c 0000     	 .short 0
+ 1674 009e 0000     	 .short 0
+ 1675 00a0 0000     	 .short 0
+ 1676 00a2 0000     	 .short 0
+ 1677 00a4 0000     	 .short 0
+ 1678 00a6 0000     	 .short 0
+ 1679 00a8 0000     	 .short 0
+ 1680 00aa 0000     	 .short 0
+ 1681 00ac 0000     	 .short 0
+ 1682 00ae 0000     	 .short 0
+ 1683 00b0 0000     	 .short 0
+ 1684 00b2 0000     	 .short 0
+ 1685 00b4 0000     	 .short 0
+ 1686 00b6 0000     	 .short 0
+ 1687 00b8 0000     	 .short 0
+ 1688 00ba 0000     	 .short 0
+ 1689 00bc 0000     	 .short 0
+ 1690 00be 0000     	 .short 0
+ 1691 00c0 0100     	 .short 1
+ 1692 00c2 0100     	 .short 1
+ 1693 00c4 0700     	 .short 7
+ 1694              	 .global aName0x1C32
+ 1695 00c6 0000     	 .section .rodata.aName0x1C32,"a",%progbits
+ 1696              	 .align 2
+ 1699              	aName0x1C32:
+ 1700 0000 534D206F 	 .ascii "SM output parameter\000Synchronization Type\000Cycl"
+ 1700      75747075 
+ 1700      74207061 
+ 1700      72616D65 
+ 1700      74657200 
+ 1701 002d 65205469 	 .ascii "e Time\000\000Synchronization Types supported\000Mi"
+ 1701      6D650000 
+ 1701      53796E63 
+ 1701      68726F6E 
+ 1701      697A6174 
+ 1702 0057 6E696D75 	 .ascii "nimum Cycle Time\000Calc and Copy Time\000\000Get C"
+ 1702      6D204379 
+ 1702      636C6520 
+ 1702      54696D65 
+ 1702      0043616C 
+ 1703 0081 79636C65 	 .ascii "ycle Time\000Delay Time\000Sync0 Cycle Time\000SM-E"
+ 1703      2054696D 
+ 1703      65004465 
+ 1703      6C617920 
+ 1703      54696D65 
+ 1704 00ab 76656E74 	 .ascii "vent Missed\000Cycle Time Too Small\000Shift Time T"
+ 1704      204D6973 
+ 1704      73656400 
+ 1704      4379636C 
+ 1704      65205469 
+ 1705 00d8 6F6F2053 	 .ascii "oo Short\000\000\000\000\000\000\000\000\000\000\000"
+ 1705      686F7274 
+ 1705      00000000 
+ 1705      00000000 
+ 1705      000000
+ 1706 00eb 00000000 	 .ascii "\000\000\000\000\000\000\000\000Sync Error\000\377\000"
+ 1706      00000000 
+ 1706      53796E63 
+ 1706      20457272 
+ 1706      6F7200FF 
+ 1707              	 .global aName0x1C33
+ 1708              	 .section .rodata.aName0x1C33,"a",%progbits
+ 1709              	 .align 2
+ 1712              	aName0x1C33:
+ 1713 0000 534D2069 	 .ascii "SM input parameter\000Synchronization Type\000Cycle"
+ 1713      6E707574 
+ 1713      20706172 
+ 1713      616D6574 
+ 1713      65720053 
+ 1714 002d 2054696D 	 .ascii " Time\000\000Synchronization Types supported\000Min"
+ 1714      65000053 
+ 1714      796E6368 
+ 1714      726F6E69 
+ 1714      7A617469 
+ 1715 0057 696D756D 	 .ascii "imum Cycle Time\000Calc and Copy Time\000\000Get Cy"
+ 1715      20437963 
+ 1715      6C652054 
+ 1715      696D6500 
+ 1715      43616C63 
+ 1716 0081 636C6520 	 .ascii "cle Time\000Delay Time\000Sync0 Cycle Time\000SM-Ev"
+ 1716      54696D65 
+ 1716      0044656C 
+ 1716      61792054 
+ 1716      696D6500 
+ 1717 00ab 656E7420 	 .ascii "ent Missed\000Cycle Time Too Small\000Shift Time To"
+ 1717      4D697373 
+ 1717      65640043 
+ 1717      79636C65 
+ 1717      2054696D 
+ 1718 00d8 6F205368 	 .ascii "o Short\000\000\000\000\000\000\000\000\000\000\000"
+ 1718      6F727400 
+ 1718      00000000 
+ 1718      00000000 
+ 1718      0000
+ 1719 00ea 00000000 	 .ascii "\000\000\000\000\000\000\000\000Sync Error\000\377\000"
+ 1719      00000000 
+ 1719      53796E63 
+ 1719      20457272 
+ 1719      6F7200FF 
+ 1720              	 .global ObjDicList
+ 1721 00ff 00       	 .section .bss.ObjDicList,"aw",%nobits
+ 1722              	 .align 2
+ 1725              	ObjDicList:
+ 1726 0000 00000000 	 .space 4
+ 1727              	 .global GenObjDic
+ 1728              	 .section .data.GenObjDic,"aw",%progbits
+ 1729              	 .align 2
+ 1732              	GenObjDic:
+ 1733 0000 00000000 	 .word 0
+ 1734 0004 00000000 	 .word 0
+ 1735 0008 0010     	 .short 4096
+ 1736 000a 0700     	 .short 7
+ 1737 000c 0007     	 .short 1792
+ 1738 000e 0000     	 .space 2
+ 1739 0010 00000000 	 .word sEntryDesc0x1000
+ 1740 0014 00000000 	 .word aName0x1000
+ 1741 0018 00000000 	 .word u32Devicetype
+ 1742 001c 00000000 	 .word 0
+ 1743 0020 00000000 	 .word 0
+ 1744 0024 0000     	 .short 0
+ 1745 0026 0000     	 .space 2
+ 1746 0028 00000000 	 .word 0
+ 1747 002c 00000000 	 .word 0
+ 1748 0030 0110     	 .short 4097
+ 1749 0032 0500     	 .short 5
+ 1750 0034 0007     	 .short 1792
+ 1751 0036 0000     	 .space 2
+ 1752 0038 00000000 	 .word sEntryDesc0x1001
+ 1753 003c 00000000 	 .word aName0x1001
+ 1754 0040 00000000 	 .word u16ErrorRegister
+ 1755 0044 00000000 	 .word 0
+ 1756 0048 00000000 	 .word 0
+ 1757 004c 0000     	 .short 0
+ 1758 004e 0000     	 .space 2
+ 1759 0050 00000000 	 .word 0
+ 1760 0054 00000000 	 .word 0
+ 1761 0058 0810     	 .short 4104
+ 1762 005a 0900     	 .short 9
+ 1763 005c 0007     	 .short 1792
+ 1764 005e 0000     	 .space 2
+ 1765 0060 00000000 	 .word sEntryDesc0x1008
+ 1766 0064 00000000 	 .word aName0x1008
+ 1767 0068 00000000 	 .word acDevicename
+ 1768 006c 00000000 	 .word 0
+ 1769 0070 00000000 	 .word 0
+ 1770 0074 0000     	 .short 0
+ 1771 0076 0000     	 .space 2
+ 1772 0078 00000000 	 .word 0
+ 1773 007c 00000000 	 .word 0
+ 1774 0080 0910     	 .short 4105
+ 1775 0082 0900     	 .short 9
+ 1776 0084 0007     	 .short 1792
+ 1777 0086 0000     	 .space 2
+ 1778 0088 00000000 	 .word sEntryDesc0x1009
+ 1779 008c 00000000 	 .word aName0x1009
+ 1780 0090 00000000 	 .word acHardwareversion
+ 1781 0094 00000000 	 .word 0
+ 1782 0098 00000000 	 .word 0
+ 1783 009c 0000     	 .short 0
+ 1784 009e 0000     	 .space 2
+ 1785 00a0 00000000 	 .word 0
+ 1786 00a4 00000000 	 .word 0
+ 1787 00a8 0A10     	 .short 4106
+ 1788 00aa 0900     	 .short 9
+ 1789 00ac 0007     	 .short 1792
+ 1790 00ae 0000     	 .space 2
+ 1791 00b0 00000000 	 .word sEntryDesc0x100A
+ 1792 00b4 00000000 	 .word aName0x100A
+ 1793 00b8 00000000 	 .word acSoftwareversion
+ 1794 00bc 00000000 	 .word 0
+ 1795 00c0 00000000 	 .word 0
+ 1796 00c4 0000     	 .short 0
+ 1797 00c6 0000     	 .space 2
+ 1798 00c8 00000000 	 .word 0
+ 1799 00cc 00000000 	 .word 0
+ 1800 00d0 1810     	 .short 4120
+ 1801 00d2 2300     	 .short 35
+ 1802 00d4 0409     	 .short 2308
+ 1803 00d6 0000     	 .space 2
+ 1804 00d8 00000000 	 .word asEntryDesc0x1018
+ 1805 00dc 00000000 	 .word aName0x1018
+ 1806 00e0 00000000 	 .word sIdentity
+ 1807 00e4 00000000 	 .word 0
+ 1808 00e8 00000000 	 .word 0
+ 1809 00ec 0000     	 .short 0
+ 1810 00ee 0000     	 .space 2
+ 1811 00f0 00000000 	 .word 0
+ 1812 00f4 00000000 	 .word 0
+ 1813 00f8 F110     	 .short 4337
+ 1814 00fa 2A00     	 .short 42
+ 1815 00fc 0209     	 .short 2306
+ 1816 00fe 0000     	 .space 2
+ 1817 0100 00000000 	 .word asEntryDesc0x10F1
+ 1818 0104 00000000 	 .word aName0x10F1
+ 1819 0108 00000000 	 .word sErrorSettings
+ 1820 010c 00000000 	 .word 0
+ 1821 0110 00000000 	 .word 0
+ 1822 0114 0000     	 .short 0
+ 1823 0116 0000     	 .space 2
+ 1824 0118 00000000 	 .word 0
+ 1825 011c 00000000 	 .word 0
+ 1826 0120 001C     	 .short 7168
+ 1827 0122 0500     	 .short 5
+ 1828 0124 0408     	 .short 2052
+ 1829 0126 0000     	 .space 2
+ 1830 0128 00000000 	 .word asEntryDesc0x1C00
+ 1831 012c 00000000 	 .word aName0x1C00
+ 1832 0130 00000000 	 .word sSyncmanagertype
+ 1833 0134 00000000 	 .word 0
+ 1834 0138 00000000 	 .word 0
+ 1835 013c 0000     	 .short 0
+ 1836 013e 0000     	 .space 2
+ 1837 0140 00000000 	 .word 0
+ 1838 0144 00000000 	 .word 0
+ 1839 0148 321C     	 .short 7218
+ 1840 014a 2900     	 .short 41
+ 1841 014c 2009     	 .short 2336
+ 1842 014e 0000     	 .space 2
+ 1843 0150 00000000 	 .word asEntryDesc0x1C3x
+ 1844 0154 00000000 	 .word aName0x1C32
+ 1845 0158 00000000 	 .word sSyncManOutPar
+ 1846 015c 00000000 	 .word 0
+ 1847 0160 00000000 	 .word 0
+ 1848 0164 0000     	 .short 0
+ 1849 0166 0000     	 .space 2
+ 1850 0168 00000000 	 .word 0
+ 1851 016c 00000000 	 .word 0
+ 1852 0170 331C     	 .short 7219
+ 1853 0172 2900     	 .short 41
+ 1854 0174 2009     	 .short 2336
+ 1855 0176 0000     	 .space 2
+ 1856 0178 00000000 	 .word asEntryDesc0x1C3x
+ 1857 017c 00000000 	 .word aName0x1C33
+ 1858 0180 00000000 	 .word sSyncManInPar
+ 1859 0184 00000000 	 .word 0
+ 1860 0188 00000000 	 .word 0
+ 1861 018c 0000     	 .short 0
+ 1862 018e 0000     	 .space 2
+ 1863 0190 00000000 	 .word 0
+ 1864 0194 00000000 	 .word 0
+ 1865 0198 FFFF     	 .short -1
+ 1866 019a 0000     	 .short 0
+ 1867 019c 0000     	 .short 0
+ 1868 019e 0000     	 .space 2
+ 1869 01a0 00000000 	 .word 0
+ 1870 01a4 00000000 	 .word 0
+ 1871 01a8 00000000 	 .word 0
+ 1872 01ac 00000000 	 .word 0
+ 1873 01b0 00000000 	 .word 0
+ 1874 01b4 0000     	 .short 0
+ 1875 01b6 0000     	 .space 2
+ 1876              	 .section .text.COE_GetObjectDictionary,"ax",%progbits
+ 1877              	 .align 2
+ 1878              	 .global COE_GetObjectDictionary
+ 1879              	 .thumb
+ 1880              	 .thumb_func
+ 1882              	COE_GetObjectDictionary:
+ 1883              	.LFB175:
+ 1884              	 .file 1 "../SSC/Src/coeappl.c"
+   1:../SSC/Src/coeappl.c **** /**
+   2:../SSC/Src/coeappl.c **** \addtogroup CoE CAN Application Profile over EtherCAT
+   3:../SSC/Src/coeappl.c **** @{
+   4:../SSC/Src/coeappl.c **** */
+   5:../SSC/Src/coeappl.c **** 
+   6:../SSC/Src/coeappl.c **** /**
+   7:../SSC/Src/coeappl.c **** \file coeappl.c
+   8:../SSC/Src/coeappl.c **** \author EthercatSSC@beckhoff.com
+   9:../SSC/Src/coeappl.c **** \brief Implementation
+  10:../SSC/Src/coeappl.c **** This file contains an example for CoE services and the CoE object dictionary
+  11:../SSC/Src/coeappl.c **** 
+  12:../SSC/Src/coeappl.c **** \version 5.11
+  13:../SSC/Src/coeappl.c **** 
+  14:../SSC/Src/coeappl.c **** <br>Changes to version V5.10:<br>
+  15:../SSC/Src/coeappl.c **** V5.11 COE1: update invalid end entry in the object dictionaries (error with some compilers)<br>
+  16:../SSC/Src/coeappl.c **** V5.11 COE3: change 0x10F3.2 (Sync Error limit) from UINT32 to UINT16 (according to the ETG.1020)<br
+  17:../SSC/Src/coeappl.c **** V5.11 ECAT10: change PROTO handling to prevent compiler errors<br>
+  18:../SSC/Src/coeappl.c **** V5.11 ECAT4: enhance SM/Sync monitoring for input/output only slaves<br>
+  19:../SSC/Src/coeappl.c **** <br>Changes to version V5.01:<br>
+  20:../SSC/Src/coeappl.c **** V5.10 COE1: Define one entry description for all 0x1C3x objects and change data type of SI11,12,13 
+  21:../SSC/Src/coeappl.c **** V5.10 COE2: Change return value of Get ObjectSize to UINT32<br>
+  22:../SSC/Src/coeappl.c ****             Change object size to UINT32<br>
+  23:../SSC/Src/coeappl.c **** V5.10 ECAT13: Update Synchronisation handling (FreeRun,SM Sync, Sync0, Sync1)<br>
+  24:../SSC/Src/coeappl.c ****               Compare DC UINT configuration (by ESC Config data) vs. DC activation register setting
+  25:../SSC/Src/coeappl.c ****               Update 0x1C3x entries<br>
+  26:../SSC/Src/coeappl.c **** <br>Changes to version V5.0:<br>
+  27:../SSC/Src/coeappl.c **** V5.01 APPL3: Include library demo application<br>
+  28:../SSC/Src/coeappl.c **** V5.01 COE1: Remove alignment entry (SI33) from objects 0x1C32/0x1C33<br>
+  29:../SSC/Src/coeappl.c **** V5.01 EL9800 1: Read/Write functions for setting object 0x8020 moved to el9800appl.c<br>
+  30:../SSC/Src/coeappl.c **** V5.01 EL9800 2: Add TxPdo Parameter object 0x1802<br>
+  31:../SSC/Src/coeappl.c **** V5.01 SDO6: Update SDO response interface handling. (used if the object access function returns "AB
+  32:../SSC/Src/coeappl.c **** <br>Changes to version V4.40:<br>
+  33:../SSC/Src/coeappl.c **** V5.0 TEST1: Add test application. See Application Note ET9300 for more details.<br>
+  34:../SSC/Src/coeappl.c **** V5.0 COE1: Add reserved Subindex7 to object 0x1C32 and 0x1C33.<br>
+  35:../SSC/Src/coeappl.c **** V5.0 COE4: Create object dictionary on device startup.<br>
+  36:../SSC/Src/coeappl.c **** V5.0 COE6: Update entry descriptions for object with the code ARRAY.<br>
+  37:../SSC/Src/coeappl.c **** V5.0 ECAT2: Reference to application specific object dictionary is set to "ApplicationObjDic".<br>
+  38:../SSC/Src/coeappl.c **** <br>Changes to version V4.30:<br>
+  39:../SSC/Src/coeappl.c **** V4.40 COE 6: change dynamic object dictionary handling<br>
+  40:../SSC/Src/coeappl.c **** V4.40 CiA402 2: enable freerun Sync Mode for CiA402 Device (The motion controller application will 
+  41:../SSC/Src/coeappl.c **** V4.40 COE5: move identification and synchronisation object values to ecat_def.h<br>
+  42:../SSC/Src/coeappl.c **** V4.40 DIAG1: Add diagnosis object 0x10F3<br>
+  43:../SSC/Src/coeappl.c **** V4.40 OBJ3: Update the global object dictionary pointer if a new list head is added<br>
+  44:../SSC/Src/coeappl.c **** V4.40 COE4: Prevent access NULL pointer<br>
+  45:../SSC/Src/coeappl.c **** V4.40 SYNC1: Initialize 0x1C3x objects<br>
+  46:../SSC/Src/coeappl.c **** V4.40 HW1: Add (adapt) objects for FC1100 support<br>
+  47:../SSC/Src/coeappl.c **** <br>Changes to version V4.20:<br>
+  48:../SSC/Src/coeappl.c **** V4.30 OBJ 3: Handle object dictionary in double link list<br>
+  49:../SSC/Src/coeappl.c **** V4.30 OBJ 2: General EtherCAT device objects are moved from chnappl.h to coeappl.c<br>
+  50:../SSC/Src/coeappl.c **** V4.30 SYNC: set 0x1C32:05; 0x1C33:05 (minCyleTime) to MIN_PD_CYCLE_TIME
+  51:../SSC/Src/coeappl.c ****                     (should be set dynamic if required)<br>
+  52:../SSC/Src/coeappl.c **** V4.30 PDO: rename PDO specific function calls
+  53:../SSC/Src/coeappl.c ****                     (PDO specific functions are moved to ecatappl.c)<br>
+  54:../SSC/Src/coeappl.c **** V4.20 PIC24: Add EL9800_4 (PIC24) required source code<br>
+  55:../SSC/Src/coeappl.c **** V4.11 ECAT 1: C166: MinDelayTime renamed in CalcAndCopyTime<br>
+  56:../SSC/Src/coeappl.c **** <br>Changes to version V4.07:<br>
+  57:../SSC/Src/coeappl.c **** V4.10 ECAT 1: To save and restore arrays in the object directory.<br>
+  58:../SSC/Src/coeappl.c ****             The code to get the size of an array entry was changed.<br>
+  59:../SSC/Src/coeappl.c **** V4.10 COE 1:  The SM-Parameter were extended<br>
+  60:../SSC/Src/coeappl.c **** <br>Changes to version V4.06:<br>
+  61:../SSC/Src/coeappl.c **** V4.07 COEAPPL 1: The PDO numbers were adapted according top the modular device profile,<br>
+  62:../SSC/Src/coeappl.c ****            the PDO numbers increment now with every module (in chnappl.h)<br>
+  63:../SSC/Src/coeappl.c **** V4.07 COEAPPL 2: The example is working for the NIOS with the evaluation board DBC2C20 V1.2<br>
+  64:../SSC/Src/coeappl.c ****             which is available by Altera<br>
+  65:../SSC/Src/coeappl.c **** V4.07 ECAT 1: The sources for SPI and MCI were merged (in ecat_def.h<br>
+  66:../SSC/Src/coeappl.c ****             set the switch MCI_HW to 1 when using the MCI,<br>
+  67:../SSC/Src/coeappl.c ****             set the switch SPI_HW to 1 when using the SPI<br>
+  68:../SSC/Src/coeappl.c **** <br>Changes to version V4.03:<br>
+  69:../SSC/Src/coeappl.c **** V4.04 SDO 1: The SDO interface was changed in that way that a SDO response<br>
+  70:../SSC/Src/coeappl.c ****             could be sent by the application to a later time. In that case<br>
+  71:../SSC/Src/coeappl.c ****             the functions OBJ_Read and OBJ_Write shall return the value<br>
+  72:../SSC/Src/coeappl.c ****             ABORTIDX_WORKING. To send the SDO response the new function SDOS_SdoRes<br>
+  73:../SSC/Src/coeappl.c ****             has to be called by the application. While waiting for the call<br>
+  74:../SSC/Src/coeappl.c ****             of SDOS_SdoRes the SDO interface will answer to another SDO request<br>
+  75:../SSC/Src/coeappl.c ****             with the error MBXERR_SERVICEINWORK in the mailbox protocol.<br>
+  76:../SSC/Src/coeappl.c ****             In this example the reading and writing of object 0x8020 is delayed,<br>
+  77:../SSC/Src/coeappl.c ****             the function SDOS_SdoRes will be called from COE_Main.<br>
+  78:../SSC/Src/coeappl.c **** <br>Changes to version V4.00:<br>
+  79:../SSC/Src/coeappl.c **** V4.01 COEAPPL 1: The object dictionary and the mapping functions are now defined<br>
+  80:../SSC/Src/coeappl.c ****              in chnappl.h (chnappl.inc made problems with some developing tools)<br>
+  81:../SSC/Src/coeappl.c **** <br>Changes to version V3.20:<br>
+  82:../SSC/Src/coeappl.c **** V4.00 COEAPPL 1: The object dictionary and the mapping functions are now defined<br>
+  83:../SSC/Src/coeappl.c ****             in chnappl.c and were adapted to the modular device profile<br>
+  84:../SSC/Src/coeappl.c **** V4.00 COEAPPL 2: The handling of backup parameters was included according to<br>
+  85:../SSC/Src/coeappl.c ****             the EtherCAT Guidelines and Protocol Enhancements Specification<br>
+  86:../SSC/Src/coeappl.c **** V4.00 COEAPPL 3: The handling of the TxPDO Toggle was included according to<br>
+  87:../SSC/Src/coeappl.c ****              the EtherCAT Guidelines and Protocol Enhancements Specification<br>
+  88:../SSC/Src/coeappl.c **** V4.00 COEAPPL 4: The handling of the TxPDO State was included according to<br>
+  89:../SSC/Src/coeappl.c ****             the EtherCAT Guidelines and Protocol Enhancements Specification<br>
+  90:../SSC/Src/coeappl.c **** V4.00 ECAT 1: The handling of the Sync Manager Parameter was included according to<br>
+  91:../SSC/Src/coeappl.c ****             the EtherCAT Guidelines and Protocol Enhancements Specification
+  92:../SSC/Src/coeappl.c **** */
+  93:../SSC/Src/coeappl.c **** 
+  94:../SSC/Src/coeappl.c **** /*-----------------------------------------------------------------------------------------
+  95:../SSC/Src/coeappl.c **** ------
+  96:../SSC/Src/coeappl.c **** ------    Includes
+  97:../SSC/Src/coeappl.c **** ------
+  98:../SSC/Src/coeappl.c **** -----------------------------------------------------------------------------------------*/
+  99:../SSC/Src/coeappl.c **** 
+ 100:../SSC/Src/coeappl.c **** #include "ecat_def.h"
+ 101:../SSC/Src/coeappl.c **** 
+ 102:../SSC/Src/coeappl.c **** 
+ 103:../SSC/Src/coeappl.c **** #include "ecatslv.h"
+ 104:../SSC/Src/coeappl.c **** 
+ 105:../SSC/Src/coeappl.c **** #define _COEAPPL_    1
+ 106:../SSC/Src/coeappl.c **** #include "coeappl.h"
+ 107:../SSC/Src/coeappl.c **** #undef _COEAPPL_
+ 108:../SSC/Src/coeappl.c **** /* ECATCHANGE_START(V5.11) ECAT10*/
+ 109:../SSC/Src/coeappl.c **** /*remove definition of _COEAPPL_ (#ifdef is used in coeappl.h)*/
+ 110:../SSC/Src/coeappl.c **** /* ECATCHANGE_END(V5.11) ECAT10*/
+ 111:../SSC/Src/coeappl.c **** 
+ 112:../SSC/Src/coeappl.c **** #define _OBJD_
+ 113:../SSC/Src/coeappl.c **** 
+ 114:../SSC/Src/coeappl.c **** /*Add Application specific Objects*/
+ 115:../SSC/Src/coeappl.c **** #include "Endtool-3axis.h"
+ 116:../SSC/Src/coeappl.c **** 
+ 117:../SSC/Src/coeappl.c **** 
+ 118:../SSC/Src/coeappl.c **** #undef _OBJD_
+ 119:../SSC/Src/coeappl.c **** /*-----------------------------------------------------------------------------------------
+ 120:../SSC/Src/coeappl.c **** ------
+ 121:../SSC/Src/coeappl.c **** ------    Backup Parameter
+ 122:../SSC/Src/coeappl.c **** ------
+ 123:../SSC/Src/coeappl.c **** -----------------------------------------------------------------------------------------*/
+ 124:../SSC/Src/coeappl.c **** 
+ 125:../SSC/Src/coeappl.c **** /*-----------------------------------------------------------------------------------------
+ 126:../SSC/Src/coeappl.c **** ------
+ 127:../SSC/Src/coeappl.c **** ------    Generic EtherCAT device object
+ 128:../SSC/Src/coeappl.c **** ------
+ 129:../SSC/Src/coeappl.c **** -----------------------------------------------------------------------------------------*/
+ 130:../SSC/Src/coeappl.c **** 
+ 131:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 132:../SSC/Src/coeappl.c **** -    0x1000
+ 133:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 134:../SSC/Src/coeappl.c **** /**
+ 135:../SSC/Src/coeappl.c ****  * \brief 0x1000 (Device type) variable to handle the object data
+ 136:../SSC/Src/coeappl.c ****  */
+ 137:../SSC/Src/coeappl.c **** UINT32 u32Devicetype = (DEVICE_PROFILE_TYPE);
+ 138:../SSC/Src/coeappl.c **** 
+ 139:../SSC/Src/coeappl.c **** /**
+ 140:../SSC/Src/coeappl.c ****  * \brief 0x1000 (Device type) entry description
+ 141:../SSC/Src/coeappl.c ****  */
+ 142:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x1000 = {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ};
+ 143:../SSC/Src/coeappl.c **** 
+ 144:../SSC/Src/coeappl.c **** /**
+ 145:../SSC/Src/coeappl.c ****  * \brief 0x1000 (Device type) object name
+ 146:../SSC/Src/coeappl.c ****  */
+ 147:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x1000[] = "Device type";
+ 148:../SSC/Src/coeappl.c **** 
+ 149:../SSC/Src/coeappl.c **** 
+ 150:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 151:../SSC/Src/coeappl.c **** -    0x1001
+ 152:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 153:../SSC/Src/coeappl.c **** /**
+ 154:../SSC/Src/coeappl.c ****  * \brief 0x1001 (Error Register) variable to handle the object data
+ 155:../SSC/Src/coeappl.c ****  */
+ 156:../SSC/Src/coeappl.c **** UINT16 u16ErrorRegister = 0x0;
+ 157:../SSC/Src/coeappl.c **** 
+ 158:../SSC/Src/coeappl.c **** /**
+ 159:../SSC/Src/coeappl.c ****  * \brief 0x1001 (Error Register) entry description
+ 160:../SSC/Src/coeappl.c ****  */
+ 161:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x1001 = {DEFTYPE_UNSIGNED8, 0x08, ACCESS_READ};
+ 162:../SSC/Src/coeappl.c **** 
+ 163:../SSC/Src/coeappl.c **** /**
+ 164:../SSC/Src/coeappl.c ****  * \brief 0x1001 (Error Register) object name
+ 165:../SSC/Src/coeappl.c ****  */
+ 166:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x1001[] = "Error register";
+ 167:../SSC/Src/coeappl.c **** 
+ 168:../SSC/Src/coeappl.c **** 
+ 169:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 170:../SSC/Src/coeappl.c **** -    0x1008
+ 171:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 172:../SSC/Src/coeappl.c **** /**
+ 173:../SSC/Src/coeappl.c ****  * \brief 0x1008 (Device name) variable to handle the object data
+ 174:../SSC/Src/coeappl.c ****  */
+ 175:../SSC/Src/coeappl.c **** CHAR acDevicename[] = DEVICE_NAME;
+ 176:../SSC/Src/coeappl.c **** 
+ 177:../SSC/Src/coeappl.c **** /**
+ 178:../SSC/Src/coeappl.c ****  * \brief 0x1008 (Device name) entry description
+ 179:../SSC/Src/coeappl.c ****  */
+ 180:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x1008 = {DEFTYPE_VISIBLESTRING, BYTE2BIT(DEVICE_NAM
+ 181:../SSC/Src/coeappl.c **** 
+ 182:../SSC/Src/coeappl.c **** /**
+ 183:../SSC/Src/coeappl.c ****  * \brief 0x1008 (Device name) object name
+ 184:../SSC/Src/coeappl.c ****  */
+ 185:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x1008[] = "Device name";
+ 186:../SSC/Src/coeappl.c **** 
+ 187:../SSC/Src/coeappl.c **** 
+ 188:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 189:../SSC/Src/coeappl.c **** -    0x1009
+ 190:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 191:../SSC/Src/coeappl.c **** /**
+ 192:../SSC/Src/coeappl.c ****  * \brief 0x1009 (Hardware version) variable to handle the object data
+ 193:../SSC/Src/coeappl.c ****  */
+ 194:../SSC/Src/coeappl.c **** CHAR acHardwareversion[] = DEVICE_HW_VERSION;
+ 195:../SSC/Src/coeappl.c **** 
+ 196:../SSC/Src/coeappl.c **** /**
+ 197:../SSC/Src/coeappl.c ****  * \brief 0x1009 (Hardware version) entry description
+ 198:../SSC/Src/coeappl.c ****  */
+ 199:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x1009 = {DEFTYPE_VISIBLESTRING,BYTE2BIT(DEVICE_HW_V
+ 200:../SSC/Src/coeappl.c **** 
+ 201:../SSC/Src/coeappl.c **** /**
+ 202:../SSC/Src/coeappl.c ****  * \brief 0x1009 (Hardware version) object name
+ 203:../SSC/Src/coeappl.c ****  */
+ 204:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x1009[] = "Hardware version";
+ 205:../SSC/Src/coeappl.c **** 
+ 206:../SSC/Src/coeappl.c **** 
+ 207:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 208:../SSC/Src/coeappl.c **** -    0x100A
+ 209:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 210:../SSC/Src/coeappl.c **** /**
+ 211:../SSC/Src/coeappl.c ****  * \brief 0x100A (Software version) variable to handle the object data
+ 212:../SSC/Src/coeappl.c ****  */
+ 213:../SSC/Src/coeappl.c **** CHAR acSoftwareversion[] = DEVICE_SW_VERSION;
+ 214:../SSC/Src/coeappl.c **** 
+ 215:../SSC/Src/coeappl.c **** /**
+ 216:../SSC/Src/coeappl.c ****  * \brief 0x1009 (Hardware version) entry description
+ 217:../SSC/Src/coeappl.c ****  */
+ 218:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x100A = {DEFTYPE_VISIBLESTRING,BYTE2BIT(DEVICE_SW_V
+ 219:../SSC/Src/coeappl.c **** 
+ 220:../SSC/Src/coeappl.c **** /**
+ 221:../SSC/Src/coeappl.c ****  * \brief 0x1009 (Hardware version) object name
+ 222:../SSC/Src/coeappl.c ****  */
+ 223:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x100A[] = "Software version";
+ 224:../SSC/Src/coeappl.c **** 
+ 225:../SSC/Src/coeappl.c **** 
+ 226:../SSC/Src/coeappl.c **** 
+ 227:../SSC/Src/coeappl.c **** 
+ 228:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 229:../SSC/Src/coeappl.c **** -    0x1018
+ 230:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 231:../SSC/Src/coeappl.c **** /**
+ 232:../SSC/Src/coeappl.c ****  * \brief 0x1018 (Identity) object structure
+ 233:../SSC/Src/coeappl.c ****  */
+ 234:../SSC/Src/coeappl.c **** typedef struct OBJ_STRUCT_PACKED_START {
+ 235:../SSC/Src/coeappl.c ****    UINT16   u16SubIndex0; /**< \brief SubIndex 0*/
+ 236:../SSC/Src/coeappl.c ****    UINT32   u32VendorID; /**< \brief EtherCAT vendor ID */
+ 237:../SSC/Src/coeappl.c ****    UINT32   u32Productcode; /**< \brief Product code*/
+ 238:../SSC/Src/coeappl.c ****    UINT32   u32Revision; /**< \brief Revision number*/
+ 239:../SSC/Src/coeappl.c ****    UINT32   u32Serialnumber; /**< \brief Serial number*/
+ 240:../SSC/Src/coeappl.c **** } OBJ_STRUCT_PACKED_END
+ 241:../SSC/Src/coeappl.c **** TOBJ1018;
+ 242:../SSC/Src/coeappl.c **** 
+ 243:../SSC/Src/coeappl.c **** /**
+ 244:../SSC/Src/coeappl.c ****  * \brief 0x1018 (Identity) variable to handle the object data
+ 245:../SSC/Src/coeappl.c ****  */
+ 246:../SSC/Src/coeappl.c **** TOBJ1018 sIdentity = {4, (VENDOR_ID), (PRODUCT_CODE), (REVISION_NUMBER), (SERIAL_NUMBER)};
+ 247:../SSC/Src/coeappl.c **** 
+ 248:../SSC/Src/coeappl.c **** /**
+ 249:../SSC/Src/coeappl.c ****  * \brief 0x1018 (Identity) entry descriptions
+ 250:../SSC/Src/coeappl.c ****  * 
+ 251:../SSC/Src/coeappl.c ****  * Subindex 000
+ 252:../SSC/Src/coeappl.c ****  * SubIndex 001: Vendor ID
+ 253:../SSC/Src/coeappl.c ****  * SubIndex 002: Product code
+ 254:../SSC/Src/coeappl.c ****  * SubIndex 003: Revision
+ 255:../SSC/Src/coeappl.c ****  * SubIndex 004: Serial number
+ 256:../SSC/Src/coeappl.c ****  */
+ 257:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM asEntryDesc0x1018[] = {
+ 258:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED8, 0x8, ACCESS_READ },
+ 259:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ}, 
+ 260:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ}, 
+ 261:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ}, 
+ 262:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ}};
+ 263:../SSC/Src/coeappl.c **** 
+ 264:../SSC/Src/coeappl.c **** /**
+ 265:../SSC/Src/coeappl.c ****  * \brief 0x1018 (Identity) object and entry names
+ 266:../SSC/Src/coeappl.c ****  */
+ 267:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x1018[] = "Identity\000Vendor ID\000Product code\000Revision\000Serial 
+ 268:../SSC/Src/coeappl.c **** 
+ 269:../SSC/Src/coeappl.c **** 
+ 270:../SSC/Src/coeappl.c **** 
+ 271:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 272:../SSC/Src/coeappl.c **** -    0x10F1
+ 273:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 274:../SSC/Src/coeappl.c **** /**
+ 275:../SSC/Src/coeappl.c ****  * \brief 0x10F1 (Error settings) entry description
+ 276:../SSC/Src/coeappl.c ****  * Subindex 000
+ 277:../SSC/Src/coeappl.c ****  * SubIndex 001: Local Error Reaction
+ 278:../SSC/Src/coeappl.c ****  * SubIndex 002: Sync Error Counter Limit
+ 279:../SSC/Src/coeappl.c ****  */
+ 280:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM asEntryDesc0x10F1[] = {
+ 281:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED8, 0x8, ACCESS_READ },
+ 282:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READWRITE}, 
+ 283:../SSC/Src/coeappl.c **** /*ECATCHANGE_START(V5.11) COE3*/
+ 284:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED16, 0x10, ACCESS_READWRITE}};
+ 285:../SSC/Src/coeappl.c **** /*ECATCHANGE_END(V5.11) COE3*/
+ 286:../SSC/Src/coeappl.c **** 
+ 287:../SSC/Src/coeappl.c **** /**
+ 288:../SSC/Src/coeappl.c ****  * \brief 0x10F1 (Error settings) object and entry names
+ 289:../SSC/Src/coeappl.c ****  */   
+ 290:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x10F1[] = "Error Settings\000Local Error Reaction\000Sync Error Counter
+ 291:../SSC/Src/coeappl.c **** 
+ 292:../SSC/Src/coeappl.c **** 
+ 293:../SSC/Src/coeappl.c **** //object declaration and initialization in objdef.h
+ 294:../SSC/Src/coeappl.c **** 
+ 295:../SSC/Src/coeappl.c **** 
+ 296:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 297:../SSC/Src/coeappl.c **** -    0x1C00
+ 298:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 299:../SSC/Src/coeappl.c **** /**
+ 300:../SSC/Src/coeappl.c ****  * \brief 0x1C00 (Sync manager type) object structure
+ 301:../SSC/Src/coeappl.c ****  */
+ 302:../SSC/Src/coeappl.c **** typedef struct OBJ_STRUCT_PACKED_START {
+ 303:../SSC/Src/coeappl.c ****    UINT16   u16SubIndex0; /**< \brief SubIndex 0*/
+ 304:../SSC/Src/coeappl.c ****    UINT8   aEntries[4]; /**< \brief Entry buffer (one for each SyncManager)*/
+ 305:../SSC/Src/coeappl.c **** } OBJ_STRUCT_PACKED_END
+ 306:../SSC/Src/coeappl.c **** TOBJ1C00;
+ 307:../SSC/Src/coeappl.c **** 
+ 308:../SSC/Src/coeappl.c **** /**
+ 309:../SSC/Src/coeappl.c ****  * \brief 0x1C00 (Sync manager type) variable to handle the object data
+ 310:../SSC/Src/coeappl.c ****  *
+ 311:../SSC/Src/coeappl.c ****  * SI 0 : 4 (4 SyncManagers available)
+ 312:../SSC/Src/coeappl.c ****  * SI1 (SM0): Mailbox Out (0x1)
+ 313:../SSC/Src/coeappl.c ****  * SI2 (SM1): Mailbox In (0x2)
+ 314:../SSC/Src/coeappl.c ****  * SI3 (SM2): Process data Out (0x3)
+ 315:../SSC/Src/coeappl.c ****  * SI4 (SM3): Process data In (0x4)
+ 316:../SSC/Src/coeappl.c ****  *
+ 317:../SSC/Src/coeappl.c ****  */
+ 318:../SSC/Src/coeappl.c **** TOBJ1C00 sSyncmanagertype = {0x04, {0x01, 0x02, 0x03, 0x04}};
+ 319:../SSC/Src/coeappl.c **** 
+ 320:../SSC/Src/coeappl.c **** 
+ 321:../SSC/Src/coeappl.c **** /**
+ 322:../SSC/Src/coeappl.c ****  * \brief 0x1C00 (Sync manager type) entry descriptions
+ 323:../SSC/Src/coeappl.c ****  *
+ 324:../SSC/Src/coeappl.c ****  * The object is an array so only the first entry is described (which is used for all entries).
+ 325:../SSC/Src/coeappl.c ****  */
+ 326:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM asEntryDesc0x1C00[2] = {
+ 327:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED8, 0x08, ACCESS_READ},
+ 328:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED8, 0x08, ACCESS_READ}};
+ 329:../SSC/Src/coeappl.c **** 
+ 330:../SSC/Src/coeappl.c **** /**
+ 331:../SSC/Src/coeappl.c ****  * \brief 0x1C00 (Sync manager type) object name
+ 332:../SSC/Src/coeappl.c ****  */
+ 333:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x1C00[] = "Sync manager type";
+ 334:../SSC/Src/coeappl.c **** 
+ 335:../SSC/Src/coeappl.c **** 
+ 336:../SSC/Src/coeappl.c **** /*---------------------------------------------
+ 337:../SSC/Src/coeappl.c **** -    0x1C3x
+ 338:../SSC/Src/coeappl.c **** -----------------------------------------------*/
+ 339:../SSC/Src/coeappl.c **** /**
+ 340:../SSC/Src/coeappl.c ****  * \brief 0x1C3x (SyncManager parameter) entry description
+ 341:../SSC/Src/coeappl.c ****  *
+ 342:../SSC/Src/coeappl.c ****  * The entry descriptions are used for 0x1C32 and 0x1C33
+ 343:../SSC/Src/coeappl.c ****  */
+ 344:../SSC/Src/coeappl.c **** OBJCONST TSDOINFOENTRYDESC    OBJMEM asEntryDesc0x1C3x[] = {
+ 345:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED8, 0x8, ACCESS_READ }, /* Subindex 000 */
+ 346:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED16, 0x10, (ACCESS_READ | ACCESS_WRITE_PREOP)}, /* SubIndex 001: Synchronization
+ 347:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ}, /* SubIndex 002: Cycle Time */
+ 348:../SSC/Src/coeappl.c ****    {0x0000, 0x20, 0}, /* SubIndex 003: Shift Time (not supported)*/
+ 349:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED16, 0x10, ACCESS_READ}, /* SubIndex 004: Synchronization Types supported */
+ 350:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ}, /* SubIndex 005: Minimum Cycle Time */
+ 351:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ}, /* SubIndex 006: Calc and Copy Time */
+ 352:../SSC/Src/coeappl.c ****    {0x0000, 0x20, 0}, /* Subindex 007 Minimum Delay Time (not supported)*/
+ 353:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED16, 0x10, ACCESS_READWRITE}, /* SubIndex 008: Get Cycle Time */
+ 354:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READ}, /* SubIndex 009: Delay Time */
+ 355:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED32, 0x20, ACCESS_READWRITE}, /* SubIndex 010: Sync0 Cycle Time */
+ 356:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED16, 0x10, ACCESS_READ}, /* SubIndex 011: SM-Event Missed */
+ 357:../SSC/Src/coeappl.c ****    {DEFTYPE_UNSIGNED16, 0x10, ACCESS_READ}, /* SubIndex 012: Cycle Time Too Small */
+ 358:../SSC/Src/coeappl.c ****    {0x0000, 0x10, 0}, /* SubIndex 013: Shift Too Short Counter (not supported)*/
+ 359:../SSC/Src/coeappl.c ****    {0x0000, 0x10, 0}, /* Subindex 014: RxPDO Toggle Failed (not supported)*/
+ 360:../SSC/Src/coeappl.c ****    {0x0000, 0x20, 0}, /* Subindex 015: Minimum Cycle Distance (not supported)*/
+ 361:../SSC/Src/coeappl.c ****    {0x0000, 0x20, 0}, /* Subindex 016: Maximum Cycle Distance (not supported)*/
+ 362:../SSC/Src/coeappl.c ****    {0x0000, 0x20, 0}, /* Subindex 017: Minimum SM Sync Distance (not supported)*/
+ 363:../SSC/Src/coeappl.c ****    {0x0000, 0x20, 0}, /* Subindex 018: Maximum SM Sync Distance (not supported)*/
+ 364:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 019 doesn't exist */
+ 365:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 020 doesn't exist */
+ 366:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 021 doesn't exist */
+ 367:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 022 doesn't exist */
+ 368:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 023 doesn't exist */
+ 369:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 024 doesn't exist */
+ 370:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 025 doesn't exist */
+ 371:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 026 doesn't exist */
+ 372:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 027 doesn't exist */
+ 373:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 028 doesn't exist */
+ 374:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 029 doesn't exist */
+ 375:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 030 doesn't exist */
+ 376:../SSC/Src/coeappl.c ****    {0x0000, 0, 0}, /* Subindex 031 doesn't exist */
+ 377:../SSC/Src/coeappl.c ****    {DEFTYPE_BOOLEAN, 0x01, ACCESS_READ}}; /* SubIndex 032: Sync error */
+ 378:../SSC/Src/coeappl.c **** 
+ 379:../SSC/Src/coeappl.c **** /*ECATCHANGE_START(V5.11) ECAT4*/
+ 380:../SSC/Src/coeappl.c **** /**
+ 381:../SSC/Src/coeappl.c ****  * \brief 0x1C32 (SyncManager 2 parameter) object and entry names
+ 382:../SSC/Src/coeappl.c ****  */
+ 383:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x1C32[] = "SM output parameter\000Synchronization Type\000Cycle Time\00
+ 384:../SSC/Src/coeappl.c **** /*ECATCHANGE_END(V5.11) ECAT4*/
+ 385:../SSC/Src/coeappl.c **** 
+ 386:../SSC/Src/coeappl.c **** /*ECATCHANGE_START(V5.11) ECAT4*/
+ 387:../SSC/Src/coeappl.c **** /**
+ 388:../SSC/Src/coeappl.c ****  * \brief 0x1C33 (SyncManager 3 parameter) object and entry names
+ 389:../SSC/Src/coeappl.c ****  */
+ 390:../SSC/Src/coeappl.c **** OBJCONST UCHAR OBJMEM aName0x1C33[] = "SM input parameter\000Synchronization Type\000Cycle Time\000
+ 391:../SSC/Src/coeappl.c **** 
+ 392:../SSC/Src/coeappl.c **** /******************************************************************************
+ 393:../SSC/Src/coeappl.c **** ** Object Dictionary
+ 394:../SSC/Src/coeappl.c **** ******************************************************************************/
+ 395:../SSC/Src/coeappl.c **** /**
+ 396:../SSC/Src/coeappl.c ****  * \brief Object dictionary pointer
+ 397:../SSC/Src/coeappl.c ****  */
+ 398:../SSC/Src/coeappl.c **** TOBJECT    OBJMEM * ObjDicList = NULL;
+ 399:../SSC/Src/coeappl.c **** 
+ 400:../SSC/Src/coeappl.c **** /**
+ 401:../SSC/Src/coeappl.c ****  * \brief List of generic application independent objects
+ 402:../SSC/Src/coeappl.c ****  */
+ 403:../SSC/Src/coeappl.c **** TOBJECT    OBJMEM GenObjDic[] = {
+ 404:../SSC/Src/coeappl.c ****     /* Object 0x1000 */
+ 405:../SSC/Src/coeappl.c ****    {NULL,NULL,  0x1000, {DEFTYPE_UNSIGNED32, 0 | (OBJCODE_VAR << 8)}, &sEntryDesc0x1000, aName0x100
+ 406:../SSC/Src/coeappl.c ****    /* Object 0x1001 */
+ 407:../SSC/Src/coeappl.c ****    {NULL,NULL,  0x1001, {DEFTYPE_UNSIGNED8, 0 | (OBJCODE_VAR << 8)}, &sEntryDesc0x1001, aName0x1001
+ 408:../SSC/Src/coeappl.c **** /* Object 0x1008 */
+ 409:../SSC/Src/coeappl.c ****    {NULL,NULL,  0x1008, {DEFTYPE_VISIBLESTRING, 0 | (OBJCODE_VAR << 8)}, &sEntryDesc0x1008, aName0x
+ 410:../SSC/Src/coeappl.c ****    /* Object 0x1009 */
+ 411:../SSC/Src/coeappl.c ****    {NULL,NULL,  0x1009, {DEFTYPE_VISIBLESTRING, 0 | (OBJCODE_VAR << 8)}, &sEntryDesc0x1009, aName0x
+ 412:../SSC/Src/coeappl.c ****    /* Object 0x100A */
+ 413:../SSC/Src/coeappl.c ****    {NULL,NULL,  0x100A, {DEFTYPE_VISIBLESTRING, 0 | (OBJCODE_VAR << 8)}, &sEntryDesc0x100A, aName0x
+ 414:../SSC/Src/coeappl.c ****    /* Object 0x1018 */
+ 415:../SSC/Src/coeappl.c ****    {NULL,NULL,  0x1018, {DEFTYPE_IDENTITY, 4 | (OBJCODE_REC << 8)}, asEntryDesc0x1018, aName0x1018,
+ 416:../SSC/Src/coeappl.c ****     /* Object 0x10F1 */
+ 417:../SSC/Src/coeappl.c ****    {NULL,NULL,  0x10F1, {DEFTYPE_RECORD, 2 | (OBJCODE_REC << 8)}, asEntryDesc0x10F1, aName0x10F1, &
+ 418:../SSC/Src/coeappl.c ****    /* Object 0x1C00 */
+ 419:../SSC/Src/coeappl.c ****    {NULL,NULL, 0x1C00, {DEFTYPE_UNSIGNED8, 4 | (OBJCODE_ARR << 8)}, asEntryDesc0x1C00, aName0x1C00,
+ 420:../SSC/Src/coeappl.c ****    /* Object 0x1C32 */
+ 421:../SSC/Src/coeappl.c ****    {NULL,NULL, 0x1C32, {DEFTYPE_SMPAR, 32 | (OBJCODE_REC << 8)}, asEntryDesc0x1C3x, aName0x1C32, &s
+ 422:../SSC/Src/coeappl.c ****    /* Object 0x1C33 */
+ 423:../SSC/Src/coeappl.c ****    {NULL,NULL, 0x1C33, {DEFTYPE_SMPAR, 32 | (OBJCODE_REC << 8)}, asEntryDesc0x1C3x, aName0x1C33, &s
+ 424:../SSC/Src/coeappl.c ****    
+ 425:../SSC/Src/coeappl.c ****   /*end of entries*/
+ 426:../SSC/Src/coeappl.c **** /*ECATCHANGE_START(V5.11) COE1*/
+ 427:../SSC/Src/coeappl.c ****   {NULL,NULL, 0xFFFF, {0, 0}, NULL, NULL, NULL, NULL, NULL, 0x000}};
+ 428:../SSC/Src/coeappl.c **** /*ECATCHANGE_END(V5.11) COE1*/
+ 429:../SSC/Src/coeappl.c **** 
+ 430:../SSC/Src/coeappl.c **** 
+ 431:../SSC/Src/coeappl.c **** /*-----------------------------------------------------------------------------------------
+ 432:../SSC/Src/coeappl.c **** ------
+ 433:../SSC/Src/coeappl.c **** ------    Functions
+ 434:../SSC/Src/coeappl.c **** ------
+ 435:../SSC/Src/coeappl.c **** -----------------------------------------------------------------------------------------*/
+ 436:../SSC/Src/coeappl.c **** 
+ 437:../SSC/Src/coeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 438:../SSC/Src/coeappl.c **** /**
+ 439:../SSC/Src/coeappl.c **** 
+ 440:../SSC/Src/coeappl.c ****  \brief    returns the pointer to the object dictionary
+ 441:../SSC/Src/coeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 442:../SSC/Src/coeappl.c **** OBJCONST TOBJECT OBJMEM * COE_GetObjectDictionary(void)
+ 443:../SSC/Src/coeappl.c **** {
+ 1885              	 .loc 1 443 0
+ 1886              	 .cfi_startproc
+ 1887              	 
+ 1888              	 
+ 1889              	 
+ 1890 0000 80B4     	 push {r7}
+ 1891              	.LCFI0:
+ 1892              	 .cfi_def_cfa_offset 4
+ 1893              	 .cfi_offset 7,-4
+ 1894 0002 00AF     	 add r7,sp,#0
+ 1895              	.LCFI1:
+ 1896              	 .cfi_def_cfa_register 7
+ 444:../SSC/Src/coeappl.c ****     return (OBJCONST TOBJECT OBJMEM *) ObjDicList;
+ 1897              	 .loc 1 444 0
+ 1898 0004 034B     	 ldr r3,.L3
+ 1899 0006 1B68     	 ldr r3,[r3]
+ 445:../SSC/Src/coeappl.c **** }
+ 1900              	 .loc 1 445 0
+ 1901 0008 1846     	 mov r0,r3
+ 1902 000a BD46     	 mov sp,r7
+ 1903              	.LCFI2:
+ 1904              	 .cfi_def_cfa_register 13
+ 1905              	 
+ 1906 000c 5DF8047B 	 ldr r7,[sp],#4
+ 1907              	.LCFI3:
+ 1908              	 .cfi_restore 7
+ 1909              	 .cfi_def_cfa_offset 0
+ 1910 0010 7047     	 bx lr
+ 1911              	.L4:
+ 1912 0012 00BF     	 .align 2
+ 1913              	.L3:
+ 1914 0014 00000000 	 .word ObjDicList
+ 1915              	 .cfi_endproc
+ 1916              	.LFE175:
+ 1918              	 .section .text.COE_ObjInit,"ax",%progbits
+ 1919              	 .align 2
+ 1920              	 .global COE_ObjInit
+ 1921              	 .thumb
+ 1922              	 .thumb_func
+ 1924              	COE_ObjInit:
+ 1925              	.LFB176:
+ 446:../SSC/Src/coeappl.c **** 
+ 447:../SSC/Src/coeappl.c **** 
+ 448:../SSC/Src/coeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 449:../SSC/Src/coeappl.c **** /**
+ 450:../SSC/Src/coeappl.c ****  \brief     This function initialize the several objects
+ 451:../SSC/Src/coeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 452:../SSC/Src/coeappl.c **** 
+ 453:../SSC/Src/coeappl.c **** void COE_ObjInit(void)
+ 454:../SSC/Src/coeappl.c **** {
+ 1926              	 .loc 1 454 0
+ 1927              	 .cfi_startproc
+ 1928              	 
+ 1929              	 
+ 1930 0000 80B5     	 push {r7,lr}
+ 1931              	.LCFI4:
+ 1932              	 .cfi_def_cfa_offset 8
+ 1933              	 .cfi_offset 7,-8
+ 1934              	 .cfi_offset 14,-4
+ 1935 0002 82B0     	 sub sp,sp,#8
+ 1936              	.LCFI5:
+ 1937              	 .cfi_def_cfa_offset 16
+ 1938 0004 00AF     	 add r7,sp,#0
+ 1939              	.LCFI6:
+ 1940              	 .cfi_def_cfa_register 7
+ 455:../SSC/Src/coeappl.c **** 
+ 456:../SSC/Src/coeappl.c ****     /* initialize the Sync Manager Output parameter object 0x1C32 */
+ 457:../SSC/Src/coeappl.c **** 
+ 458:../SSC/Src/coeappl.c ****     sSyncManOutPar.subindex0         = 32;
+ 1941              	 .loc 1 458 0
+ 1942 0006 354B     	 ldr r3,.L7
+ 1943 0008 2022     	 movs r2,#32
+ 1944 000a 1A80     	 strh r2,[r3]
+ 459:../SSC/Src/coeappl.c ****     /*
+ 460:../SSC/Src/coeappl.c ****     subindex 1 contains the actual synchronization mode, it could be written
+ 461:../SSC/Src/coeappl.c ****       from the master to switch between ECAT FreeRun and ECAT Synchron Mode
+ 462:../SSC/Src/coeappl.c ****         if the slave supports both modes,
+ 463:../SSC/Src/coeappl.c ****         in DC mode (selected by the DC registers) this value will be overwritten
+ 464:../SSC/Src/coeappl.c ****         with SYNCTYPE_DCSYNC0 or SYNCTYPE_DCSYNC1 */
+ 465:../SSC/Src/coeappl.c ****      /*default mode is ECAT Synchron Mode */
+ 466:../SSC/Src/coeappl.c ****     sSyncManOutPar.u16SyncType     = SYNCTYPE_FREERUN;
+ 1945              	 .loc 1 466 0
+ 1946 000c 334B     	 ldr r3,.L7
+ 1947 000e 0022     	 movs r2,#0
+ 1948 0010 5A80     	 strh r2,[r3,#2]
+ 467:../SSC/Src/coeappl.c **** 
+ 468:../SSC/Src/coeappl.c ****     /* subindex 2 contains the cycle time of the application,
+ 469:../SSC/Src/coeappl.c ****        in ECAT FreeRun mode it could be used for a timer interrupt to run the application,
+ 470:../SSC/Src/coeappl.c ****         in ECAT Synchron mode it could be written from the master with its local cycle time
+ 471:../SSC/Src/coeappl.c ****         that the slave can check if this cycle time is supported,
+ 472:../SSC/Src/coeappl.c ****         in DC Mode this value will be overwritten with the DC cycle time register */
+ 473:../SSC/Src/coeappl.c ****     sSyncManOutPar.u32CycleTime     = 0;
+ 1949              	 .loc 1 473 0
+ 1950 0012 324B     	 ldr r3,.L7
+ 1951 0014 0022     	 movs r2,#0
+ 1952 0016 5A60     	 str r2,[r3,#4]
+ 474:../SSC/Src/coeappl.c ****     /* only for DC Mode important: the subindex 3 contains the time shift between the
+ 475:../SSC/Src/coeappl.c ****        SYNC0 (SYNC1) signal and when the outputs are put to the hardware to allow the
+ 476:../SSC/Src/coeappl.c ****         master a very exactly calculation of delay times*/
+ 477:../SSC/Src/coeappl.c ****     sSyncManOutPar.u32ShiftTime     = 0;
+ 1953              	 .loc 1 477 0
+ 1954 0018 304B     	 ldr r3,.L7
+ 1955 001a 0022     	 movs r2,#0
+ 1956 001c 9A60     	 str r2,[r3,#8]
+ 478:../SSC/Src/coeappl.c **** 
+ 479:../SSC/Src/coeappl.c ****     /* the subindex 4 contains the supported synchronization types */
+ 480:../SSC/Src/coeappl.c **** 
+ 481:../SSC/Src/coeappl.c ****     sSyncManOutPar.u16SyncTypesSupported    = SYNCTYPE_FREERUNSUPP            /* ECAT FreeRun Mode 
+ 1957              	 .loc 1 481 0
+ 1958 001e 2F4B     	 ldr r3,.L7
+ 1959 0020 44F20302 	 movw r2,#16387
+ 1960 0024 9A81     	 strh r2,[r3,#12]
+ 482:../SSC/Src/coeappl.c ****                                               | SYNCTYPE_TIMESVARIABLE        /* the execution time
+ 483:../SSC/Src/coeappl.c ****                                               | SYNCTYPE_SYNCHRONSUPP         /* ECAT Synchron Mode
+ 484:../SSC/Src/coeappl.c ****                                               /* DC modes disabled - not needed for this device */
+ 485:../SSC/Src/coeappl.c ****                                               /* | SYNCTYPE_DCSYNC0SUPP */
+ 486:../SSC/Src/coeappl.c ****                                               /* | SYNCTYPE_DCSYNC1SUPP */
+ 487:../SSC/Src/coeappl.c ****                                               /* | SYNCTYPE_SUBCYCLESUPP */
+ 488:../SSC/Src/coeappl.c ****     ;
+ 489:../SSC/Src/coeappl.c **** 
+ 490:../SSC/Src/coeappl.c ****     /* subindex 5 contains the minimum cycle time the slave is able to support,
+ 491:../SSC/Src/coeappl.c ****        will be calculated dynamically because it depends on the connected modules
+ 492:../SSC/Src/coeappl.c ****         (in this example we will make an online measurement in the ESC Interrupt Routine).
+ 493:../SSC/Src/coeappl.c ****         For the sample application this value is set to MIN_PD_CYCLE_TIME */
+ 494:../SSC/Src/coeappl.c ****     sSyncManOutPar.u32MinCycleTime = MIN_PD_CYCLE_TIME;
+ 1961              	 .loc 1 494 0
+ 1962 0026 2D4B     	 ldr r3,.L7
+ 1963 0028 4BF66872 	 movw r2,#49000
+ 1964 002c 1A61     	 str r2,[r3,#16]
+ 495:../SSC/Src/coeappl.c ****     /* only for DC Mode important: subindex 6 contains the minimum delay time the slave
+ 496:../SSC/Src/coeappl.c ****        needs after receiving the SM2-event before the SYNC0(SYNC1) can be received without delays
+ 497:../SSC/Src/coeappl.c ****        will be calculated dynamically because it depends on the connected modules
+ 498:../SSC/Src/coeappl.c ****         (in this example we will make an online measurement in the ESC Interrupt Routine) */
+ 499:../SSC/Src/coeappl.c ****     sSyncManOutPar.u32CalcAndCopyTime = (PD_OUTPUT_CALC_AND_COPY_TIME);
+ 1965              	 .loc 1 499 0
+ 1966 002e 2B4B     	 ldr r3,.L7
+ 1967 0030 0022     	 movs r2,#0
+ 1968 0032 5A61     	 str r2,[r3,#20]
+ 500:../SSC/Src/coeappl.c **** 
+ 501:../SSC/Src/coeappl.c ****     /*subindex 8: trigger cycle time measurement*/
+ 502:../SSC/Src/coeappl.c ****     sSyncManOutPar.u16GetCycleTime = 0;
+ 1969              	 .loc 1 502 0
+ 1970 0034 294B     	 ldr r3,.L7
+ 1971 0036 0022     	 movs r2,#0
+ 1972 0038 9A83     	 strh r2,[r3,#28]
+ 503:../SSC/Src/coeappl.c **** 
+ 504:../SSC/Src/coeappl.c ****     /*subindex 9: time from start driving outputs until outputs are valid*/
+ 505:../SSC/Src/coeappl.c ****     sSyncManOutPar.u32DelayTime = (PD_OUTPUT_DELAY_TIME);
+ 1973              	 .loc 1 505 0
+ 1974 003a 284B     	 ldr r3,.L7
+ 1975 003c 0022     	 movs r2,#0
+ 1976 003e 1A62     	 str r2,[r3,#32]
+ 506:../SSC/Src/coeappl.c **** 
+ 507:../SSC/Src/coeappl.c ****     /*subindex 32: indicates if a synchronisation error has occurred*/
+ 508:../SSC/Src/coeappl.c ****     sSyncManOutPar.u8SyncError = 0;
+ 1977              	 .loc 1 508 0
+ 1978 0040 264B     	 ldr r3,.L7
+ 1979 0042 0022     	 movs r2,#0
+ 1980 0044 83F84020 	 strb r2,[r3,#64]
+ 509:../SSC/Src/coeappl.c **** 
+ 510:../SSC/Src/coeappl.c **** /*ECATCHANGE_START(V5.11) ECAT4*/
+ 511:../SSC/Src/coeappl.c ****     /* initialize the Sync Manager Input parameter object 0x1C33 */
+ 512:../SSC/Src/coeappl.c ****     sSyncManInPar.subindex0         = 32;
+ 1981              	 .loc 1 512 0
+ 1982 0048 254B     	 ldr r3,.L7+4
+ 1983 004a 2022     	 movs r2,#32
+ 1984 004c 1A80     	 strh r2,[r3]
+ 513:../SSC/Src/coeappl.c ****     /* default mode is ECAT Synchron Mode, if output size > 0 the inputs are updated with the SM2-e
+ 514:../SSC/Src/coeappl.c ****     sSyncManInPar.u16SyncType         = SYNCTYPE_FREERUN;
+ 1985              	 .loc 1 514 0
+ 1986 004e 244B     	 ldr r3,.L7+4
+ 1987 0050 0022     	 movs r2,#0
+ 1988 0052 5A80     	 strh r2,[r3,#2]
+ 515:../SSC/Src/coeappl.c **** 
+ 516:../SSC/Src/coeappl.c ****     /* subindex 2: same as 0x1C32:02 */
+ 517:../SSC/Src/coeappl.c ****     sSyncManInPar.u32CycleTime     = sSyncManOutPar.u32CycleTime;
+ 1989              	 .loc 1 517 0
+ 1990 0054 214B     	 ldr r3,.L7
+ 1991 0056 5B68     	 ldr r3,[r3,#4]
+ 1992 0058 214A     	 ldr r2,.L7+4
+ 1993 005a 5360     	 str r3,[r2,#4]
+ 518:../SSC/Src/coeappl.c ****     /* only for DC Mode important: subindex 3 contains the time shift between the
+ 519:../SSC/Src/coeappl.c ****        SYNC0 (SYNC1) signal and when the inputs are got to the hardware to allow the
+ 520:../SSC/Src/coeappl.c ****         master a very exactly calculation of delay times,
+ 521:../SSC/Src/coeappl.c ****        will be calculated dynamically because it depends on the connected modules
+ 522:../SSC/Src/coeappl.c ****         (in this example we will make an online measurement in the ESC Interrupt Routine) */
+ 523:../SSC/Src/coeappl.c ****     sSyncManInPar.u32ShiftTime     = 0;
+ 1994              	 .loc 1 523 0
+ 1995 005c 204B     	 ldr r3,.L7+4
+ 1996 005e 0022     	 movs r2,#0
+ 1997 0060 9A60     	 str r2,[r3,#8]
+ 524:../SSC/Src/coeappl.c ****     /* subindex 4: same as 0x1C32:04 */
+ 525:../SSC/Src/coeappl.c ****     sSyncManInPar.u16SyncTypesSupported    = sSyncManOutPar.u16SyncTypesSupported;
+ 1998              	 .loc 1 525 0
+ 1999 0062 1E4B     	 ldr r3,.L7
+ 2000 0064 9A89     	 ldrh r2,[r3,#12]
+ 2001 0066 1E4B     	 ldr r3,.L7+4
+ 2002 0068 9A81     	 strh r2,[r3,#12]
+ 526:../SSC/Src/coeappl.c **** 
+ 527:../SSC/Src/coeappl.c ****     /* subindex 5: same as 0x1C32:05 */
+ 528:../SSC/Src/coeappl.c ****     sSyncManInPar.u32MinCycleTime = MIN_PD_CYCLE_TIME;
+ 2003              	 .loc 1 528 0
+ 2004 006a 1D4B     	 ldr r3,.L7+4
+ 2005 006c 4BF66872 	 movw r2,#49000
+ 2006 0070 1A61     	 str r2,[r3,#16]
+ 529:../SSC/Src/coeappl.c ****     /* subindex 6: delay read inputs, calculation and copy to SM buffer*/
+ 530:../SSC/Src/coeappl.c ****     sSyncManInPar.u32CalcAndCopyTime = (PD_INPUT_CALC_AND_COPY_TIME);
+ 2007              	 .loc 1 530 0
+ 2008 0072 1B4B     	 ldr r3,.L7+4
+ 2009 0074 0022     	 movs r2,#0
+ 2010 0076 5A61     	 str r2,[r3,#20]
+ 531:../SSC/Src/coeappl.c ****     /*subindex 8: trigger cycle time measurement*/
+ 532:../SSC/Src/coeappl.c ****     sSyncManInPar.u16GetCycleTime = 0;
+ 2011              	 .loc 1 532 0
+ 2012 0078 194B     	 ldr r3,.L7+4
+ 2013 007a 0022     	 movs r2,#0
+ 2014 007c 9A83     	 strh r2,[r3,#28]
+ 533:../SSC/Src/coeappl.c ****     /*subindex 9: delay to prepare input latch*/
+ 534:../SSC/Src/coeappl.c ****     sSyncManInPar.u32DelayTime = (PD_INPUT_DELAY_TIME);
+ 2015              	 .loc 1 534 0
+ 2016 007e 184B     	 ldr r3,.L7+4
+ 2017 0080 0022     	 movs r2,#0
+ 2018 0082 1A62     	 str r2,[r3,#32]
+ 535:../SSC/Src/coeappl.c **** 
+ 536:../SSC/Src/coeappl.c ****     /*subindex 32: incremented if a synchronisation error has occurred*/
+ 537:../SSC/Src/coeappl.c ****     sSyncManInPar.u8SyncError = 0;
+ 2019              	 .loc 1 537 0
+ 2020 0084 164B     	 ldr r3,.L7+4
+ 2021 0086 0022     	 movs r2,#0
+ 2022 0088 83F84020 	 strb r2,[r3,#64]
+ 538:../SSC/Src/coeappl.c **** /*ECATCHANGE_END(V5.11) ECAT4*/
+ 539:../SSC/Src/coeappl.c **** 
+ 540:../SSC/Src/coeappl.c ****     /*Indicate no user specified Sync mode*/
+ 541:../SSC/Src/coeappl.c ****     bSyncSetByUser = FALSE;
+ 2023              	 .loc 1 541 0
+ 2024 008c 154B     	 ldr r3,.L7+8
+ 2025 008e 0022     	 movs r2,#0
+ 2026 0090 1A70     	 strb r2,[r3]
+ 2027              	.LBB2:
+ 542:../SSC/Src/coeappl.c **** 
+ 543:../SSC/Src/coeappl.c ****     {
+ 544:../SSC/Src/coeappl.c ****     UINT16 result = COE_ObjDictionaryInit();
+ 2028              	 .loc 1 544 0
+ 2029 0092 FFF7FEFF 	 bl COE_ObjDictionaryInit
+ 2030 0096 0346     	 mov r3,r0
+ 2031 0098 FB80     	 strh r3,[r7,#6]
+ 545:../SSC/Src/coeappl.c ****     if(result != 0)
+ 2032              	 .loc 1 545 0
+ 2033 009a FB88     	 ldrh r3,[r7,#6]
+ 2034 009c 002B     	 cmp r3,#0
+ 2035 009e 01D0     	 beq .L6
+ 546:../SSC/Src/coeappl.c ****     {
+ 547:../SSC/Src/coeappl.c ****         /*clear already linked objects*/
+ 548:../SSC/Src/coeappl.c ****         COE_ClearObjDictionary();
+ 2036              	 .loc 1 548 0
+ 2037 00a0 FFF7FEFF 	 bl COE_ClearObjDictionary
+ 2038              	.L6:
+ 2039              	.LBE2:
+ 549:../SSC/Src/coeappl.c ****     }
+ 550:../SSC/Src/coeappl.c ****     }
+ 551:../SSC/Src/coeappl.c **** 
+ 552:../SSC/Src/coeappl.c ****     u8PendingSdo = 0;
+ 2040              	 .loc 1 552 0
+ 2041 00a4 104B     	 ldr r3,.L7+12
+ 2042 00a6 0022     	 movs r2,#0
+ 2043 00a8 1A70     	 strb r2,[r3]
+ 553:../SSC/Src/coeappl.c ****     bStoreCompleteAccess = FALSE;
+ 2044              	 .loc 1 553 0
+ 2045 00aa 104B     	 ldr r3,.L7+16
+ 2046 00ac 0022     	 movs r2,#0
+ 2047 00ae 1A70     	 strb r2,[r3]
+ 554:../SSC/Src/coeappl.c ****     u16StoreIndex   =   0;
+ 2048              	 .loc 1 554 0
+ 2049 00b0 0F4B     	 ldr r3,.L7+20
+ 2050 00b2 0022     	 movs r2,#0
+ 2051 00b4 1A80     	 strh r2,[r3]
+ 555:../SSC/Src/coeappl.c ****     u8StoreSubindex = 0;
+ 2052              	 .loc 1 555 0
+ 2053 00b6 0F4B     	 ldr r3,.L7+24
+ 2054 00b8 0022     	 movs r2,#0
+ 2055 00ba 1A70     	 strb r2,[r3]
+ 556:../SSC/Src/coeappl.c ****     u32StoreDataSize = 0;
+ 2056              	 .loc 1 556 0
+ 2057 00bc 0E4B     	 ldr r3,.L7+28
+ 2058 00be 0022     	 movs r2,#0
+ 2059 00c0 1A60     	 str r2,[r3]
+ 557:../SSC/Src/coeappl.c ****     pStoreData = NULL;
+ 2060              	 .loc 1 557 0
+ 2061 00c2 0E4B     	 ldr r3,.L7+32
+ 2062 00c4 0022     	 movs r2,#0
+ 2063 00c6 1A60     	 str r2,[r3]
+ 558:../SSC/Src/coeappl.c ****     pSdoPendFunc    = NULL;
+ 2064              	 .loc 1 558 0
+ 2065 00c8 0D4B     	 ldr r3,.L7+36
+ 2066 00ca 0022     	 movs r2,#0
+ 2067 00cc 1A60     	 str r2,[r3]
+ 559:../SSC/Src/coeappl.c **** 
+ 560:../SSC/Src/coeappl.c ****     pSdoSegData = NULL;
+ 2068              	 .loc 1 560 0
+ 2069 00ce 0D4B     	 ldr r3,.L7+40
+ 2070 00d0 0022     	 movs r2,#0
+ 2071 00d2 1A60     	 str r2,[r3]
+ 561:../SSC/Src/coeappl.c **** }
+ 2072              	 .loc 1 561 0
+ 2073 00d4 0837     	 adds r7,r7,#8
+ 2074              	.LCFI7:
+ 2075              	 .cfi_def_cfa_offset 8
+ 2076 00d6 BD46     	 mov sp,r7
+ 2077              	.LCFI8:
+ 2078              	 .cfi_def_cfa_register 13
+ 2079              	 
+ 2080 00d8 80BD     	 pop {r7,pc}
+ 2081              	.L8:
+ 2082 00da 00BF     	 .align 2
+ 2083              	.L7:
+ 2084 00dc 00000000 	 .word sSyncManOutPar
+ 2085 00e0 00000000 	 .word sSyncManInPar
+ 2086 00e4 00000000 	 .word bSyncSetByUser
+ 2087 00e8 00000000 	 .word u8PendingSdo
+ 2088 00ec 00000000 	 .word bStoreCompleteAccess
+ 2089 00f0 00000000 	 .word u16StoreIndex
+ 2090 00f4 00000000 	 .word u8StoreSubindex
+ 2091 00f8 00000000 	 .word u32StoreDataSize
+ 2092 00fc 00000000 	 .word pStoreData
+ 2093 0100 00000000 	 .word pSdoPendFunc
+ 2094 0104 00000000 	 .word pSdoSegData
+ 2095              	 .cfi_endproc
+ 2096              	.LFE176:
+ 2098              	 .section .text.COE_AddObjectToDic,"ax",%progbits
+ 2099              	 .align 2
+ 2100              	 .global COE_AddObjectToDic
+ 2101              	 .thumb
+ 2102              	 .thumb_func
+ 2104              	COE_AddObjectToDic:
+ 2105              	.LFB177:
+ 562:../SSC/Src/coeappl.c **** 
+ 563:../SSC/Src/coeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 564:../SSC/Src/coeappl.c **** /**
+ 565:../SSC/Src/coeappl.c ****  \return    0               object successful added to object dictionary
+ 566:../SSC/Src/coeappl.c ****             ALSTATUSCODE_XX add object failed
+ 567:../SSC/Src/coeappl.c **** 
+ 568:../SSC/Src/coeappl.c ****  \brief    This function adds an object to the object dictionary
+ 569:../SSC/Src/coeappl.c ****  *////////////////////////////////////////////////////////////////////////////////////////
+ 570:../SSC/Src/coeappl.c **** UINT16 COE_AddObjectToDic(TOBJECT OBJMEM * pNewObjEntry)
+ 571:../SSC/Src/coeappl.c **** {
+ 2106              	 .loc 1 571 0
+ 2107              	 .cfi_startproc
+ 2108              	 
+ 2109              	 
+ 2110              	 
+ 2111 0000 80B4     	 push {r7}
+ 2112              	.LCFI9:
+ 2113              	 .cfi_def_cfa_offset 4
+ 2114              	 .cfi_offset 7,-4
+ 2115 0002 85B0     	 sub sp,sp,#20
+ 2116              	.LCFI10:
+ 2117              	 .cfi_def_cfa_offset 24
+ 2118 0004 00AF     	 add r7,sp,#0
+ 2119              	.LCFI11:
+ 2120              	 .cfi_def_cfa_register 7
+ 2121 0006 7860     	 str r0,[r7,#4]
+ 572:../SSC/Src/coeappl.c ****     if(pNewObjEntry != NULL)
+ 2122              	 .loc 1 572 0
+ 2123 0008 7B68     	 ldr r3,[r7,#4]
+ 2124 000a 002B     	 cmp r3,#0
+ 2125 000c 62D0     	 beq .L10
+ 573:../SSC/Src/coeappl.c ****     {
+ 574:../SSC/Src/coeappl.c ****         if(ObjDicList == NULL)
+ 2126              	 .loc 1 574 0
+ 2127 000e 354B     	 ldr r3,.L20
+ 2128 0010 1B68     	 ldr r3,[r3]
+ 2129 0012 002B     	 cmp r3,#0
+ 2130 0014 0CD1     	 bne .L11
+ 575:../SSC/Src/coeappl.c ****         {
+ 576:../SSC/Src/coeappl.c ****             /* Object dictionary is empty */
+ 577:../SSC/Src/coeappl.c ****             ObjDicList = pNewObjEntry;
+ 2131              	 .loc 1 577 0
+ 2132 0016 334A     	 ldr r2,.L20
+ 2133 0018 7B68     	 ldr r3,[r7,#4]
+ 2134 001a 1360     	 str r3,[r2]
+ 578:../SSC/Src/coeappl.c ****             ObjDicList->pNext = NULL;
+ 2135              	 .loc 1 578 0
+ 2136 001c 314B     	 ldr r3,.L20
+ 2137 001e 1B68     	 ldr r3,[r3]
+ 2138 0020 0022     	 movs r2,#0
+ 2139 0022 5A60     	 str r2,[r3,#4]
+ 579:../SSC/Src/coeappl.c ****             ObjDicList->pPrev = NULL;
+ 2140              	 .loc 1 579 0
+ 2141 0024 2F4B     	 ldr r3,.L20
+ 2142 0026 1B68     	 ldr r3,[r3]
+ 2143 0028 0022     	 movs r2,#0
+ 2144 002a 1A60     	 str r2,[r3]
+ 580:../SSC/Src/coeappl.c ****             return 0;
+ 2145              	 .loc 1 580 0
+ 2146 002c 0023     	 movs r3,#0
+ 2147 002e 52E0     	 b .L12
+ 2148              	.L11:
+ 581:../SSC/Src/coeappl.c ****         }
+ 582:../SSC/Src/coeappl.c ****         else if(ObjDicList->Index > pNewObjEntry->Index)
+ 2149              	 .loc 1 582 0
+ 2150 0030 2C4B     	 ldr r3,.L20
+ 2151 0032 1B68     	 ldr r3,[r3]
+ 2152 0034 1A89     	 ldrh r2,[r3,#8]
+ 2153 0036 7B68     	 ldr r3,[r7,#4]
+ 2154 0038 1B89     	 ldrh r3,[r3,#8]
+ 2155 003a 9A42     	 cmp r2,r3
+ 2156 003c 0FD9     	 bls .L13
+ 583:../SSC/Src/coeappl.c ****         {
+ 584:../SSC/Src/coeappl.c ****             /*insert new object dictionary head*/
+ 585:../SSC/Src/coeappl.c ****             pNewObjEntry->pPrev = NULL;
+ 2157              	 .loc 1 585 0
+ 2158 003e 7B68     	 ldr r3,[r7,#4]
+ 2159 0040 0022     	 movs r2,#0
+ 2160 0042 1A60     	 str r2,[r3]
+ 586:../SSC/Src/coeappl.c ****             pNewObjEntry->pNext = ObjDicList;
+ 2161              	 .loc 1 586 0
+ 2162 0044 274B     	 ldr r3,.L20
+ 2163 0046 1A68     	 ldr r2,[r3]
+ 2164 0048 7B68     	 ldr r3,[r7,#4]
+ 2165 004a 5A60     	 str r2,[r3,#4]
+ 587:../SSC/Src/coeappl.c ****             ObjDicList->pPrev = pNewObjEntry;
+ 2166              	 .loc 1 587 0
+ 2167 004c 254B     	 ldr r3,.L20
+ 2168 004e 1B68     	 ldr r3,[r3]
+ 2169 0050 7A68     	 ldr r2,[r7,#4]
+ 2170 0052 1A60     	 str r2,[r3]
+ 588:../SSC/Src/coeappl.c ****             ObjDicList = pNewObjEntry;
+ 2171              	 .loc 1 588 0
+ 2172 0054 234A     	 ldr r2,.L20
+ 2173 0056 7B68     	 ldr r3,[r7,#4]
+ 2174 0058 1360     	 str r3,[r2]
+ 589:../SSC/Src/coeappl.c ****             return 0;
+ 2175              	 .loc 1 589 0
+ 2176 005a 0023     	 movs r3,#0
+ 2177 005c 3BE0     	 b .L12
+ 2178              	.L13:
+ 2179              	.LBB3:
+ 590:../SSC/Src/coeappl.c ****         }
+ 591:../SSC/Src/coeappl.c ****         else
+ 592:../SSC/Src/coeappl.c ****         {
+ 593:../SSC/Src/coeappl.c ****             TOBJECT    OBJMEM * pDicEntry = ObjDicList;
+ 2180              	 .loc 1 593 0
+ 2181 005e 214B     	 ldr r3,.L20
+ 2182 0060 1B68     	 ldr r3,[r3]
+ 2183 0062 FB60     	 str r3,[r7,#12]
+ 594:../SSC/Src/coeappl.c ****             while(pDicEntry != NULL)
+ 2184              	 .loc 1 594 0
+ 2185 0064 33E0     	 b .L14
+ 2186              	.L19:
+ 595:../SSC/Src/coeappl.c ****             {
+ 596:../SSC/Src/coeappl.c ****                 if(pDicEntry->Index == pNewObjEntry->Index)
+ 2187              	 .loc 1 596 0
+ 2188 0066 FB68     	 ldr r3,[r7,#12]
+ 2189 0068 1A89     	 ldrh r2,[r3,#8]
+ 2190 006a 7B68     	 ldr r3,[r7,#4]
+ 2191 006c 1B89     	 ldrh r3,[r3,#8]
+ 2192 006e 9A42     	 cmp r2,r3
+ 2193 0070 01D1     	 bne .L15
+ 597:../SSC/Src/coeappl.c ****                 {
+ 598:../SSC/Src/coeappl.c ****                     /*object already exists in object dictionary*/
+ 599:../SSC/Src/coeappl.c ****                     return ALSTATUSCODE_UNSPECIFIEDERROR;
+ 2194              	 .loc 1 599 0
+ 2195 0072 0123     	 movs r3,#1
+ 2196 0074 2FE0     	 b .L12
+ 2197              	.L15:
+ 600:../SSC/Src/coeappl.c ****                 }
+ 601:../SSC/Src/coeappl.c ****                 else if(pDicEntry->Index > pNewObjEntry->Index)
+ 2198              	 .loc 1 601 0
+ 2199 0076 FB68     	 ldr r3,[r7,#12]
+ 2200 0078 1A89     	 ldrh r2,[r3,#8]
+ 2201 007a 7B68     	 ldr r3,[r7,#4]
+ 2202 007c 1B89     	 ldrh r3,[r3,#8]
+ 2203 007e 9A42     	 cmp r2,r3
+ 2204 0080 13D9     	 bls .L16
+ 602:../SSC/Src/coeappl.c ****                 {
+ 603:../SSC/Src/coeappl.c ****                     pNewObjEntry->pPrev = pDicEntry->pPrev;
+ 2205              	 .loc 1 603 0
+ 2206 0082 FB68     	 ldr r3,[r7,#12]
+ 2207 0084 1A68     	 ldr r2,[r3]
+ 2208 0086 7B68     	 ldr r3,[r7,#4]
+ 2209 0088 1A60     	 str r2,[r3]
+ 604:../SSC/Src/coeappl.c ****                     pNewObjEntry->pNext = pDicEntry;
+ 2210              	 .loc 1 604 0
+ 2211 008a 7B68     	 ldr r3,[r7,#4]
+ 2212 008c FA68     	 ldr r2,[r7,#12]
+ 2213 008e 5A60     	 str r2,[r3,#4]
+ 605:../SSC/Src/coeappl.c **** 
+ 606:../SSC/Src/coeappl.c ****                     if(pDicEntry->pPrev != NULL)
+ 2214              	 .loc 1 606 0
+ 2215 0090 FB68     	 ldr r3,[r7,#12]
+ 2216 0092 1B68     	 ldr r3,[r3]
+ 2217 0094 002B     	 cmp r3,#0
+ 2218 0096 03D0     	 beq .L17
+ 607:../SSC/Src/coeappl.c ****                         pDicEntry->pPrev->pNext = pNewObjEntry;
+ 2219              	 .loc 1 607 0
+ 2220 0098 FB68     	 ldr r3,[r7,#12]
+ 2221 009a 1B68     	 ldr r3,[r3]
+ 2222 009c 7A68     	 ldr r2,[r7,#4]
+ 2223 009e 5A60     	 str r2,[r3,#4]
+ 2224              	.L17:
+ 608:../SSC/Src/coeappl.c **** 
+ 609:../SSC/Src/coeappl.c ****                     pDicEntry->pPrev = pNewObjEntry;
+ 2225              	 .loc 1 609 0
+ 2226 00a0 FB68     	 ldr r3,[r7,#12]
+ 2227 00a2 7A68     	 ldr r2,[r7,#4]
+ 2228 00a4 1A60     	 str r2,[r3]
+ 610:../SSC/Src/coeappl.c **** 
+ 611:../SSC/Src/coeappl.c ****                     return 0;
+ 2229              	 .loc 1 611 0
+ 2230 00a6 0023     	 movs r3,#0
+ 2231 00a8 15E0     	 b .L12
+ 2232              	.L16:
+ 612:../SSC/Src/coeappl.c ****                 }
+ 613:../SSC/Src/coeappl.c ****                 else if(pDicEntry->pNext == NULL)
+ 2233              	 .loc 1 613 0
+ 2234 00aa FB68     	 ldr r3,[r7,#12]
+ 2235 00ac 5B68     	 ldr r3,[r3,#4]
+ 2236 00ae 002B     	 cmp r3,#0
+ 2237 00b0 0AD1     	 bne .L18
+ 614:../SSC/Src/coeappl.c ****                 {
+ 615:../SSC/Src/coeappl.c ****                     /*Last entry reached => add object to list tail*/
+ 616:../SSC/Src/coeappl.c ****                     pDicEntry->pNext = pNewObjEntry;
+ 2238              	 .loc 1 616 0
+ 2239 00b2 FB68     	 ldr r3,[r7,#12]
+ 2240 00b4 7A68     	 ldr r2,[r7,#4]
+ 2241 00b6 5A60     	 str r2,[r3,#4]
+ 617:../SSC/Src/coeappl.c ****                     pNewObjEntry->pPrev = pDicEntry;
+ 2242              	 .loc 1 617 0
+ 2243 00b8 7B68     	 ldr r3,[r7,#4]
+ 2244 00ba FA68     	 ldr r2,[r7,#12]
+ 2245 00bc 1A60     	 str r2,[r3]
+ 618:../SSC/Src/coeappl.c ****                     pNewObjEntry->pNext = NULL;
+ 2246              	 .loc 1 618 0
+ 2247 00be 7B68     	 ldr r3,[r7,#4]
+ 2248 00c0 0022     	 movs r2,#0
+ 2249 00c2 5A60     	 str r2,[r3,#4]
+ 619:../SSC/Src/coeappl.c ****                     return 0;
+ 2250              	 .loc 1 619 0
+ 2251 00c4 0023     	 movs r3,#0
+ 2252 00c6 06E0     	 b .L12
+ 2253              	.L18:
+ 620:../SSC/Src/coeappl.c ****                 }
+ 621:../SSC/Src/coeappl.c ****                 else
+ 622:../SSC/Src/coeappl.c ****                 {
+ 623:../SSC/Src/coeappl.c ****                     /*The new object index is smaller than the current index. Get next object handl
+ 624:../SSC/Src/coeappl.c ****                     pDicEntry = pDicEntry->pNext;
+ 2254              	 .loc 1 624 0
+ 2255 00c8 FB68     	 ldr r3,[r7,#12]
+ 2256 00ca 5B68     	 ldr r3,[r3,#4]
+ 2257 00cc FB60     	 str r3,[r7,#12]
+ 2258              	.L14:
+ 594:../SSC/Src/coeappl.c ****             {
+ 2259              	 .loc 1 594 0
+ 2260 00ce FB68     	 ldr r3,[r7,#12]
+ 2261 00d0 002B     	 cmp r3,#0
+ 2262 00d2 C8D1     	 bne .L19
+ 2263              	.L10:
+ 2264              	.LBE3:
+ 625:../SSC/Src/coeappl.c ****                 }
+ 626:../SSC/Src/coeappl.c ****             }
+ 627:../SSC/Src/coeappl.c ****         }
+ 628:../SSC/Src/coeappl.c ****     }
+ 629:../SSC/Src/coeappl.c ****     return ALSTATUSCODE_UNSPECIFIEDERROR;
+ 2265              	 .loc 1 629 0
+ 2266 00d4 0123     	 movs r3,#1
+ 2267              	.L12:
+ 630:../SSC/Src/coeappl.c **** }
+ 2268              	 .loc 1 630 0
+ 2269 00d6 1846     	 mov r0,r3
+ 2270 00d8 1437     	 adds r7,r7,#20
+ 2271              	.LCFI12:
+ 2272              	 .cfi_def_cfa_offset 4
+ 2273 00da BD46     	 mov sp,r7
+ 2274              	.LCFI13:
+ 2275              	 .cfi_def_cfa_register 13
+ 2276              	 
+ 2277 00dc 5DF8047B 	 ldr r7,[sp],#4
+ 2278              	.LCFI14:
+ 2279              	 .cfi_restore 7
+ 2280              	 .cfi_def_cfa_offset 0
+ 2281 00e0 7047     	 bx lr
+ 2282              	.L21:
+ 2283 00e2 00BF     	 .align 2
+ 2284              	.L20:
+ 2285 00e4 00000000 	 .word ObjDicList
+ 2286              	 .cfi_endproc
+ 2287              	.LFE177:
+ 2289              	 .section .text.COE_RemoveDicEntry,"ax",%progbits
+ 2290              	 .align 2
+ 2291              	 .global COE_RemoveDicEntry
+ 2292              	 .thumb
+ 2293              	 .thumb_func
+ 2295              	COE_RemoveDicEntry:
+ 2296              	.LFB178:
+ 631:../SSC/Src/coeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 632:../SSC/Src/coeappl.c **** /**
+ 633:../SSC/Src/coeappl.c **** 
+ 634:../SSC/Src/coeappl.c ****  \brief    This function removes an object to the object dictionary
+ 635:../SSC/Src/coeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 636:../SSC/Src/coeappl.c **** void COE_RemoveDicEntry(UINT16 index)
+ 637:../SSC/Src/coeappl.c **** {
+ 2297              	 .loc 1 637 0
+ 2298              	 .cfi_startproc
+ 2299              	 
+ 2300              	 
+ 2301              	 
+ 2302 0000 80B4     	 push {r7}
+ 2303              	.LCFI15:
+ 2304              	 .cfi_def_cfa_offset 4
+ 2305              	 .cfi_offset 7,-4
+ 2306 0002 87B0     	 sub sp,sp,#28
+ 2307              	.LCFI16:
+ 2308              	 .cfi_def_cfa_offset 32
+ 2309 0004 00AF     	 add r7,sp,#0
+ 2310              	.LCFI17:
+ 2311              	 .cfi_def_cfa_register 7
+ 2312 0006 0346     	 mov r3,r0
+ 2313 0008 FB80     	 strh r3,[r7,#6]
+ 638:../SSC/Src/coeappl.c ****     TOBJECT    OBJMEM * pDicEntry = ObjDicList;
+ 2314              	 .loc 1 638 0
+ 2315 000a 1C4B     	 ldr r3,.L30
+ 2316 000c 1B68     	 ldr r3,[r3]
+ 2317 000e 7B61     	 str r3,[r7,#20]
+ 639:../SSC/Src/coeappl.c **** 
+ 640:../SSC/Src/coeappl.c ****     while(pDicEntry != NULL)
+ 2318              	 .loc 1 640 0
+ 2319 0010 2BE0     	 b .L23
+ 2320              	.L29:
+ 641:../SSC/Src/coeappl.c ****     {
+ 642:../SSC/Src/coeappl.c ****         if(pDicEntry->Index == index)
+ 2321              	 .loc 1 642 0
+ 2322 0012 7B69     	 ldr r3,[r7,#20]
+ 2323 0014 1B89     	 ldrh r3,[r3,#8]
+ 2324 0016 FA88     	 ldrh r2,[r7,#6]
+ 2325 0018 9A42     	 cmp r2,r3
+ 2326 001a 23D1     	 bne .L24
+ 2327              	.LBB4:
+ 643:../SSC/Src/coeappl.c ****         {
+ 644:../SSC/Src/coeappl.c ****             TOBJECT OBJMEM *pPrevEntry = pDicEntry->pPrev;
+ 2328              	 .loc 1 644 0
+ 2329 001c 7B69     	 ldr r3,[r7,#20]
+ 2330 001e 1B68     	 ldr r3,[r3]
+ 2331 0020 3B61     	 str r3,[r7,#16]
+ 645:../SSC/Src/coeappl.c ****             TOBJECT OBJMEM *pNextEntry = pDicEntry->pNext;
+ 2332              	 .loc 1 645 0
+ 2333 0022 7B69     	 ldr r3,[r7,#20]
+ 2334 0024 5B68     	 ldr r3,[r3,#4]
+ 2335 0026 FB60     	 str r3,[r7,#12]
+ 646:../SSC/Src/coeappl.c **** 
+ 647:../SSC/Src/coeappl.c ****             if(pPrevEntry != NULL)
+ 2336              	 .loc 1 647 0
+ 2337 0028 3B69     	 ldr r3,[r7,#16]
+ 2338 002a 002B     	 cmp r3,#0
+ 2339 002c 02D0     	 beq .L25
+ 648:../SSC/Src/coeappl.c ****                 pPrevEntry->pNext = pNextEntry;
+ 2340              	 .loc 1 648 0
+ 2341 002e 3B69     	 ldr r3,[r7,#16]
+ 2342 0030 FA68     	 ldr r2,[r7,#12]
+ 2343 0032 5A60     	 str r2,[r3,#4]
+ 2344              	.L25:
+ 649:../SSC/Src/coeappl.c **** 
+ 650:../SSC/Src/coeappl.c ****             if(pNextEntry != NULL)
+ 2345              	 .loc 1 650 0
+ 2346 0034 FB68     	 ldr r3,[r7,#12]
+ 2347 0036 002B     	 cmp r3,#0
+ 2348 0038 02D0     	 beq .L26
+ 651:../SSC/Src/coeappl.c ****                 pNextEntry->pPrev = pPrevEntry;
+ 2349              	 .loc 1 651 0
+ 2350 003a FB68     	 ldr r3,[r7,#12]
+ 2351 003c 3A69     	 ldr r2,[r7,#16]
+ 2352 003e 1A60     	 str r2,[r3]
+ 2353              	.L26:
+ 652:../SSC/Src/coeappl.c **** 
+ 653:../SSC/Src/coeappl.c ****             pDicEntry->pPrev = NULL;
+ 2354              	 .loc 1 653 0
+ 2355 0040 7B69     	 ldr r3,[r7,#20]
+ 2356 0042 0022     	 movs r2,#0
+ 2357 0044 1A60     	 str r2,[r3]
+ 654:../SSC/Src/coeappl.c ****             pDicEntry->pNext = NULL;
+ 2358              	 .loc 1 654 0
+ 2359 0046 7B69     	 ldr r3,[r7,#20]
+ 2360 0048 0022     	 movs r2,#0
+ 2361 004a 5A60     	 str r2,[r3,#4]
+ 655:../SSC/Src/coeappl.c ****             /*Update Object dictionary pointer if list head was removed*/
+ 656:../SSC/Src/coeappl.c ****             if(pDicEntry->Index == ObjDicList->Index)
+ 2362              	 .loc 1 656 0
+ 2363 004c 7B69     	 ldr r3,[r7,#20]
+ 2364 004e 1A89     	 ldrh r2,[r3,#8]
+ 2365 0050 0A4B     	 ldr r3,.L30
+ 2366 0052 1B68     	 ldr r3,[r3]
+ 2367 0054 1B89     	 ldrh r3,[r3,#8]
+ 2368 0056 9A42     	 cmp r2,r3
+ 2369 0058 03D1     	 bne .L27
+ 657:../SSC/Src/coeappl.c ****             {
+ 658:../SSC/Src/coeappl.c ****                 ObjDicList = pNextEntry;
+ 2370              	 .loc 1 658 0
+ 2371 005a 084A     	 ldr r2,.L30
+ 2372 005c FB68     	 ldr r3,[r7,#12]
+ 2373 005e 1360     	 str r3,[r2]
+ 659:../SSC/Src/coeappl.c ****             }
+ 660:../SSC/Src/coeappl.c ****             return;
+ 2374              	 .loc 1 660 0
+ 2375 0060 06E0     	 b .L22
+ 2376              	.L27:
+ 2377 0062 05E0     	 b .L22
+ 2378              	.L24:
+ 2379              	.LBE4:
+ 661:../SSC/Src/coeappl.c ****         }
+ 662:../SSC/Src/coeappl.c **** 
+ 663:../SSC/Src/coeappl.c ****         pDicEntry = pDicEntry->pNext;
+ 2380              	 .loc 1 663 0
+ 2381 0064 7B69     	 ldr r3,[r7,#20]
+ 2382 0066 5B68     	 ldr r3,[r3,#4]
+ 2383 0068 7B61     	 str r3,[r7,#20]
+ 2384              	.L23:
+ 640:../SSC/Src/coeappl.c ****     {
+ 2385              	 .loc 1 640 0
+ 2386 006a 7B69     	 ldr r3,[r7,#20]
+ 2387 006c 002B     	 cmp r3,#0
+ 2388 006e D0D1     	 bne .L29
+ 2389              	.L22:
+ 664:../SSC/Src/coeappl.c ****     }
+ 665:../SSC/Src/coeappl.c **** }
+ 2390              	 .loc 1 665 0
+ 2391 0070 1C37     	 adds r7,r7,#28
+ 2392              	.LCFI18:
+ 2393              	 .cfi_def_cfa_offset 4
+ 2394 0072 BD46     	 mov sp,r7
+ 2395              	.LCFI19:
+ 2396              	 .cfi_def_cfa_register 13
+ 2397              	 
+ 2398 0074 5DF8047B 	 ldr r7,[sp],#4
+ 2399              	.LCFI20:
+ 2400              	 .cfi_restore 7
+ 2401              	 .cfi_def_cfa_offset 0
+ 2402 0078 7047     	 bx lr
+ 2403              	.L31:
+ 2404 007a 00BF     	 .align 2
+ 2405              	.L30:
+ 2406 007c 00000000 	 .word ObjDicList
+ 2407              	 .cfi_endproc
+ 2408              	.LFE178:
+ 2410              	 .section .text.COE_ClearObjDictionary,"ax",%progbits
+ 2411              	 .align 2
+ 2412              	 .global COE_ClearObjDictionary
+ 2413              	 .thumb
+ 2414              	 .thumb_func
+ 2416              	COE_ClearObjDictionary:
+ 2417              	.LFB179:
+ 666:../SSC/Src/coeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 667:../SSC/Src/coeappl.c **** /**
+ 668:../SSC/Src/coeappl.c **** 
+ 669:../SSC/Src/coeappl.c ****  \brief    This function clear the object dictionary
+ 670:../SSC/Src/coeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 671:../SSC/Src/coeappl.c **** void COE_ClearObjDictionary(void)
+ 672:../SSC/Src/coeappl.c **** {
+ 2418              	 .loc 1 672 0
+ 2419              	 .cfi_startproc
+ 2420              	 
+ 2421              	 
+ 2422 0000 80B5     	 push {r7,lr}
+ 2423              	.LCFI21:
+ 2424              	 .cfi_def_cfa_offset 8
+ 2425              	 .cfi_offset 7,-8
+ 2426              	 .cfi_offset 14,-4
+ 2427 0002 82B0     	 sub sp,sp,#8
+ 2428              	.LCFI22:
+ 2429              	 .cfi_def_cfa_offset 16
+ 2430 0004 00AF     	 add r7,sp,#0
+ 2431              	.LCFI23:
+ 2432              	 .cfi_def_cfa_register 7
+ 673:../SSC/Src/coeappl.c ****     TOBJECT OBJMEM * pObjEntry = (TOBJECT OBJMEM *) ObjDicList;
+ 2433              	 .loc 1 673 0
+ 2434 0006 0C4B     	 ldr r3,.L35
+ 2435 0008 1B68     	 ldr r3,[r3]
+ 2436 000a 7B60     	 str r3,[r7,#4]
+ 674:../SSC/Src/coeappl.c ****     UINT16 Index = 0;
+ 2437              	 .loc 1 674 0
+ 2438 000c 0023     	 movs r3,#0
+ 2439 000e 7B80     	 strh r3,[r7,#2]
+ 675:../SSC/Src/coeappl.c **** 
+ 676:../SSC/Src/coeappl.c ****     while(pObjEntry != NULL)
+ 2440              	 .loc 1 676 0
+ 2441 0010 09E0     	 b .L33
+ 2442              	.L34:
+ 677:../SSC/Src/coeappl.c ****     {
+ 678:../SSC/Src/coeappl.c ****         Index = pObjEntry->Index;
+ 2443              	 .loc 1 678 0
+ 2444 0012 7B68     	 ldr r3,[r7,#4]
+ 2445 0014 1B89     	 ldrh r3,[r3,#8]
+ 2446 0016 7B80     	 strh r3,[r7,#2]
+ 679:../SSC/Src/coeappl.c ****         pObjEntry = pObjEntry->pNext;
+ 2447              	 .loc 1 679 0
+ 2448 0018 7B68     	 ldr r3,[r7,#4]
+ 2449 001a 5B68     	 ldr r3,[r3,#4]
+ 2450 001c 7B60     	 str r3,[r7,#4]
+ 680:../SSC/Src/coeappl.c **** 
+ 681:../SSC/Src/coeappl.c ****         COE_RemoveDicEntry(Index);
+ 2451              	 .loc 1 681 0
+ 2452 001e 7B88     	 ldrh r3,[r7,#2]
+ 2453 0020 1846     	 mov r0,r3
+ 2454 0022 FFF7FEFF 	 bl COE_RemoveDicEntry
+ 2455              	.L33:
+ 676:../SSC/Src/coeappl.c ****     {
+ 2456              	 .loc 1 676 0
+ 2457 0026 7B68     	 ldr r3,[r7,#4]
+ 2458 0028 002B     	 cmp r3,#0
+ 2459 002a F2D1     	 bne .L34
+ 682:../SSC/Src/coeappl.c ****     }
+ 683:../SSC/Src/coeappl.c ****     ObjDicList = NULL;
+ 2460              	 .loc 1 683 0
+ 2461 002c 024B     	 ldr r3,.L35
+ 2462 002e 0022     	 movs r2,#0
+ 2463 0030 1A60     	 str r2,[r3]
+ 684:../SSC/Src/coeappl.c **** }
+ 2464              	 .loc 1 684 0
+ 2465 0032 0837     	 adds r7,r7,#8
+ 2466              	.LCFI24:
+ 2467              	 .cfi_def_cfa_offset 8
+ 2468 0034 BD46     	 mov sp,r7
+ 2469              	.LCFI25:
+ 2470              	 .cfi_def_cfa_register 13
+ 2471              	 
+ 2472 0036 80BD     	 pop {r7,pc}
+ 2473              	.L36:
+ 2474              	 .align 2
+ 2475              	.L35:
+ 2476 0038 00000000 	 .word ObjDicList
+ 2477              	 .cfi_endproc
+ 2478              	.LFE179:
+ 2480              	 .section .text.AddObjectsToObjDictionary,"ax",%progbits
+ 2481              	 .align 2
+ 2482              	 .global AddObjectsToObjDictionary
+ 2483              	 .thumb
+ 2484              	 .thumb_func
+ 2486              	AddObjectsToObjDictionary:
+ 2487              	.LFB180:
+ 685:../SSC/Src/coeappl.c **** 
+ 686:../SSC/Src/coeappl.c **** 
+ 687:../SSC/Src/coeappl.c **** UINT16 AddObjectsToObjDictionary(TOBJECT OBJMEM * pObjEntry)
+ 688:../SSC/Src/coeappl.c **** {
+ 2488              	 .loc 1 688 0
+ 2489              	 .cfi_startproc
+ 2490              	 
+ 2491              	 
+ 2492 0000 80B5     	 push {r7,lr}
+ 2493              	.LCFI26:
+ 2494              	 .cfi_def_cfa_offset 8
+ 2495              	 .cfi_offset 7,-8
+ 2496              	 .cfi_offset 14,-4
+ 2497 0002 84B0     	 sub sp,sp,#16
+ 2498              	.LCFI27:
+ 2499              	 .cfi_def_cfa_offset 24
+ 2500 0004 00AF     	 add r7,sp,#0
+ 2501              	.LCFI28:
+ 2502              	 .cfi_def_cfa_register 7
+ 2503 0006 7860     	 str r0,[r7,#4]
+ 689:../SSC/Src/coeappl.c ****     UINT16 result = 0;
+ 2504              	 .loc 1 689 0
+ 2505 0008 0023     	 movs r3,#0
+ 2506 000a FB81     	 strh r3,[r7,#14]
+ 690:../SSC/Src/coeappl.c ****     TOBJECT OBJMEM * pEntry = (TOBJECT OBJMEM *)pObjEntry;
+ 2507              	 .loc 1 690 0
+ 2508 000c 7B68     	 ldr r3,[r7,#4]
+ 2509 000e BB60     	 str r3,[r7,#8]
+ 691:../SSC/Src/coeappl.c **** 
+ 692:../SSC/Src/coeappl.c ****     while(pEntry->Index != 0xFFFF)
+ 2510              	 .loc 1 692 0
+ 2511 0010 0CE0     	 b .L38
+ 2512              	.L41:
+ 693:../SSC/Src/coeappl.c ****     {
+ 694:../SSC/Src/coeappl.c ****         result = COE_AddObjectToDic(pEntry);
+ 2513              	 .loc 1 694 0
+ 2514 0012 B868     	 ldr r0,[r7,#8]
+ 2515 0014 FFF7FEFF 	 bl COE_AddObjectToDic
+ 2516 0018 0346     	 mov r3,r0
+ 2517 001a FB81     	 strh r3,[r7,#14]
+ 695:../SSC/Src/coeappl.c **** 
+ 696:../SSC/Src/coeappl.c ****         if(result != 0)
+ 2518              	 .loc 1 696 0
+ 2519 001c FB89     	 ldrh r3,[r7,#14]
+ 2520 001e 002B     	 cmp r3,#0
+ 2521 0020 01D0     	 beq .L39
+ 697:../SSC/Src/coeappl.c ****             return result;
+ 2522              	 .loc 1 697 0
+ 2523 0022 FB89     	 ldrh r3,[r7,#14]
+ 2524 0024 09E0     	 b .L40
+ 2525              	.L39:
+ 698:../SSC/Src/coeappl.c **** 
+ 699:../SSC/Src/coeappl.c ****         pEntry++;
+ 2526              	 .loc 1 699 0
+ 2527 0026 BB68     	 ldr r3,[r7,#8]
+ 2528 0028 2833     	 adds r3,r3,#40
+ 2529 002a BB60     	 str r3,[r7,#8]
+ 2530              	.L38:
+ 692:../SSC/Src/coeappl.c ****     {
+ 2531              	 .loc 1 692 0
+ 2532 002c BB68     	 ldr r3,[r7,#8]
+ 2533 002e 1B89     	 ldrh r3,[r3,#8]
+ 2534 0030 4FF6FF72 	 movw r2,#65535
+ 2535 0034 9342     	 cmp r3,r2
+ 2536 0036 ECD1     	 bne .L41
+ 700:../SSC/Src/coeappl.c ****     }
+ 701:../SSC/Src/coeappl.c **** 
+ 702:../SSC/Src/coeappl.c ****     return result;
+ 2537              	 .loc 1 702 0
+ 2538 0038 FB89     	 ldrh r3,[r7,#14]
+ 2539              	.L40:
+ 703:../SSC/Src/coeappl.c **** 
+ 704:../SSC/Src/coeappl.c **** }
+ 2540              	 .loc 1 704 0
+ 2541 003a 1846     	 mov r0,r3
+ 2542 003c 1037     	 adds r7,r7,#16
+ 2543              	.LCFI29:
+ 2544              	 .cfi_def_cfa_offset 8
+ 2545 003e BD46     	 mov sp,r7
+ 2546              	.LCFI30:
+ 2547              	 .cfi_def_cfa_register 13
+ 2548              	 
+ 2549 0040 80BD     	 pop {r7,pc}
+ 2550              	 .cfi_endproc
+ 2551              	.LFE180:
+ 2553 0042 00BF     	 .section .text.COE_ObjDictionaryInit,"ax",%progbits
+ 2554              	 .align 2
+ 2555              	 .global COE_ObjDictionaryInit
+ 2556              	 .thumb
+ 2557              	 .thumb_func
+ 2559              	COE_ObjDictionaryInit:
+ 2560              	.LFB181:
+ 705:../SSC/Src/coeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 706:../SSC/Src/coeappl.c **** /**
+ 707:../SSC/Src/coeappl.c ****  \return    0               object dictionary created successful
+ 708:../SSC/Src/coeappl.c ****             ALSTATUSCODE_XX create object dictionary failed
+ 709:../SSC/Src/coeappl.c **** 
+ 710:../SSC/Src/coeappl.c ****  \brief    This function initialize the object dictionary
+ 711:../SSC/Src/coeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 712:../SSC/Src/coeappl.c **** UINT16 COE_ObjDictionaryInit(void)
+ 713:../SSC/Src/coeappl.c **** {
+ 2561              	 .loc 1 713 0
+ 2562              	 .cfi_startproc
+ 2563              	 
+ 2564              	 
+ 2565 0000 80B5     	 push {r7,lr}
+ 2566              	.LCFI31:
+ 2567              	 .cfi_def_cfa_offset 8
+ 2568              	 .cfi_offset 7,-8
+ 2569              	 .cfi_offset 14,-4
+ 2570 0002 82B0     	 sub sp,sp,#8
+ 2571              	.LCFI32:
+ 2572              	 .cfi_def_cfa_offset 16
+ 2573 0004 00AF     	 add r7,sp,#0
+ 2574              	.LCFI33:
+ 2575              	 .cfi_def_cfa_register 7
+ 714:../SSC/Src/coeappl.c ****     UINT16 result = 0;
+ 2576              	 .loc 1 714 0
+ 2577 0006 0023     	 movs r3,#0
+ 2578 0008 FB80     	 strh r3,[r7,#6]
+ 715:../SSC/Src/coeappl.c **** 
+ 716:../SSC/Src/coeappl.c ****     /*Reset object dictionary pointer*/
+ 717:../SSC/Src/coeappl.c ****     ObjDicList = NULL;
+ 2579              	 .loc 1 717 0
+ 2580 000a 0B4B     	 ldr r3,.L45
+ 2581 000c 0022     	 movs r2,#0
+ 2582 000e 1A60     	 str r2,[r3]
+ 718:../SSC/Src/coeappl.c **** 
+ 719:../SSC/Src/coeappl.c ****     result = AddObjectsToObjDictionary((TOBJECT OBJMEM *) GenObjDic);
+ 2583              	 .loc 1 719 0
+ 2584 0010 0A48     	 ldr r0,.L45+4
+ 2585 0012 FFF7FEFF 	 bl AddObjectsToObjDictionary
+ 2586 0016 0346     	 mov r3,r0
+ 2587 0018 FB80     	 strh r3,[r7,#6]
+ 720:../SSC/Src/coeappl.c **** 
+ 721:../SSC/Src/coeappl.c ****     if(result != 0)
+ 2588              	 .loc 1 721 0
+ 2589 001a FB88     	 ldrh r3,[r7,#6]
+ 2590 001c 002B     	 cmp r3,#0
+ 2591 001e 01D0     	 beq .L43
+ 722:../SSC/Src/coeappl.c ****         return result;
+ 2592              	 .loc 1 722 0
+ 2593 0020 FB88     	 ldrh r3,[r7,#6]
+ 2594 0022 05E0     	 b .L44
+ 2595              	.L43:
+ 723:../SSC/Src/coeappl.c ****     if(ApplicationObjDic != NULL)
+ 724:../SSC/Src/coeappl.c ****     {
+ 725:../SSC/Src/coeappl.c ****         result = AddObjectsToObjDictionary((TOBJECT OBJMEM *) ApplicationObjDic);
+ 2596              	 .loc 1 725 0
+ 2597 0024 0648     	 ldr r0,.L45+8
+ 2598 0026 FFF7FEFF 	 bl AddObjectsToObjDictionary
+ 2599 002a 0346     	 mov r3,r0
+ 2600 002c FB80     	 strh r3,[r7,#6]
+ 726:../SSC/Src/coeappl.c ****     }
+ 727:../SSC/Src/coeappl.c **** 
+ 728:../SSC/Src/coeappl.c ****     return result;
+ 2601              	 .loc 1 728 0
+ 2602 002e FB88     	 ldrh r3,[r7,#6]
+ 2603              	.L44:
+ 729:../SSC/Src/coeappl.c **** }
+ 2604              	 .loc 1 729 0
+ 2605 0030 1846     	 mov r0,r3
+ 2606 0032 0837     	 adds r7,r7,#8
+ 2607              	.LCFI34:
+ 2608              	 .cfi_def_cfa_offset 8
+ 2609 0034 BD46     	 mov sp,r7
+ 2610              	.LCFI35:
+ 2611              	 .cfi_def_cfa_register 13
+ 2612              	 
+ 2613 0036 80BD     	 pop {r7,pc}
+ 2614              	.L46:
+ 2615              	 .align 2
+ 2616              	.L45:
+ 2617 0038 00000000 	 .word ObjDicList
+ 2618 003c 00000000 	 .word GenObjDic
+ 2619 0040 00000000 	 .word ApplicationObjDic
+ 2620              	 .cfi_endproc
+ 2621              	.LFE181:
+ 2623              	 .section .text.COE_Main,"ax",%progbits
+ 2624              	 .align 2
+ 2625              	 .global COE_Main
+ 2626              	 .thumb
+ 2627              	 .thumb_func
+ 2629              	COE_Main:
+ 2630              	.LFB182:
+ 730:../SSC/Src/coeappl.c **** 
+ 731:../SSC/Src/coeappl.c **** 
+ 732:../SSC/Src/coeappl.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 733:../SSC/Src/coeappl.c **** /**
+ 734:../SSC/Src/coeappl.c **** 
+ 735:../SSC/Src/coeappl.c ****  \brief    is called for background calculations which should not influence the
+ 736:../SSC/Src/coeappl.c ****              ECAT_Application in synchronous modes
+ 737:../SSC/Src/coeappl.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 738:../SSC/Src/coeappl.c **** 
+ 739:../SSC/Src/coeappl.c **** void COE_Main(void)
+ 740:../SSC/Src/coeappl.c **** {
+ 2631              	 .loc 1 740 0
+ 2632              	 .cfi_startproc
+ 2633              	 
+ 2634              	 
+ 2635 0000 B0B5     	 push {r4,r5,r7,lr}
+ 2636              	.LCFI36:
+ 2637              	 .cfi_def_cfa_offset 16
+ 2638              	 .cfi_offset 4,-16
+ 2639              	 .cfi_offset 5,-12
+ 2640              	 .cfi_offset 7,-8
+ 2641              	 .cfi_offset 14,-4
+ 2642 0002 84B0     	 sub sp,sp,#16
+ 2643              	.LCFI37:
+ 2644              	 .cfi_def_cfa_offset 32
+ 2645 0004 02AF     	 add r7,sp,#8
+ 2646              	.LCFI38:
+ 2647              	 .cfi_def_cfa 7,24
+ 741:../SSC/Src/coeappl.c ****      UINT8 abort = 0;
+ 2648              	 .loc 1 741 0
+ 2649 0006 0023     	 movs r3,#0
+ 2650 0008 FB71     	 strb r3,[r7,#7]
+ 742:../SSC/Src/coeappl.c ****     if(pSdoPendFunc != NULL)
+ 2651              	 .loc 1 742 0
+ 2652 000a 2F4B     	 ldr r3,.L54
+ 2653 000c 1B68     	 ldr r3,[r3]
+ 2654 000e 002B     	 cmp r3,#0
+ 2655 0010 57D0     	 beq .L47
+ 743:../SSC/Src/coeappl.c ****     {
+ 744:../SSC/Src/coeappl.c ****         abort = pSdoPendFunc(u16StoreIndex,u8StoreSubindex,u32StoreDataSize,pStoreData,bStoreComple
+ 2656              	 .loc 1 744 0
+ 2657 0012 2D4B     	 ldr r3,.L54
+ 2658 0014 1C68     	 ldr r4,[r3]
+ 2659 0016 2D4B     	 ldr r3,.L54+4
+ 2660 0018 1888     	 ldrh r0,[r3]
+ 2661 001a 2D4B     	 ldr r3,.L54+8
+ 2662 001c 1978     	 ldrb r1,[r3]
+ 2663 001e 2D4B     	 ldr r3,.L54+12
+ 2664 0020 1A68     	 ldr r2,[r3]
+ 2665 0022 2D4B     	 ldr r3,.L54+16
+ 2666 0024 1D68     	 ldr r5,[r3]
+ 2667 0026 2D4B     	 ldr r3,.L54+20
+ 2668 0028 1B78     	 ldrb r3,[r3]
+ 2669 002a 0093     	 str r3,[sp]
+ 2670 002c 2B46     	 mov r3,r5
+ 2671 002e A047     	 blx r4
+ 2672 0030 0346     	 mov r3,r0
+ 2673 0032 FB71     	 strb r3,[r7,#7]
+ 745:../SSC/Src/coeappl.c **** 
+ 746:../SSC/Src/coeappl.c ****         if(abort != ABORTIDX_WORKING)
+ 2674              	 .loc 1 746 0
+ 2675 0034 FB79     	 ldrb r3,[r7,#7]
+ 2676 0036 FF2B     	 cmp r3,#255
+ 2677 0038 43D0     	 beq .L47
+ 747:../SSC/Src/coeappl.c ****         {
+ 748:../SSC/Src/coeappl.c ****             switch(u8PendingSdo)
+ 2678              	 .loc 1 748 0
+ 2679 003a 294B     	 ldr r3,.L54+24
+ 2680 003c 1B78     	 ldrb r3,[r3]
+ 2681 003e 013B     	 subs r3,r3,#1
+ 2682 0040 032B     	 cmp r3,#3
+ 2683 0042 29D8     	 bhi .L49
+ 2684 0044 01A2     	 adr r2,.L51
+ 2685 0046 52F823F0 	 ldr pc,[r2,r3,lsl#2]
+ 2686 004a 00BF     	 .p2align 2
+ 2687              	.L51:
+ 2688 004c 75000000 	 .word .L50+1
+ 2689 0050 5D000000 	 .word .L52+1
+ 2690 0054 83000000 	 .word .L53+1
+ 2691 0058 83000000 	 .word .L53+1
+ 2692              	 .p2align 1
+ 2693              	.L52:
+ 749:../SSC/Src/coeappl.c ****             {
+ 750:../SSC/Src/coeappl.c ****                 case SDO_PENDING_SEG_WRITE:
+ 751:../SSC/Src/coeappl.c ****                     if(pSdoSegData)
+ 2694              	 .loc 1 751 0
+ 2695 005c 214B     	 ldr r3,.L54+28
+ 2696 005e 1B68     	 ldr r3,[r3]
+ 2697 0060 002B     	 cmp r3,#0
+ 2698 0062 07D0     	 beq .L50
+ 752:../SSC/Src/coeappl.c ****                     {
+ 753:../SSC/Src/coeappl.c ****                         /* the allocated buffer can be released */
+ 754:../SSC/Src/coeappl.c ****                         FREEMEM( (UINT16 VARMEM *) pSdoSegData );
+ 2699              	 .loc 1 754 0
+ 2700 0064 1F4B     	 ldr r3,.L54+28
+ 2701 0066 1B68     	 ldr r3,[r3]
+ 2702 0068 1846     	 mov r0,r3
+ 2703 006a FFF7FEFF 	 bl free
+ 755:../SSC/Src/coeappl.c ****                         pSdoSegData = NULL;
+ 2704              	 .loc 1 755 0
+ 2705 006e 1D4B     	 ldr r3,.L54+28
+ 2706 0070 0022     	 movs r2,#0
+ 2707 0072 1A60     	 str r2,[r3]
+ 2708              	.L50:
+ 756:../SSC/Src/coeappl.c ****                     }
+ 757:../SSC/Src/coeappl.c ****                 case SDO_PENDING_WRITE:
+ 758:../SSC/Src/coeappl.c ****                      /*send SDO Download Response*/
+ 759:../SSC/Src/coeappl.c ****                     SDOS_SdoRes(abort, 0, NULL);
+ 2709              	 .loc 1 759 0
+ 2710 0074 FB79     	 ldrb r3,[r7,#7]
+ 2711 0076 1846     	 mov r0,r3
+ 2712 0078 0021     	 movs r1,#0
+ 2713 007a 0022     	 movs r2,#0
+ 2714 007c FFF7FEFF 	 bl SDOS_SdoRes
+ 760:../SSC/Src/coeappl.c ****                 break;
+ 2715              	 .loc 1 760 0
+ 2716 0080 0AE0     	 b .L49
+ 2717              	.L53:
+ 761:../SSC/Src/coeappl.c **** 
+ 762:../SSC/Src/coeappl.c ****                 case SDO_PENDING_SEG_READ:
+ 763:../SSC/Src/coeappl.c ****                 case SDO_PENDING_READ:
+ 764:../SSC/Src/coeappl.c ****                     /* send SDO upload response */
+ 765:../SSC/Src/coeappl.c ****                       SDOS_SdoRes(abort, u32StoreDataSize, pStoreData);
+ 2718              	 .loc 1 765 0
+ 2719 0082 144B     	 ldr r3,.L54+12
+ 2720 0084 1A68     	 ldr r2,[r3]
+ 2721 0086 144B     	 ldr r3,.L54+16
+ 2722 0088 1B68     	 ldr r3,[r3]
+ 2723 008a F979     	 ldrb r1,[r7,#7]
+ 2724 008c 0846     	 mov r0,r1
+ 2725 008e 1146     	 mov r1,r2
+ 2726 0090 1A46     	 mov r2,r3
+ 2727 0092 FFF7FEFF 	 bl SDOS_SdoRes
+ 766:../SSC/Src/coeappl.c ****                     break;
+ 2728              	 .loc 1 766 0
+ 2729 0096 00BF     	 nop
+ 2730              	.L49:
+ 767:../SSC/Src/coeappl.c **** 
+ 768:../SSC/Src/coeappl.c ****             }
+ 769:../SSC/Src/coeappl.c **** 
+ 770:../SSC/Src/coeappl.c ****             u8PendingSdo = 0;
+ 2731              	 .loc 1 770 0
+ 2732 0098 114B     	 ldr r3,.L54+24
+ 2733 009a 0022     	 movs r2,#0
+ 2734 009c 1A70     	 strb r2,[r3]
+ 771:../SSC/Src/coeappl.c ****             u16StoreIndex = 0;
+ 2735              	 .loc 1 771 0
+ 2736 009e 0B4B     	 ldr r3,.L54+4
+ 2737 00a0 0022     	 movs r2,#0
+ 2738 00a2 1A80     	 strh r2,[r3]
+ 772:../SSC/Src/coeappl.c ****             u8StoreSubindex = 0;
+ 2739              	 .loc 1 772 0
+ 2740 00a4 0A4B     	 ldr r3,.L54+8
+ 2741 00a6 0022     	 movs r2,#0
+ 2742 00a8 1A70     	 strb r2,[r3]
+ 773:../SSC/Src/coeappl.c ****             u32StoreDataSize = 0;
+ 2743              	 .loc 1 773 0
+ 2744 00aa 0A4B     	 ldr r3,.L54+12
+ 2745 00ac 0022     	 movs r2,#0
+ 2746 00ae 1A60     	 str r2,[r3]
+ 774:../SSC/Src/coeappl.c ****             pStoreData = NULL;
+ 2747              	 .loc 1 774 0
+ 2748 00b0 094B     	 ldr r3,.L54+16
+ 2749 00b2 0022     	 movs r2,#0
+ 2750 00b4 1A60     	 str r2,[r3]
+ 775:../SSC/Src/coeappl.c ****             bStoreCompleteAccess = 0;
+ 2751              	 .loc 1 775 0
+ 2752 00b6 094B     	 ldr r3,.L54+20
+ 2753 00b8 0022     	 movs r2,#0
+ 2754 00ba 1A70     	 strb r2,[r3]
+ 776:../SSC/Src/coeappl.c ****             pSdoPendFunc = NULL;
+ 2755              	 .loc 1 776 0
+ 2756 00bc 024B     	 ldr r3,.L54
+ 2757 00be 0022     	 movs r2,#0
+ 2758 00c0 1A60     	 str r2,[r3]
+ 2759              	.L47:
+ 777:../SSC/Src/coeappl.c ****         }
+ 778:../SSC/Src/coeappl.c ****     }
+ 779:../SSC/Src/coeappl.c **** }
+ 2760              	 .loc 1 779 0
+ 2761 00c2 0837     	 adds r7,r7,#8
+ 2762              	.LCFI39:
+ 2763              	 .cfi_def_cfa_offset 16
+ 2764 00c4 BD46     	 mov sp,r7
+ 2765              	.LCFI40:
+ 2766              	 .cfi_def_cfa_register 13
+ 2767              	 
+ 2768 00c6 B0BD     	 pop {r4,r5,r7,pc}
+ 2769              	.L55:
+ 2770              	 .align 2
+ 2771              	.L54:
+ 2772 00c8 00000000 	 .word pSdoPendFunc
+ 2773 00cc 00000000 	 .word u16StoreIndex
+ 2774 00d0 00000000 	 .word u8StoreSubindex
+ 2775 00d4 00000000 	 .word u32StoreDataSize
+ 2776 00d8 00000000 	 .word pStoreData
+ 2777 00dc 00000000 	 .word bStoreCompleteAccess
+ 2778 00e0 00000000 	 .word u8PendingSdo
+ 2779 00e4 00000000 	 .word pSdoSegData
+ 2780              	 .cfi_endproc
+ 2781              	.LFE182:
+ 2783              	 .text
+ 2784              	.Letext0:
+ 2785              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 2786              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 2787              	 .file 4 "../SSC/Src/sdoserv.h"
+ 2788              	 .file 5 "../SSC/Src/objdef.h"
+ 2789              	 .file 6 "../SSC/Src/Endtool-3axisObjects.h"
+ 2790              	 .file 7 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 2791              	 .file 8 "C:/Users/neuromeka/WS_GSA56_Interface/GSA56-Interface-V4/Libraries/CMSIS/Include/core_cm4.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 coeappl.c
+    {standard input}:24     .rodata.asEntryDesc0x6040:00000000 asEntryDesc0x6040
+    {standard input}:21     .rodata.asEntryDesc0x6040:00000000 $d
+    {standard input}:33     .rodata.aName0x6040:00000000 aName0x6040
+    {standard input}:30     .rodata.aName0x6040:00000000 $d
+    {standard input}:40     .rodata.asEntryDesc0x6440:00000000 asEntryDesc0x6440
+    {standard input}:37     .rodata.asEntryDesc0x6440:00000000 $d
+    {standard input}:49     .rodata.aName0x6440:00000000 aName0x6440
+    {standard input}:46     .rodata.aName0x6440:00000000 $d
+    {standard input}:56     .rodata.asEntryDesc0x6840:00000000 asEntryDesc0x6840
+    {standard input}:53     .rodata.asEntryDesc0x6840:00000000 $d
+    {standard input}:65     .rodata.aName0x6840:00000000 aName0x6840
+    {standard input}:62     .rodata.aName0x6840:00000000 $d
+    {standard input}:72     .rodata.asEntryDesc0x607A:00000000 asEntryDesc0x607A
+    {standard input}:69     .rodata.asEntryDesc0x607A:00000000 $d
+    {standard input}:81     .rodata.aName0x607A:00000000 aName0x607A
+    {standard input}:78     .rodata.aName0x607A:00000000 $d
+    {standard input}:88     .rodata.asEntryDesc0x647A:00000000 asEntryDesc0x647A
+    {standard input}:85     .rodata.asEntryDesc0x647A:00000000 $d
+    {standard input}:97     .rodata.aName0x647A:00000000 aName0x647A
+    {standard input}:94     .rodata.aName0x647A:00000000 $d
+    {standard input}:104    .rodata.asEntryDesc0x687A:00000000 asEntryDesc0x687A
+    {standard input}:101    .rodata.asEntryDesc0x687A:00000000 $d
+    {standard input}:113    .rodata.aName0x687A:00000000 aName0x687A
+    {standard input}:110    .rodata.aName0x687A:00000000 $d
+    {standard input}:120    .rodata.asEntryDesc0x60FF:00000000 asEntryDesc0x60FF
+    {standard input}:117    .rodata.asEntryDesc0x60FF:00000000 $d
+    {standard input}:129    .rodata.aName0x60FF:00000000 aName0x60FF
+    {standard input}:126    .rodata.aName0x60FF:00000000 $d
+    {standard input}:136    .rodata.asEntryDesc0x64FF:00000000 asEntryDesc0x64FF
+    {standard input}:133    .rodata.asEntryDesc0x64FF:00000000 $d
+    {standard input}:145    .rodata.aName0x64FF:00000000 aName0x64FF
+    {standard input}:142    .rodata.aName0x64FF:00000000 $d
+    {standard input}:152    .rodata.asEntryDesc0x68FF:00000000 asEntryDesc0x68FF
+    {standard input}:149    .rodata.asEntryDesc0x68FF:00000000 $d
+    {standard input}:161    .rodata.aName0x68FF:00000000 aName0x68FF
+    {standard input}:158    .rodata.aName0x68FF:00000000 $d
+    {standard input}:168    .rodata.asEntryDesc0x6071:00000000 asEntryDesc0x6071
+    {standard input}:165    .rodata.asEntryDesc0x6071:00000000 $d
+    {standard input}:177    .rodata.aName0x6071:00000000 aName0x6071
+    {standard input}:174    .rodata.aName0x6071:00000000 $d
+    {standard input}:184    .rodata.asEntryDesc0x6471:00000000 asEntryDesc0x6471
+    {standard input}:181    .rodata.asEntryDesc0x6471:00000000 $d
+    {standard input}:193    .rodata.aName0x6471:00000000 aName0x6471
+    {standard input}:190    .rodata.aName0x6471:00000000 $d
+    {standard input}:200    .rodata.asEntryDesc0x6871:00000000 asEntryDesc0x6871
+    {standard input}:197    .rodata.asEntryDesc0x6871:00000000 $d
+    {standard input}:209    .rodata.aName0x6871:00000000 aName0x6871
+    {standard input}:206    .rodata.aName0x6871:00000000 $d
+    {standard input}:216    .rodata.asEntryDesc0x6060:00000000 asEntryDesc0x6060
+    {standard input}:213    .rodata.asEntryDesc0x6060:00000000 $d
+    {standard input}:225    .rodata.aName0x6060:00000000 aName0x6060
+    {standard input}:222    .rodata.aName0x6060:00000000 $d
+    {standard input}:232    .rodata.asEntryDesc0x6460:00000000 asEntryDesc0x6460
+    {standard input}:229    .rodata.asEntryDesc0x6460:00000000 $d
+    {standard input}:241    .rodata.aName0x6460:00000000 aName0x6460
+    {standard input}:238    .rodata.aName0x6460:00000000 $d
+    {standard input}:248    .rodata.asEntryDesc0x6860:00000000 asEntryDesc0x6860
+    {standard input}:245    .rodata.asEntryDesc0x6860:00000000 $d
+    {standard input}:257    .rodata.aName0x6860:00000000 aName0x6860
+    {standard input}:254    .rodata.aName0x6860:00000000 $d
+    {standard input}:264    .rodata.asEntryDesc0x60FE:00000000 asEntryDesc0x60FE
+    {standard input}:261    .rodata.asEntryDesc0x60FE:00000000 $d
+    {standard input}:279    .rodata.aName0x60FE:00000000 aName0x60FE
+    {standard input}:276    .rodata.aName0x60FE:00000000 $d
+    {standard input}:286    .rodata.asEntryDesc0x64FE:00000000 asEntryDesc0x64FE
+    {standard input}:283    .rodata.asEntryDesc0x64FE:00000000 $d
+    {standard input}:301    .rodata.aName0x64FE:00000000 aName0x64FE
+    {standard input}:298    .rodata.aName0x64FE:00000000 $d
+    {standard input}:308    .rodata.asEntryDesc0x68FE:00000000 asEntryDesc0x68FE
+    {standard input}:305    .rodata.asEntryDesc0x68FE:00000000 $d
+    {standard input}:323    .rodata.aName0x68FE:00000000 aName0x68FE
+    {standard input}:320    .rodata.aName0x68FE:00000000 $d
+    {standard input}:330    .rodata.asEntryDesc0x6041:00000000 asEntryDesc0x6041
+    {standard input}:327    .rodata.asEntryDesc0x6041:00000000 $d
+    {standard input}:339    .rodata.aName0x6041:00000000 aName0x6041
+    {standard input}:336    .rodata.aName0x6041:00000000 $d
+    {standard input}:346    .rodata.asEntryDesc0x6441:00000000 asEntryDesc0x6441
+    {standard input}:343    .rodata.asEntryDesc0x6441:00000000 $d
+    {standard input}:355    .rodata.aName0x6441:00000000 aName0x6441
+    {standard input}:352    .rodata.aName0x6441:00000000 $d
+    {standard input}:362    .rodata.asEntryDesc0x6841:00000000 asEntryDesc0x6841
+    {standard input}:359    .rodata.asEntryDesc0x6841:00000000 $d
+    {standard input}:371    .rodata.aName0x6841:00000000 aName0x6841
+    {standard input}:368    .rodata.aName0x6841:00000000 $d
+    {standard input}:378    .rodata.asEntryDesc0x6064:00000000 asEntryDesc0x6064
+    {standard input}:375    .rodata.asEntryDesc0x6064:00000000 $d
+    {standard input}:387    .rodata.aName0x6064:00000000 aName0x6064
+    {standard input}:384    .rodata.aName0x6064:00000000 $d
+    {standard input}:394    .rodata.asEntryDesc0x6464:00000000 asEntryDesc0x6464
+    {standard input}:391    .rodata.asEntryDesc0x6464:00000000 $d
+    {standard input}:403    .rodata.aName0x6464:00000000 aName0x6464
+    {standard input}:400    .rodata.aName0x6464:00000000 $d
+    {standard input}:410    .rodata.asEntryDesc0x6864:00000000 asEntryDesc0x6864
+    {standard input}:407    .rodata.asEntryDesc0x6864:00000000 $d
+    {standard input}:419    .rodata.aName0x6864:00000000 aName0x6864
+    {standard input}:416    .rodata.aName0x6864:00000000 $d
+    {standard input}:426    .rodata.asEntryDesc0x606C:00000000 asEntryDesc0x606C
+    {standard input}:423    .rodata.asEntryDesc0x606C:00000000 $d
+    {standard input}:435    .rodata.aName0x606C:00000000 aName0x606C
+    {standard input}:432    .rodata.aName0x606C:00000000 $d
+    {standard input}:442    .rodata.asEntryDesc0x646C:00000000 asEntryDesc0x646C
+    {standard input}:439    .rodata.asEntryDesc0x646C:00000000 $d
+    {standard input}:451    .rodata.aName0x646C:00000000 aName0x646C
+    {standard input}:448    .rodata.aName0x646C:00000000 $d
+    {standard input}:458    .rodata.asEntryDesc0x686C:00000000 asEntryDesc0x686C
+    {standard input}:455    .rodata.asEntryDesc0x686C:00000000 $d
+    {standard input}:467    .rodata.aName0x686C:00000000 aName0x686C
+    {standard input}:464    .rodata.aName0x686C:00000000 $d
+    {standard input}:474    .rodata.asEntryDesc0x6077:00000000 asEntryDesc0x6077
+    {standard input}:471    .rodata.asEntryDesc0x6077:00000000 $d
+    {standard input}:483    .rodata.aName0x6077:00000000 aName0x6077
+    {standard input}:480    .rodata.aName0x6077:00000000 $d
+    {standard input}:490    .rodata.asEntryDesc0x6477:00000000 asEntryDesc0x6477
+    {standard input}:487    .rodata.asEntryDesc0x6477:00000000 $d
+    {standard input}:499    .rodata.aName0x6477:00000000 aName0x6477
+    {standard input}:496    .rodata.aName0x6477:00000000 $d
+    {standard input}:506    .rodata.asEntryDesc0x6877:00000000 asEntryDesc0x6877
+    {standard input}:503    .rodata.asEntryDesc0x6877:00000000 $d
+    {standard input}:515    .rodata.aName0x6877:00000000 aName0x6877
+    {standard input}:512    .rodata.aName0x6877:00000000 $d
+    {standard input}:522    .rodata.asEntryDesc0x6061:00000000 asEntryDesc0x6061
+    {standard input}:519    .rodata.asEntryDesc0x6061:00000000 $d
+    {standard input}:531    .rodata.aName0x6061:00000000 aName0x6061
+    {standard input}:528    .rodata.aName0x6061:00000000 $d
+    {standard input}:538    .rodata.asEntryDesc0x6461:00000000 asEntryDesc0x6461
+    {standard input}:535    .rodata.asEntryDesc0x6461:00000000 $d
+    {standard input}:547    .rodata.aName0x6461:00000000 aName0x6461
+    {standard input}:544    .rodata.aName0x6461:00000000 $d
+    {standard input}:554    .rodata.asEntryDesc0x6861:00000000 asEntryDesc0x6861
+    {standard input}:551    .rodata.asEntryDesc0x6861:00000000 $d
+    {standard input}:563    .rodata.aName0x6861:00000000 aName0x6861
+    {standard input}:560    .rodata.aName0x6861:00000000 $d
+    {standard input}:570    .rodata.asEntryDesc0x60FD:00000000 asEntryDesc0x60FD
+    {standard input}:567    .rodata.asEntryDesc0x60FD:00000000 $d
+    {standard input}:585    .rodata.aName0x60FD:00000000 aName0x60FD
+    {standard input}:582    .rodata.aName0x60FD:00000000 $d
+    {standard input}:592    .rodata.asEntryDesc0x64FD:00000000 asEntryDesc0x64FD
+    {standard input}:589    .rodata.asEntryDesc0x64FD:00000000 $d
+    {standard input}:607    .rodata.aName0x64FD:00000000 aName0x64FD
+    {standard input}:604    .rodata.aName0x64FD:00000000 $d
+    {standard input}:614    .rodata.asEntryDesc0x68FD:00000000 asEntryDesc0x68FD
+    {standard input}:611    .rodata.asEntryDesc0x68FD:00000000 $d
+    {standard input}:629    .rodata.aName0x68FD:00000000 aName0x68FD
+    {standard input}:626    .rodata.aName0x68FD:00000000 $d
+    {standard input}:636    .rodata.asEntryDesc0x1600:00000000 asEntryDesc0x1600
+    {standard input}:633    .rodata.asEntryDesc0x1600:00000000 $d
+    {standard input}:708    .rodata.aName0x1600:00000000 aName0x1600
+    {standard input}:705    .rodata.aName0x1600:00000000 $d
+    {standard input}:721    .rodata.asEntryDesc0x1A00:00000000 asEntryDesc0x1A00
+    {standard input}:718    .rodata.asEntryDesc0x1A00:00000000 $d
+    {standard input}:793    .rodata.aName0x1A00:00000000 aName0x1A00
+    {standard input}:790    .rodata.aName0x1A00:00000000 $d
+    {standard input}:808    .rodata.asEntryDesc0x1C12:00000000 asEntryDesc0x1C12
+    {standard input}:805    .rodata.asEntryDesc0x1C12:00000000 $d
+    {standard input}:820    .rodata.aName0x1C12:00000000 aName0x1C12
+    {standard input}:817    .rodata.aName0x1C12:00000000 $d
+    {standard input}:827    .rodata.asEntryDesc0x1C13:00000000 asEntryDesc0x1C13
+    {standard input}:824    .rodata.asEntryDesc0x1C13:00000000 $d
+    {standard input}:839    .rodata.aName0x1C13:00000000 aName0x1C13
+    {standard input}:836    .rodata.aName0x1C13:00000000 $d
+    {standard input}:846    .data.ApplicationObjDic:00000000 ApplicationObjDic
+    {standard input}:843    .data.ApplicationObjDic:00000000 $d
+    {standard input}:1385   .data.u32Devicetype:00000000 u32Devicetype
+    {standard input}:1382   .data.u32Devicetype:00000000 $d
+    {standard input}:1392   .rodata.sEntryDesc0x1000:00000000 sEntryDesc0x1000
+    {standard input}:1389   .rodata.sEntryDesc0x1000:00000000 $d
+    {standard input}:1401   .rodata.aName0x1000:00000000 aName0x1000
+    {standard input}:1398   .rodata.aName0x1000:00000000 $d
+    {standard input}:1408   .bss.u16ErrorRegister:00000000 u16ErrorRegister
+    {standard input}:1405   .bss.u16ErrorRegister:00000000 $d
+    {standard input}:1415   .rodata.sEntryDesc0x1001:00000000 sEntryDesc0x1001
+    {standard input}:1412   .rodata.sEntryDesc0x1001:00000000 $d
+    {standard input}:1424   .rodata.aName0x1001:00000000 aName0x1001
+    {standard input}:1421   .rodata.aName0x1001:00000000 $d
+    {standard input}:1431   .data.acDevicename:00000000 acDevicename
+    {standard input}:1428   .data.acDevicename:00000000 $d
+    {standard input}:1438   .rodata.sEntryDesc0x1008:00000000 sEntryDesc0x1008
+    {standard input}:1435   .rodata.sEntryDesc0x1008:00000000 $d
+    {standard input}:1447   .rodata.aName0x1008:00000000 aName0x1008
+    {standard input}:1444   .rodata.aName0x1008:00000000 $d
+    {standard input}:1454   .data.acHardwareversion:00000000 acHardwareversion
+    {standard input}:1451   .data.acHardwareversion:00000000 $d
+    {standard input}:1461   .rodata.sEntryDesc0x1009:00000000 sEntryDesc0x1009
+    {standard input}:1458   .rodata.sEntryDesc0x1009:00000000 $d
+    {standard input}:1470   .rodata.aName0x1009:00000000 aName0x1009
+    {standard input}:1467   .rodata.aName0x1009:00000000 $d
+    {standard input}:1477   .data.acSoftwareversion:00000000 acSoftwareversion
+    {standard input}:1474   .data.acSoftwareversion:00000000 $d
+    {standard input}:1484   .rodata.sEntryDesc0x100A:00000000 sEntryDesc0x100A
+    {standard input}:1481   .rodata.sEntryDesc0x100A:00000000 $d
+    {standard input}:1493   .rodata.aName0x100A:00000000 aName0x100A
+    {standard input}:1490   .rodata.aName0x100A:00000000 $d
+    {standard input}:1500   .data.sIdentity:00000000 sIdentity
+    {standard input}:1497   .data.sIdentity:00000000 $d
+    {standard input}:1512   .rodata.asEntryDesc0x1018:00000000 asEntryDesc0x1018
+    {standard input}:1509   .rodata.asEntryDesc0x1018:00000000 $d
+    {standard input}:1533   .rodata.aName0x1018:00000000 aName0x1018
+    {standard input}:1530   .rodata.aName0x1018:00000000 $d
+    {standard input}:1541   .rodata.asEntryDesc0x10F1:00000000 asEntryDesc0x10F1
+    {standard input}:1538   .rodata.asEntryDesc0x10F1:00000000 $d
+    {standard input}:1556   .rodata.aName0x10F1:00000000 aName0x10F1
+    {standard input}:1553   .rodata.aName0x10F1:00000000 $d
+    {standard input}:1564   .data.sSyncmanagertype:00000000 sSyncmanagertype
+    {standard input}:1561   .data.sSyncmanagertype:00000000 $d
+    {standard input}:1575   .rodata.asEntryDesc0x1C00:00000000 asEntryDesc0x1C00
+    {standard input}:1572   .rodata.asEntryDesc0x1C00:00000000 $d
+    {standard input}:1587   .rodata.aName0x1C00:00000000 aName0x1C00
+    {standard input}:1584   .rodata.aName0x1C00:00000000 $d
+    {standard input}:1594   .rodata.asEntryDesc0x1C3x:00000000 asEntryDesc0x1C3x
+    {standard input}:1591   .rodata.asEntryDesc0x1C3x:00000000 $d
+    {standard input}:1699   .rodata.aName0x1C32:00000000 aName0x1C32
+    {standard input}:1696   .rodata.aName0x1C32:00000000 $d
+    {standard input}:1712   .rodata.aName0x1C33:00000000 aName0x1C33
+    {standard input}:1709   .rodata.aName0x1C33:00000000 $d
+    {standard input}:1725   .bss.ObjDicList:00000000 ObjDicList
+    {standard input}:1722   .bss.ObjDicList:00000000 $d
+    {standard input}:1732   .data.GenObjDic:00000000 GenObjDic
+    {standard input}:1729   .data.GenObjDic:00000000 $d
+    {standard input}:1877   .text.COE_GetObjectDictionary:00000000 $t
+    {standard input}:1882   .text.COE_GetObjectDictionary:00000000 COE_GetObjectDictionary
+    {standard input}:1914   .text.COE_GetObjectDictionary:00000014 $d
+    {standard input}:1919   .text.COE_ObjInit:00000000 $t
+    {standard input}:1924   .text.COE_ObjInit:00000000 COE_ObjInit
+    {standard input}:2559   .text.COE_ObjDictionaryInit:00000000 COE_ObjDictionaryInit
+    {standard input}:2416   .text.COE_ClearObjDictionary:00000000 COE_ClearObjDictionary
+    {standard input}:2084   .text.COE_ObjInit:000000dc $d
+    {standard input}:2099   .text.COE_AddObjectToDic:00000000 $t
+    {standard input}:2104   .text.COE_AddObjectToDic:00000000 COE_AddObjectToDic
+    {standard input}:2285   .text.COE_AddObjectToDic:000000e4 $d
+    {standard input}:2290   .text.COE_RemoveDicEntry:00000000 $t
+    {standard input}:2295   .text.COE_RemoveDicEntry:00000000 COE_RemoveDicEntry
+    {standard input}:2406   .text.COE_RemoveDicEntry:0000007c $d
+    {standard input}:2411   .text.COE_ClearObjDictionary:00000000 $t
+    {standard input}:2476   .text.COE_ClearObjDictionary:00000038 $d
+    {standard input}:2481   .text.AddObjectsToObjDictionary:00000000 $t
+    {standard input}:2486   .text.AddObjectsToObjDictionary:00000000 AddObjectsToObjDictionary
+    {standard input}:2554   .text.COE_ObjDictionaryInit:00000000 $t
+    {standard input}:2617   .text.COE_ObjDictionaryInit:00000038 $d
+    {standard input}:2624   .text.COE_Main:00000000 $t
+    {standard input}:2629   .text.COE_Main:00000000 COE_Main
+    {standard input}:2688   .text.COE_Main:0000004c $d
+    {standard input}:2692   .text.COE_Main:0000005c $t
+    {standard input}:2772   .text.COE_Main:000000c8 $d
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+RxPDOMapping0x1600
+TxPDOMapping0x1A00
+sRxPDOassign
+sTxPDOassign
+ControlWord0x6040
+ModesOfOperation0x6060
+TargetTorque0x6071
+TargetPosition0x607A
+PhysicalOutputs0x60FE
+TargetVelocity0x60FF
+StatusWord0x6041
+ModesOfOperationDisplay0x6061
+PositionActualValue0x6064
+VelocityActualValue0x606C
+TorqueActualValue0x6077
+DigitalInputs0x60FD
+ControlWord0x6440
+ModesOfOperation0x6460
+TargetTorque0x6471
+TargetPosition0x647A
+PhysicalOutputs0x64FE
+TargetVelocity0x64FF
+StatusWord0x6441
+ModesOfOperationDisplay0x6461
+PositionActualValue0x6464
+VelocityActualValue0x646C
+TorqueActualValue0x6477
+DigitalInputs0x64FD
+ControlWord0x6840
+ModesOfOperation0x6860
+TargetTorque0x6871
+TargetPosition0x687A
+PhysicalOutputs0x68FE
+TargetVelocity0x68FF
+StatusWord0x6841
+ModesOfOperationDisplay0x6861
+PositionActualValue0x6864
+VelocityActualValue0x686C
+TorqueActualValue0x6877
+DigitalInputs0x68FD
+sErrorSettings
+sSyncManOutPar
+sSyncManInPar
+bSyncSetByUser
+u8PendingSdo
+bStoreCompleteAccess
+u16StoreIndex
+u8StoreSubindex
+u32StoreDataSize
+pStoreData
+pSdoPendFunc
+pSdoSegData
+free
+SDOS_SdoRes

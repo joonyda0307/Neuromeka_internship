@@ -1,0 +1,1656 @@
+   1              	 .syntax unified
+   2              	 .cpu cortex-m4
+   3              	 .eabi_attribute 27,3
+   4              	 .fpu fpv4-sp-d16
+   5              	 .eabi_attribute 20,1
+   6              	 .eabi_attribute 21,1
+   7              	 .eabi_attribute 23,3
+   8              	 .eabi_attribute 24,1
+   9              	 .eabi_attribute 25,1
+  10              	 .eabi_attribute 26,1
+  11              	 .eabi_attribute 30,6
+  12              	 .eabi_attribute 34,1
+  13              	 .eabi_attribute 18,4
+  14              	 .thumb
+  15              	 .file "NRMK_Indy_Tool.c"
+  16              	 .text
+  17              	.Ltext0:
+  18              	 .cfi_sections .debug_frame
+  19              	 .global HRI_OUTProcessDataMapping0x1600
+  20              	 .section .data.HRI_OUTProcessDataMapping0x1600,"aw",%progbits
+  21              	 .align 2
+  24              	HRI_OUTProcessDataMapping0x1600:
+  25 0000 0C00     	 .short 12
+  26 0002 0000     	 .space 2
+  27 0004 08010070 	 .word 1879048456
+  28 0008 08020070 	 .word 1879048712
+  29 000c 20030070 	 .word 1879048992
+  30 0010 08040070 	 .word 1879049224
+  31 0014 08050070 	 .word 1879049480
+  32 0018 08060070 	 .word 1879049736
+  33 001c 08070070 	 .word 1879049992
+  34 0020 10080070 	 .word 1879050256
+  35 0024 10090070 	 .word 1879050512
+  36 0028 200A0070 	 .word 1879050784
+  37 002c 200B0070 	 .word 1879051040
+  38 0030 100C0070 	 .word 1879051280
+  39              	 .global HRI_INProcessDataMapping0x1A00
+  40              	 .section .data.HRI_INProcessDataMapping0x1A00,"aw",%progbits
+  41              	 .align 2
+  44              	HRI_INProcessDataMapping0x1A00:
+  45 0000 0E00     	 .short 14
+  46 0002 0000     	 .space 2
+  47 0004 08010060 	 .word 1610613000
+  48 0008 08020060 	 .word 1610613256
+  49 000c 10030060 	 .word 1610613520
+  50 0010 10040060 	 .word 1610613776
+  51 0014 10050060 	 .word 1610614032
+  52 0018 10060060 	 .word 1610614288
+  53 001c 10070060 	 .word 1610614544
+  54 0020 10080060 	 .word 1610614800
+  55 0024 08090060 	 .word 1610615048
+  56 0028 080A0060 	 .word 1610615304
+  57 002c 100B0060 	 .word 1610615568
+  58 0030 100C0060 	 .word 1610615824
+  59 0034 200D0060 	 .word 1610616096
+  60 0038 200E0060 	 .word 1610616352
+  61              	 .global sRxPDOassign
+  62              	 .section .data.sRxPDOassign,"aw",%progbits
+  63              	 .align 2
+  66              	sRxPDOassign:
+  67 0000 0100     	 .short 1
+  68 0002 0016     	 .short 5632
+  69              	 .global sTxPDOassign
+  70              	 .section .data.sTxPDOassign,"aw",%progbits
+  71              	 .align 2
+  74              	sTxPDOassign:
+  75 0000 0100     	 .short 1
+  76 0002 001A     	 .short 6656
+  77              	 .global HRI_IN0x6000
+  78              	 .section .data.HRI_IN0x6000,"aw",%progbits
+  79              	 .align 2
+  82              	HRI_IN0x6000:
+  83 0000 0E00     	 .short 14
+  84 0002 00       	 .byte 0
+  85 0003 00       	 .byte 0
+  86 0004 0000     	 .short 0
+  87 0006 0000     	 .short 0
+  88 0008 0000     	 .short 0
+  89 000a 0000     	 .short 0
+  90 000c 0000     	 .short 0
+  91 000e 0000     	 .short 0
+  92 0010 00       	 .byte 0
+  93 0011 00       	 .byte 0
+  94 0012 0000     	 .short 0
+  95 0014 0000     	 .short 0
+  96 0016 0000     	 .space 2
+  97 0018 00000000 	 .word 0
+  98 001c 00000000 	 .word 0
+  99              	 .global HRI_OUT0x7000
+ 100              	 .section .data.HRI_OUT0x7000,"aw",%progbits
+ 101              	 .align 2
+ 104              	HRI_OUT0x7000:
+ 105 0000 0C00     	 .short 12
+ 106 0002 00       	 .byte 0
+ 107 0003 00       	 .byte 0
+ 108 0004 00000000 	 .word 0
+ 109 0008 00       	 .byte 0
+ 110 0009 00       	 .byte 0
+ 111 000a 00       	 .byte 0
+ 112 000b 00       	 .byte 0
+ 113 000c 0000     	 .short 0
+ 114 000e 0000     	 .short 0
+ 115 0010 00000000 	 .word 0
+ 116 0014 00000000 	 .word 0
+ 117 0018 0000     	 .short 0
+ 118 001a 0000     	 .space 2
+ 119              	 .section .text.APPL_AckErrorInd,"ax",%progbits
+ 120              	 .align 2
+ 121              	 .global APPL_AckErrorInd
+ 122              	 .thumb
+ 123              	 .thumb_func
+ 125              	APPL_AckErrorInd:
+ 126              	.LFB707:
+ 127              	 .file 1 "../SSC/Src/NRMK_Indy_Tool.c"
+   1:../SSC/Src/NRMK_Indy_Tool.c **** /**
+   2:../SSC/Src/NRMK_Indy_Tool.c **** \addtogroup NRMK_Indy_Tool NRMK_Indy_Tool
+   3:../SSC/Src/NRMK_Indy_Tool.c **** @{
+   4:../SSC/Src/NRMK_Indy_Tool.c **** */
+   5:../SSC/Src/NRMK_Indy_Tool.c **** 
+   6:../SSC/Src/NRMK_Indy_Tool.c **** /**
+   7:../SSC/Src/NRMK_Indy_Tool.c **** \file NRMK_Indy_Tool.c
+   8:../SSC/Src/NRMK_Indy_Tool.c **** \brief Implementation
+   9:../SSC/Src/NRMK_Indy_Tool.c **** 
+  10:../SSC/Src/NRMK_Indy_Tool.c **** \version 1.0.0.11
+  11:../SSC/Src/NRMK_Indy_Tool.c **** */
+  12:../SSC/Src/NRMK_Indy_Tool.c **** 
+  13:../SSC/Src/NRMK_Indy_Tool.c **** 
+  14:../SSC/Src/NRMK_Indy_Tool.c **** /*-----------------------------------------------------------------------------------------
+  15:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  16:../SSC/Src/NRMK_Indy_Tool.c **** ------    Includes
+  17:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  18:../SSC/Src/NRMK_Indy_Tool.c **** -----------------------------------------------------------------------------------------*/
+  19:../SSC/Src/NRMK_Indy_Tool.c **** #include "ecat_def.h"
+  20:../SSC/Src/NRMK_Indy_Tool.c **** #include "applInterface.h"
+  21:../SSC/Src/NRMK_Indy_Tool.c **** #include "main.h"
+  22:../SSC/Src/NRMK_Indy_Tool.c **** 
+  23:../SSC/Src/NRMK_Indy_Tool.c **** #define _NRMK__INDY__TOOL_ 1
+  24:../SSC/Src/NRMK_Indy_Tool.c **** #include "NRMK_Indy_Tool.h"
+  25:../SSC/Src/NRMK_Indy_Tool.c **** #undef _NRMK__INDY__TOOL_
+  26:../SSC/Src/NRMK_Indy_Tool.c **** /*--------------------------------------------------------------------------------------
+  27:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  28:../SSC/Src/NRMK_Indy_Tool.c **** ------    local types and defines
+  29:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  30:../SSC/Src/NRMK_Indy_Tool.c **** --------------------------------------------------------------------------------------*/
+  31:../SSC/Src/NRMK_Indy_Tool.c **** 
+  32:../SSC/Src/NRMK_Indy_Tool.c **** /*-----------------------------------------------------------------------------------------
+  33:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  34:../SSC/Src/NRMK_Indy_Tool.c **** ------    local variables and constants
+  35:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  36:../SSC/Src/NRMK_Indy_Tool.c **** -----------------------------------------------------------------------------------------*/
+  37:../SSC/Src/NRMK_Indy_Tool.c **** 
+  38:../SSC/Src/NRMK_Indy_Tool.c **** /*-----------------------------------------------------------------------------------------
+  39:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  40:../SSC/Src/NRMK_Indy_Tool.c **** ------    application specific functions
+  41:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  42:../SSC/Src/NRMK_Indy_Tool.c **** -----------------------------------------------------------------------------------------*/
+  43:../SSC/Src/NRMK_Indy_Tool.c **** 
+  44:../SSC/Src/NRMK_Indy_Tool.c **** /*-----------------------------------------------------------------------------------------
+  45:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  46:../SSC/Src/NRMK_Indy_Tool.c **** ------    generic functions
+  47:../SSC/Src/NRMK_Indy_Tool.c **** ------
+  48:../SSC/Src/NRMK_Indy_Tool.c **** -----------------------------------------------------------------------------------------*/
+  49:../SSC/Src/NRMK_Indy_Tool.c **** 
+  50:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+  51:../SSC/Src/NRMK_Indy_Tool.c **** /**
+  52:../SSC/Src/NRMK_Indy_Tool.c ****  \brief    The function is called when an error state was acknowledged by the master
+  53:../SSC/Src/NRMK_Indy_Tool.c **** 
+  54:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+  55:../SSC/Src/NRMK_Indy_Tool.c **** 
+  56:../SSC/Src/NRMK_Indy_Tool.c **** void    APPL_AckErrorInd(UINT16 stateTrans)
+  57:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 128              	 .loc 1 57 0
+ 129              	 .cfi_startproc
+ 130              	 
+ 131              	 
+ 132              	 
+ 133 0000 80B4     	 push {r7}
+ 134              	.LCFI0:
+ 135              	 .cfi_def_cfa_offset 4
+ 136              	 .cfi_offset 7,-4
+ 137 0002 83B0     	 sub sp,sp,#12
+ 138              	.LCFI1:
+ 139              	 .cfi_def_cfa_offset 16
+ 140 0004 00AF     	 add r7,sp,#0
+ 141              	.LCFI2:
+ 142              	 .cfi_def_cfa_register 7
+ 143 0006 0346     	 mov r3,r0
+ 144 0008 FB80     	 strh r3,[r7,#6]
+  58:../SSC/Src/NRMK_Indy_Tool.c **** 
+  59:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 145              	 .loc 1 59 0
+ 146 000a 0C37     	 adds r7,r7,#12
+ 147              	.LCFI3:
+ 148              	 .cfi_def_cfa_offset 4
+ 149 000c BD46     	 mov sp,r7
+ 150              	.LCFI4:
+ 151              	 .cfi_def_cfa_register 13
+ 152              	 
+ 153 000e 5DF8047B 	 ldr r7,[sp],#4
+ 154              	.LCFI5:
+ 155              	 .cfi_restore 7
+ 156              	 .cfi_def_cfa_offset 0
+ 157 0012 7047     	 bx lr
+ 158              	 .cfi_endproc
+ 159              	.LFE707:
+ 161              	 .section .text.APPL_StartMailboxHandler,"ax",%progbits
+ 162              	 .align 2
+ 163              	 .global APPL_StartMailboxHandler
+ 164              	 .thumb
+ 165              	 .thumb_func
+ 167              	APPL_StartMailboxHandler:
+ 168              	.LFB708:
+  60:../SSC/Src/NRMK_Indy_Tool.c **** 
+  61:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+  62:../SSC/Src/NRMK_Indy_Tool.c **** /**
+  63:../SSC/Src/NRMK_Indy_Tool.c ****  \return    AL Status Code (see ecatslv.h ALSTATUSCODE_....)
+  64:../SSC/Src/NRMK_Indy_Tool.c **** 
+  65:../SSC/Src/NRMK_Indy_Tool.c ****  \brief    The function is called in the state transition from INIT to PREOP when
+  66:../SSC/Src/NRMK_Indy_Tool.c ****              all general settings were checked to start the mailbox handler. This function
+  67:../SSC/Src/NRMK_Indy_Tool.c ****              informs the application about the state transition, the application can refuse
+  68:../SSC/Src/NRMK_Indy_Tool.c ****              the state transition when returning an AL Status error code.
+  69:../SSC/Src/NRMK_Indy_Tool.c ****             The return code NOERROR_INWORK can be used, if the application cannot confirm
+  70:../SSC/Src/NRMK_Indy_Tool.c ****             the state transition immediately, in that case this function will be called cyclically
+  71:../SSC/Src/NRMK_Indy_Tool.c ****             until a value unequal NOERROR_INWORK is returned
+  72:../SSC/Src/NRMK_Indy_Tool.c **** 
+  73:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+  74:../SSC/Src/NRMK_Indy_Tool.c **** 
+  75:../SSC/Src/NRMK_Indy_Tool.c **** UINT16 APPL_StartMailboxHandler(void)
+  76:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 169              	 .loc 1 76 0
+ 170              	 .cfi_startproc
+ 171              	 
+ 172              	 
+ 173              	 
+ 174 0000 80B4     	 push {r7}
+ 175              	.LCFI6:
+ 176              	 .cfi_def_cfa_offset 4
+ 177              	 .cfi_offset 7,-4
+ 178 0002 00AF     	 add r7,sp,#0
+ 179              	.LCFI7:
+ 180              	 .cfi_def_cfa_register 7
+  77:../SSC/Src/NRMK_Indy_Tool.c ****     return ALSTATUSCODE_NOERROR;
+ 181              	 .loc 1 77 0
+ 182 0004 0023     	 movs r3,#0
+  78:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 183              	 .loc 1 78 0
+ 184 0006 1846     	 mov r0,r3
+ 185 0008 BD46     	 mov sp,r7
+ 186              	.LCFI8:
+ 187              	 .cfi_def_cfa_register 13
+ 188              	 
+ 189 000a 5DF8047B 	 ldr r7,[sp],#4
+ 190              	.LCFI9:
+ 191              	 .cfi_restore 7
+ 192              	 .cfi_def_cfa_offset 0
+ 193 000e 7047     	 bx lr
+ 194              	 .cfi_endproc
+ 195              	.LFE708:
+ 197              	 .section .text.APPL_StopMailboxHandler,"ax",%progbits
+ 198              	 .align 2
+ 199              	 .global APPL_StopMailboxHandler
+ 200              	 .thumb
+ 201              	 .thumb_func
+ 203              	APPL_StopMailboxHandler:
+ 204              	.LFB709:
+  79:../SSC/Src/NRMK_Indy_Tool.c **** 
+  80:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+  81:../SSC/Src/NRMK_Indy_Tool.c **** /**
+  82:../SSC/Src/NRMK_Indy_Tool.c ****  \return     0, NOERROR_INWORK
+  83:../SSC/Src/NRMK_Indy_Tool.c **** 
+  84:../SSC/Src/NRMK_Indy_Tool.c ****  \brief    The function is called in the state transition from PREEOP to INIT
+  85:../SSC/Src/NRMK_Indy_Tool.c ****              to stop the mailbox handler. This functions informs the application
+  86:../SSC/Src/NRMK_Indy_Tool.c ****              about the state transition, the application cannot refuse
+  87:../SSC/Src/NRMK_Indy_Tool.c ****              the state transition.
+  88:../SSC/Src/NRMK_Indy_Tool.c **** 
+  89:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+  90:../SSC/Src/NRMK_Indy_Tool.c **** 
+  91:../SSC/Src/NRMK_Indy_Tool.c **** void FWUPDATE_StateTransitionInit(void);
+  92:../SSC/Src/NRMK_Indy_Tool.c **** UINT16 APPL_StopMailboxHandler(void)
+  93:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 205              	 .loc 1 93 0
+ 206              	 .cfi_startproc
+ 207              	 
+ 208              	 
+ 209 0000 80B5     	 push {r7,lr}
+ 210              	.LCFI10:
+ 211              	 .cfi_def_cfa_offset 8
+ 212              	 .cfi_offset 7,-8
+ 213              	 .cfi_offset 14,-4
+ 214 0002 00AF     	 add r7,sp,#0
+ 215              	.LCFI11:
+ 216              	 .cfi_def_cfa_register 7
+  94:../SSC/Src/NRMK_Indy_Tool.c **** 	FWUPDATE_StateTransitionInit();
+ 217              	 .loc 1 94 0
+ 218 0004 FFF7FEFF 	 bl FWUPDATE_StateTransitionInit
+  95:../SSC/Src/NRMK_Indy_Tool.c ****     return ALSTATUSCODE_NOERROR;
+ 219              	 .loc 1 95 0
+ 220 0008 0023     	 movs r3,#0
+  96:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 221              	 .loc 1 96 0
+ 222 000a 1846     	 mov r0,r3
+ 223 000c 80BD     	 pop {r7,pc}
+ 224              	 .cfi_endproc
+ 225              	.LFE709:
+ 227 000e 00BF     	 .section .text.APPL_StartInputHandler,"ax",%progbits
+ 228              	 .align 2
+ 229              	 .global APPL_StartInputHandler
+ 230              	 .thumb
+ 231              	 .thumb_func
+ 233              	APPL_StartInputHandler:
+ 234              	.LFB710:
+  97:../SSC/Src/NRMK_Indy_Tool.c **** 
+  98:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+  99:../SSC/Src/NRMK_Indy_Tool.c **** /**
+ 100:../SSC/Src/NRMK_Indy_Tool.c ****  \param    pIntMask    pointer to the AL Event Mask which will be written to the AL event Mask
+ 101:../SSC/Src/NRMK_Indy_Tool.c ****                         register (0x204) when this function is succeeded. The event mask can be ada
+ 102:../SSC/Src/NRMK_Indy_Tool.c ****                         in this function
+ 103:../SSC/Src/NRMK_Indy_Tool.c ****  \return    AL Status Code (see ecatslv.h ALSTATUSCODE_....)
+ 104:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 105:../SSC/Src/NRMK_Indy_Tool.c ****  \brief    The function is called in the state transition from PREOP to SAFEOP when
+ 106:../SSC/Src/NRMK_Indy_Tool.c ****            all general settings were checked to start the input handler. This function
+ 107:../SSC/Src/NRMK_Indy_Tool.c ****            informs the application about the state transition, the application can refuse
+ 108:../SSC/Src/NRMK_Indy_Tool.c ****            the state transition when returning an AL Status error code.
+ 109:../SSC/Src/NRMK_Indy_Tool.c ****            The return code NOERROR_INWORK can be used, if the application cannot confirm
+ 110:../SSC/Src/NRMK_Indy_Tool.c ****            the state transition immediately, in that case the application need to be complete 
+ 111:../SSC/Src/NRMK_Indy_Tool.c ****            the transition by calling ECAT_StateChange.
+ 112:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 113:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 114:../SSC/Src/NRMK_Indy_Tool.c **** UINT16 APPL_StartInputHandler(UINT16 *pIntMask)
+ 115:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 235              	 .loc 1 115 0
+ 236              	 .cfi_startproc
+ 237              	 
+ 238              	 
+ 239              	 
+ 240 0000 80B4     	 push {r7}
+ 241              	.LCFI12:
+ 242              	 .cfi_def_cfa_offset 4
+ 243              	 .cfi_offset 7,-4
+ 244 0002 83B0     	 sub sp,sp,#12
+ 245              	.LCFI13:
+ 246              	 .cfi_def_cfa_offset 16
+ 247 0004 00AF     	 add r7,sp,#0
+ 248              	.LCFI14:
+ 249              	 .cfi_def_cfa_register 7
+ 250 0006 7860     	 str r0,[r7,#4]
+ 116:../SSC/Src/NRMK_Indy_Tool.c ****     return ALSTATUSCODE_NOERROR;
+ 251              	 .loc 1 116 0
+ 252 0008 0023     	 movs r3,#0
+ 117:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 253              	 .loc 1 117 0
+ 254 000a 1846     	 mov r0,r3
+ 255 000c 0C37     	 adds r7,r7,#12
+ 256              	.LCFI15:
+ 257              	 .cfi_def_cfa_offset 4
+ 258 000e BD46     	 mov sp,r7
+ 259              	.LCFI16:
+ 260              	 .cfi_def_cfa_register 13
+ 261              	 
+ 262 0010 5DF8047B 	 ldr r7,[sp],#4
+ 263              	.LCFI17:
+ 264              	 .cfi_restore 7
+ 265              	 .cfi_def_cfa_offset 0
+ 266 0014 7047     	 bx lr
+ 267              	 .cfi_endproc
+ 268              	.LFE710:
+ 270 0016 00BF     	 .section .text.APPL_StopInputHandler,"ax",%progbits
+ 271              	 .align 2
+ 272              	 .global APPL_StopInputHandler
+ 273              	 .thumb
+ 274              	 .thumb_func
+ 276              	APPL_StopInputHandler:
+ 277              	.LFB711:
+ 118:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 119:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 120:../SSC/Src/NRMK_Indy_Tool.c **** /**
+ 121:../SSC/Src/NRMK_Indy_Tool.c ****  \return     0, NOERROR_INWORK
+ 122:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 123:../SSC/Src/NRMK_Indy_Tool.c ****  \brief    The function is called in the state transition from SAFEOP to PREEOP
+ 124:../SSC/Src/NRMK_Indy_Tool.c ****              to stop the input handler. This functions informs the application
+ 125:../SSC/Src/NRMK_Indy_Tool.c ****              about the state transition, the application cannot refuse
+ 126:../SSC/Src/NRMK_Indy_Tool.c ****              the state transition.
+ 127:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 128:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 129:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 130:../SSC/Src/NRMK_Indy_Tool.c **** UINT16 APPL_StopInputHandler(void)
+ 131:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 278              	 .loc 1 131 0
+ 279              	 .cfi_startproc
+ 280              	 
+ 281              	 
+ 282              	 
+ 283 0000 80B4     	 push {r7}
+ 284              	.LCFI18:
+ 285              	 .cfi_def_cfa_offset 4
+ 286              	 .cfi_offset 7,-4
+ 287 0002 00AF     	 add r7,sp,#0
+ 288              	.LCFI19:
+ 289              	 .cfi_def_cfa_register 7
+ 132:../SSC/Src/NRMK_Indy_Tool.c ****     return ALSTATUSCODE_NOERROR;
+ 290              	 .loc 1 132 0
+ 291 0004 0023     	 movs r3,#0
+ 133:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 292              	 .loc 1 133 0
+ 293 0006 1846     	 mov r0,r3
+ 294 0008 BD46     	 mov sp,r7
+ 295              	.LCFI20:
+ 296              	 .cfi_def_cfa_register 13
+ 297              	 
+ 298 000a 5DF8047B 	 ldr r7,[sp],#4
+ 299              	.LCFI21:
+ 300              	 .cfi_restore 7
+ 301              	 .cfi_def_cfa_offset 0
+ 302 000e 7047     	 bx lr
+ 303              	 .cfi_endproc
+ 304              	.LFE711:
+ 306              	 .section .text.APPL_StartOutputHandler,"ax",%progbits
+ 307              	 .align 2
+ 308              	 .global APPL_StartOutputHandler
+ 309              	 .thumb
+ 310              	 .thumb_func
+ 312              	APPL_StartOutputHandler:
+ 313              	.LFB712:
+ 134:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 135:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 136:../SSC/Src/NRMK_Indy_Tool.c **** /**
+ 137:../SSC/Src/NRMK_Indy_Tool.c ****  \return    AL Status Code (see ecatslv.h ALSTATUSCODE_....)
+ 138:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 139:../SSC/Src/NRMK_Indy_Tool.c ****  \brief    The function is called in the state transition from SAFEOP to OP when
+ 140:../SSC/Src/NRMK_Indy_Tool.c ****              all general settings were checked to start the output handler. This function
+ 141:../SSC/Src/NRMK_Indy_Tool.c ****              informs the application about the state transition, the application can refuse
+ 142:../SSC/Src/NRMK_Indy_Tool.c ****              the state transition when returning an AL Status error code.
+ 143:../SSC/Src/NRMK_Indy_Tool.c ****            The return code NOERROR_INWORK can be used, if the application cannot confirm
+ 144:../SSC/Src/NRMK_Indy_Tool.c ****            the state transition immediately, in that case the application need to be complete 
+ 145:../SSC/Src/NRMK_Indy_Tool.c ****            the transition by calling ECAT_StateChange.
+ 146:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 147:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 148:../SSC/Src/NRMK_Indy_Tool.c **** UINT16 APPL_StartOutputHandler(void)
+ 149:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 314              	 .loc 1 149 0
+ 315              	 .cfi_startproc
+ 316              	 
+ 317              	 
+ 318              	 
+ 319 0000 80B4     	 push {r7}
+ 320              	.LCFI22:
+ 321              	 .cfi_def_cfa_offset 4
+ 322              	 .cfi_offset 7,-4
+ 323 0002 00AF     	 add r7,sp,#0
+ 324              	.LCFI23:
+ 325              	 .cfi_def_cfa_register 7
+ 150:../SSC/Src/NRMK_Indy_Tool.c ****     return ALSTATUSCODE_NOERROR;
+ 326              	 .loc 1 150 0
+ 327 0004 0023     	 movs r3,#0
+ 151:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 328              	 .loc 1 151 0
+ 329 0006 1846     	 mov r0,r3
+ 330 0008 BD46     	 mov sp,r7
+ 331              	.LCFI24:
+ 332              	 .cfi_def_cfa_register 13
+ 333              	 
+ 334 000a 5DF8047B 	 ldr r7,[sp],#4
+ 335              	.LCFI25:
+ 336              	 .cfi_restore 7
+ 337              	 .cfi_def_cfa_offset 0
+ 338 000e 7047     	 bx lr
+ 339              	 .cfi_endproc
+ 340              	.LFE712:
+ 342              	 .section .text.APPL_StopOutputHandler,"ax",%progbits
+ 343              	 .align 2
+ 344              	 .global APPL_StopOutputHandler
+ 345              	 .thumb
+ 346              	 .thumb_func
+ 348              	APPL_StopOutputHandler:
+ 349              	.LFB713:
+ 152:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 153:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 154:../SSC/Src/NRMK_Indy_Tool.c **** /**
+ 155:../SSC/Src/NRMK_Indy_Tool.c ****  \return     0, NOERROR_INWORK
+ 156:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 157:../SSC/Src/NRMK_Indy_Tool.c ****  \brief    The function is called in the state transition from OP to SAFEOP
+ 158:../SSC/Src/NRMK_Indy_Tool.c ****              to stop the output handler. This functions informs the application
+ 159:../SSC/Src/NRMK_Indy_Tool.c ****              about the state transition, the application cannot refuse
+ 160:../SSC/Src/NRMK_Indy_Tool.c ****              the state transition.
+ 161:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 162:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 163:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 164:../SSC/Src/NRMK_Indy_Tool.c **** UINT16 APPL_StopOutputHandler(void)
+ 165:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 350              	 .loc 1 165 0
+ 351              	 .cfi_startproc
+ 352              	 
+ 353              	 
+ 354              	 
+ 355 0000 80B4     	 push {r7}
+ 356              	.LCFI26:
+ 357              	 .cfi_def_cfa_offset 4
+ 358              	 .cfi_offset 7,-4
+ 359 0002 00AF     	 add r7,sp,#0
+ 360              	.LCFI27:
+ 361              	 .cfi_def_cfa_register 7
+ 166:../SSC/Src/NRMK_Indy_Tool.c ****     return ALSTATUSCODE_NOERROR;
+ 362              	 .loc 1 166 0
+ 363 0004 0023     	 movs r3,#0
+ 167:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 364              	 .loc 1 167 0
+ 365 0006 1846     	 mov r0,r3
+ 366 0008 BD46     	 mov sp,r7
+ 367              	.LCFI28:
+ 368              	 .cfi_def_cfa_register 13
+ 369              	 
+ 370 000a 5DF8047B 	 ldr r7,[sp],#4
+ 371              	.LCFI29:
+ 372              	 .cfi_restore 7
+ 373              	 .cfi_def_cfa_offset 0
+ 374 000e 7047     	 bx lr
+ 375              	 .cfi_endproc
+ 376              	.LFE713:
+ 378              	 .section .text.APPL_GenerateMapping,"ax",%progbits
+ 379              	 .align 2
+ 380              	 .global APPL_GenerateMapping
+ 381              	 .thumb
+ 382              	 .thumb_func
+ 384              	APPL_GenerateMapping:
+ 385              	.LFB714:
+ 168:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 169:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 170:../SSC/Src/NRMK_Indy_Tool.c **** /**
+ 171:../SSC/Src/NRMK_Indy_Tool.c **** \return     0(ALSTATUSCODE_NOERROR), NOERROR_INWORK
+ 172:../SSC/Src/NRMK_Indy_Tool.c **** \param      pInputSize  pointer to save the input process data length
+ 173:../SSC/Src/NRMK_Indy_Tool.c **** \param      pOutputSize  pointer to save the output process data length
+ 174:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 175:../SSC/Src/NRMK_Indy_Tool.c **** \brief    This function calculates the process data sizes from the actual SM-PDO-Assign
+ 176:../SSC/Src/NRMK_Indy_Tool.c ****             and PDO mapping
+ 177:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 178:../SSC/Src/NRMK_Indy_Tool.c **** UINT16 APPL_GenerateMapping(UINT16 *pInputSize,UINT16 *pOutputSize)
+ 179:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 386              	 .loc 1 179 0
+ 387              	 .cfi_startproc
+ 388              	 
+ 389              	 
+ 390 0000 90B5     	 push {r4,r7,lr}
+ 391              	.LCFI30:
+ 392              	 .cfi_def_cfa_offset 12
+ 393              	 .cfi_offset 4,-12
+ 394              	 .cfi_offset 7,-8
+ 395              	 .cfi_offset 14,-4
+ 396 0002 89B0     	 sub sp,sp,#36
+ 397              	.LCFI31:
+ 398              	 .cfi_def_cfa_offset 48
+ 399 0004 00AF     	 add r7,sp,#0
+ 400              	.LCFI32:
+ 401              	 .cfi_def_cfa_register 7
+ 402 0006 7860     	 str r0,[r7,#4]
+ 403 0008 3960     	 str r1,[r7]
+ 180:../SSC/Src/NRMK_Indy_Tool.c ****     UINT16 result = ALSTATUSCODE_NOERROR;
+ 404              	 .loc 1 180 0
+ 405 000a 0023     	 movs r3,#0
+ 406 000c FB83     	 strh r3,[r7,#30]
+ 181:../SSC/Src/NRMK_Indy_Tool.c ****     UINT16 InputSize = 0;
+ 407              	 .loc 1 181 0
+ 408 000e 0023     	 movs r3,#0
+ 409 0010 BB83     	 strh r3,[r7,#28]
+ 182:../SSC/Src/NRMK_Indy_Tool.c ****     UINT16 OutputSize = 0;
+ 410              	 .loc 1 182 0
+ 411 0012 0023     	 movs r3,#0
+ 412 0014 7B83     	 strh r3,[r7,#26]
+ 183:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 184:../SSC/Src/NRMK_Indy_Tool.c **** #if COE_SUPPORTED
+ 185:../SSC/Src/NRMK_Indy_Tool.c ****     UINT16 PDOAssignEntryCnt = 0;
+ 413              	 .loc 1 185 0
+ 414 0016 0023     	 movs r3,#0
+ 415 0018 3B83     	 strh r3,[r7,#24]
+ 186:../SSC/Src/NRMK_Indy_Tool.c ****     OBJCONST TOBJECT OBJMEM * pPDO = NULL;
+ 416              	 .loc 1 186 0
+ 417 001a 0023     	 movs r3,#0
+ 418 001c 3B61     	 str r3,[r7,#16]
+ 187:../SSC/Src/NRMK_Indy_Tool.c ****     UINT16 PDOSubindex0 = 0;
+ 419              	 .loc 1 187 0
+ 420 001e 0023     	 movs r3,#0
+ 421 0020 FB81     	 strh r3,[r7,#14]
+ 188:../SSC/Src/NRMK_Indy_Tool.c ****     UINT32 *pPDOEntry = NULL;
+ 422              	 .loc 1 188 0
+ 423 0022 0023     	 movs r3,#0
+ 424 0024 BB60     	 str r3,[r7,#8]
+ 189:../SSC/Src/NRMK_Indy_Tool.c ****     UINT16 PDOEntryCnt = 0;
+ 425              	 .loc 1 189 0
+ 426 0026 0023     	 movs r3,#0
+ 427 0028 FB82     	 strh r3,[r7,#22]
+ 190:../SSC/Src/NRMK_Indy_Tool.c ****    
+ 191:../SSC/Src/NRMK_Indy_Tool.c ****     /*Scan object 0x1C12 RXPDO assign*/
+ 192:../SSC/Src/NRMK_Indy_Tool.c ****     for(PDOAssignEntryCnt = 0; PDOAssignEntryCnt < sRxPDOassign.u16SubIndex0; PDOAssignEntryCnt++)
+ 428              	 .loc 1 192 0
+ 429 002a 0023     	 movs r3,#0
+ 430 002c 3B83     	 strh r3,[r7,#24]
+ 431 002e 39E0     	 b .L15
+ 432              	.L21:
+ 193:../SSC/Src/NRMK_Indy_Tool.c ****     {
+ 194:../SSC/Src/NRMK_Indy_Tool.c ****         pPDO = OBJ_GetObjectHandle(sRxPDOassign.aEntries[PDOAssignEntryCnt]);
+ 433              	 .loc 1 194 0
+ 434 0030 3B8B     	 ldrh r3,[r7,#24]
+ 435 0032 4B4A     	 ldr r2,.L32
+ 436 0034 5B00     	 lsls r3,r3,#1
+ 437 0036 1344     	 add r3,r3,r2
+ 438 0038 5B88     	 ldrh r3,[r3,#2]
+ 439 003a 1846     	 mov r0,r3
+ 440 003c FFF7FEFF 	 bl OBJ_GetObjectHandle
+ 441 0040 3861     	 str r0,[r7,#16]
+ 195:../SSC/Src/NRMK_Indy_Tool.c ****         if(pPDO != NULL)
+ 442              	 .loc 1 195 0
+ 443 0042 3B69     	 ldr r3,[r7,#16]
+ 444 0044 002B     	 cmp r3,#0
+ 445 0046 25D0     	 beq .L16
+ 196:../SSC/Src/NRMK_Indy_Tool.c ****         {
+ 197:../SSC/Src/NRMK_Indy_Tool.c ****             PDOSubindex0 = *((UINT16 *)pPDO->pVarPtr);
+ 446              	 .loc 1 197 0
+ 447 0048 3B69     	 ldr r3,[r7,#16]
+ 448 004a 9B69     	 ldr r3,[r3,#24]
+ 449 004c 1B88     	 ldrh r3,[r3]
+ 450 004e FB81     	 strh r3,[r7,#14]
+ 198:../SSC/Src/NRMK_Indy_Tool.c ****             for(PDOEntryCnt = 0; PDOEntryCnt < PDOSubindex0; PDOEntryCnt++)
+ 451              	 .loc 1 198 0
+ 452 0050 0023     	 movs r3,#0
+ 453 0052 FB82     	 strh r3,[r7,#22]
+ 454 0054 19E0     	 b .L17
+ 455              	.L18:
+ 199:../SSC/Src/NRMK_Indy_Tool.c ****             {
+ 200:../SSC/Src/NRMK_Indy_Tool.c ****                 pPDOEntry = (UINT32 *)((UINT8 *)pPDO->pVarPtr + (OBJ_GetEntryOffset((PDOEntryCnt+1)
+ 456              	 .loc 1 200 0 discriminator 3
+ 457 0056 3B69     	 ldr r3,[r7,#16]
+ 458 0058 9C69     	 ldr r4,[r3,#24]
+ 459 005a FB8A     	 ldrh r3,[r7,#22]
+ 460 005c DBB2     	 uxtb r3,r3
+ 461 005e 0133     	 adds r3,r3,#1
+ 462 0060 DBB2     	 uxtb r3,r3
+ 463 0062 1846     	 mov r0,r3
+ 464 0064 3969     	 ldr r1,[r7,#16]
+ 465 0066 FFF7FEFF 	 bl OBJ_GetEntryOffset
+ 466 006a 0346     	 mov r3,r0
+ 467 006c DB08     	 lsrs r3,r3,#3
+ 468 006e 9BB2     	 uxth r3,r3
+ 469 0070 2344     	 add r3,r3,r4
+ 470 0072 BB60     	 str r3,[r7,#8]
+ 201:../SSC/Src/NRMK_Indy_Tool.c ****                 // we increment the expected output size depending on the mapped Entry
+ 202:../SSC/Src/NRMK_Indy_Tool.c ****                 OutputSize += (UINT16) ((*pPDOEntry) & 0xFF);
+ 471              	 .loc 1 202 0 discriminator 3
+ 472 0074 BB68     	 ldr r3,[r7,#8]
+ 473 0076 1B68     	 ldr r3,[r3]
+ 474 0078 9BB2     	 uxth r3,r3
+ 475 007a DBB2     	 uxtb r3,r3
+ 476 007c 9AB2     	 uxth r2,r3
+ 477 007e 7B8B     	 ldrh r3,[r7,#26]
+ 478 0080 1344     	 add r3,r3,r2
+ 479 0082 7B83     	 strh r3,[r7,#26]
+ 198:../SSC/Src/NRMK_Indy_Tool.c ****             {
+ 480              	 .loc 1 198 0 discriminator 3
+ 481 0084 FB8A     	 ldrh r3,[r7,#22]
+ 482 0086 0133     	 adds r3,r3,#1
+ 483 0088 FB82     	 strh r3,[r7,#22]
+ 484              	.L17:
+ 198:../SSC/Src/NRMK_Indy_Tool.c ****             {
+ 485              	 .loc 1 198 0 is_stmt 0 discriminator 1
+ 486 008a FA8A     	 ldrh r2,[r7,#22]
+ 487 008c FB89     	 ldrh r3,[r7,#14]
+ 488 008e 9A42     	 cmp r2,r3
+ 489 0090 E1D3     	 bcc .L18
+ 490 0092 04E0     	 b .L30
+ 491              	.L16:
+ 203:../SSC/Src/NRMK_Indy_Tool.c ****             }
+ 204:../SSC/Src/NRMK_Indy_Tool.c ****         }
+ 205:../SSC/Src/NRMK_Indy_Tool.c ****         else
+ 206:../SSC/Src/NRMK_Indy_Tool.c ****         {
+ 207:../SSC/Src/NRMK_Indy_Tool.c ****             /*assigned PDO was not found in object dictionary. return invalid mapping*/
+ 208:../SSC/Src/NRMK_Indy_Tool.c ****             OutputSize = 0;
+ 492              	 .loc 1 208 0 is_stmt 1
+ 493 0094 0023     	 movs r3,#0
+ 494 0096 7B83     	 strh r3,[r7,#26]
+ 209:../SSC/Src/NRMK_Indy_Tool.c ****             result = ALSTATUSCODE_INVALIDOUTPUTMAPPING;
+ 495              	 .loc 1 209 0
+ 496 0098 2523     	 movs r3,#37
+ 497 009a FB83     	 strh r3,[r7,#30]
+ 210:../SSC/Src/NRMK_Indy_Tool.c ****             break;
+ 498              	 .loc 1 210 0
+ 499 009c 07E0     	 b .L20
+ 500              	.L30:
+ 192:../SSC/Src/NRMK_Indy_Tool.c ****     {
+ 501              	 .loc 1 192 0 discriminator 2
+ 502 009e 3B8B     	 ldrh r3,[r7,#24]
+ 503 00a0 0133     	 adds r3,r3,#1
+ 504 00a2 3B83     	 strh r3,[r7,#24]
+ 505              	.L15:
+ 192:../SSC/Src/NRMK_Indy_Tool.c ****     {
+ 506              	 .loc 1 192 0 is_stmt 0 discriminator 1
+ 507 00a4 2E4B     	 ldr r3,.L32
+ 508 00a6 1B88     	 ldrh r3,[r3]
+ 509 00a8 3A8B     	 ldrh r2,[r7,#24]
+ 510 00aa 9A42     	 cmp r2,r3
+ 511 00ac C0D3     	 bcc .L21
+ 512              	.L20:
+ 211:../SSC/Src/NRMK_Indy_Tool.c ****         }
+ 212:../SSC/Src/NRMK_Indy_Tool.c ****     }
+ 213:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 214:../SSC/Src/NRMK_Indy_Tool.c ****     OutputSize = (OutputSize + 7) >> 3;
+ 513              	 .loc 1 214 0 is_stmt 1
+ 514 00ae 7B8B     	 ldrh r3,[r7,#26]
+ 515 00b0 0733     	 adds r3,r3,#7
+ 516 00b2 DB10     	 asrs r3,r3,#3
+ 517 00b4 7B83     	 strh r3,[r7,#26]
+ 215:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 216:../SSC/Src/NRMK_Indy_Tool.c ****     if(result == 0)
+ 518              	 .loc 1 216 0
+ 519 00b6 FB8B     	 ldrh r3,[r7,#30]
+ 520 00b8 002B     	 cmp r3,#0
+ 521 00ba 41D1     	 bne .L22
+ 217:../SSC/Src/NRMK_Indy_Tool.c ****     {
+ 218:../SSC/Src/NRMK_Indy_Tool.c ****         /*Scan Object 0x1C13 TXPDO assign*/
+ 219:../SSC/Src/NRMK_Indy_Tool.c ****         for(PDOAssignEntryCnt = 0; PDOAssignEntryCnt < sTxPDOassign.u16SubIndex0; PDOAssignEntryCnt
+ 522              	 .loc 1 219 0
+ 523 00bc 0023     	 movs r3,#0
+ 524 00be 3B83     	 strh r3,[r7,#24]
+ 525 00c0 39E0     	 b .L23
+ 526              	.L28:
+ 220:../SSC/Src/NRMK_Indy_Tool.c ****         {
+ 221:../SSC/Src/NRMK_Indy_Tool.c ****             pPDO = OBJ_GetObjectHandle(sTxPDOassign.aEntries[PDOAssignEntryCnt]);
+ 527              	 .loc 1 221 0
+ 528 00c2 3B8B     	 ldrh r3,[r7,#24]
+ 529 00c4 274A     	 ldr r2,.L32+4
+ 530 00c6 5B00     	 lsls r3,r3,#1
+ 531 00c8 1344     	 add r3,r3,r2
+ 532 00ca 5B88     	 ldrh r3,[r3,#2]
+ 533 00cc 1846     	 mov r0,r3
+ 534 00ce FFF7FEFF 	 bl OBJ_GetObjectHandle
+ 535 00d2 3861     	 str r0,[r7,#16]
+ 222:../SSC/Src/NRMK_Indy_Tool.c ****             if(pPDO != NULL)
+ 536              	 .loc 1 222 0
+ 537 00d4 3B69     	 ldr r3,[r7,#16]
+ 538 00d6 002B     	 cmp r3,#0
+ 539 00d8 25D0     	 beq .L24
+ 223:../SSC/Src/NRMK_Indy_Tool.c ****             {
+ 224:../SSC/Src/NRMK_Indy_Tool.c ****                 PDOSubindex0 = *((UINT16 *)pPDO->pVarPtr);
+ 540              	 .loc 1 224 0
+ 541 00da 3B69     	 ldr r3,[r7,#16]
+ 542 00dc 9B69     	 ldr r3,[r3,#24]
+ 543 00de 1B88     	 ldrh r3,[r3]
+ 544 00e0 FB81     	 strh r3,[r7,#14]
+ 225:../SSC/Src/NRMK_Indy_Tool.c ****                 for(PDOEntryCnt = 0; PDOEntryCnt < PDOSubindex0; PDOEntryCnt++)
+ 545              	 .loc 1 225 0
+ 546 00e2 0023     	 movs r3,#0
+ 547 00e4 FB82     	 strh r3,[r7,#22]
+ 548 00e6 19E0     	 b .L25
+ 549              	.L26:
+ 226:../SSC/Src/NRMK_Indy_Tool.c ****                 {
+ 227:../SSC/Src/NRMK_Indy_Tool.c ****                     pPDOEntry = (UINT32 *)((UINT8 *)pPDO->pVarPtr + (OBJ_GetEntryOffset((PDOEntryCn
+ 550              	 .loc 1 227 0 discriminator 3
+ 551 00e8 3B69     	 ldr r3,[r7,#16]
+ 552 00ea 9C69     	 ldr r4,[r3,#24]
+ 553 00ec FB8A     	 ldrh r3,[r7,#22]
+ 554 00ee DBB2     	 uxtb r3,r3
+ 555 00f0 0133     	 adds r3,r3,#1
+ 556 00f2 DBB2     	 uxtb r3,r3
+ 557 00f4 1846     	 mov r0,r3
+ 558 00f6 3969     	 ldr r1,[r7,#16]
+ 559 00f8 FFF7FEFF 	 bl OBJ_GetEntryOffset
+ 560 00fc 0346     	 mov r3,r0
+ 561 00fe DB08     	 lsrs r3,r3,#3
+ 562 0100 9BB2     	 uxth r3,r3
+ 563 0102 2344     	 add r3,r3,r4
+ 564 0104 BB60     	 str r3,[r7,#8]
+ 228:../SSC/Src/NRMK_Indy_Tool.c ****                     // we increment the expected output size depending on the mapped Entry
+ 229:../SSC/Src/NRMK_Indy_Tool.c ****                     InputSize += (UINT16) ((*pPDOEntry) & 0xFF);
+ 565              	 .loc 1 229 0 discriminator 3
+ 566 0106 BB68     	 ldr r3,[r7,#8]
+ 567 0108 1B68     	 ldr r3,[r3]
+ 568 010a 9BB2     	 uxth r3,r3
+ 569 010c DBB2     	 uxtb r3,r3
+ 570 010e 9AB2     	 uxth r2,r3
+ 571 0110 BB8B     	 ldrh r3,[r7,#28]
+ 572 0112 1344     	 add r3,r3,r2
+ 573 0114 BB83     	 strh r3,[r7,#28]
+ 225:../SSC/Src/NRMK_Indy_Tool.c ****                 {
+ 574              	 .loc 1 225 0 discriminator 3
+ 575 0116 FB8A     	 ldrh r3,[r7,#22]
+ 576 0118 0133     	 adds r3,r3,#1
+ 577 011a FB82     	 strh r3,[r7,#22]
+ 578              	.L25:
+ 225:../SSC/Src/NRMK_Indy_Tool.c ****                 {
+ 579              	 .loc 1 225 0 is_stmt 0 discriminator 1
+ 580 011c FA8A     	 ldrh r2,[r7,#22]
+ 581 011e FB89     	 ldrh r3,[r7,#14]
+ 582 0120 9A42     	 cmp r2,r3
+ 583 0122 E1D3     	 bcc .L26
+ 584 0124 04E0     	 b .L31
+ 585              	.L24:
+ 230:../SSC/Src/NRMK_Indy_Tool.c ****                 }
+ 231:../SSC/Src/NRMK_Indy_Tool.c ****             }
+ 232:../SSC/Src/NRMK_Indy_Tool.c ****             else
+ 233:../SSC/Src/NRMK_Indy_Tool.c ****             {
+ 234:../SSC/Src/NRMK_Indy_Tool.c ****                 /*assigned PDO was not found in object dictionary. return invalid mapping*/
+ 235:../SSC/Src/NRMK_Indy_Tool.c ****                 InputSize = 0;
+ 586              	 .loc 1 235 0 is_stmt 1
+ 587 0126 0023     	 movs r3,#0
+ 588 0128 BB83     	 strh r3,[r7,#28]
+ 236:../SSC/Src/NRMK_Indy_Tool.c ****                 result = ALSTATUSCODE_INVALIDINPUTMAPPING;
+ 589              	 .loc 1 236 0
+ 590 012a 2423     	 movs r3,#36
+ 591 012c FB83     	 strh r3,[r7,#30]
+ 237:../SSC/Src/NRMK_Indy_Tool.c ****                 break;
+ 592              	 .loc 1 237 0
+ 593 012e 07E0     	 b .L22
+ 594              	.L31:
+ 219:../SSC/Src/NRMK_Indy_Tool.c ****         {
+ 595              	 .loc 1 219 0 discriminator 2
+ 596 0130 3B8B     	 ldrh r3,[r7,#24]
+ 597 0132 0133     	 adds r3,r3,#1
+ 598 0134 3B83     	 strh r3,[r7,#24]
+ 599              	.L23:
+ 219:../SSC/Src/NRMK_Indy_Tool.c ****         {
+ 600              	 .loc 1 219 0 is_stmt 0 discriminator 1
+ 601 0136 0B4B     	 ldr r3,.L32+4
+ 602 0138 1B88     	 ldrh r3,[r3]
+ 603 013a 3A8B     	 ldrh r2,[r7,#24]
+ 604 013c 9A42     	 cmp r2,r3
+ 605 013e C0D3     	 bcc .L28
+ 606              	.L22:
+ 238:../SSC/Src/NRMK_Indy_Tool.c ****             }
+ 239:../SSC/Src/NRMK_Indy_Tool.c ****         }
+ 240:../SSC/Src/NRMK_Indy_Tool.c ****     }
+ 241:../SSC/Src/NRMK_Indy_Tool.c ****     InputSize = (InputSize + 7) >> 3;
+ 607              	 .loc 1 241 0 is_stmt 1
+ 608 0140 BB8B     	 ldrh r3,[r7,#28]
+ 609 0142 0733     	 adds r3,r3,#7
+ 610 0144 DB10     	 asrs r3,r3,#3
+ 611 0146 BB83     	 strh r3,[r7,#28]
+ 242:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 243:../SSC/Src/NRMK_Indy_Tool.c **** #else
+ 244:../SSC/Src/NRMK_Indy_Tool.c **** #if _WIN32
+ 245:../SSC/Src/NRMK_Indy_Tool.c ****    #pragma message ("Warning: Define 'InputSize' and 'OutputSize'.")
+ 246:../SSC/Src/NRMK_Indy_Tool.c **** #else
+ 247:../SSC/Src/NRMK_Indy_Tool.c ****     #warning "Define 'InputSize' and 'OutputSize'."
+ 248:../SSC/Src/NRMK_Indy_Tool.c **** #endif
+ 249:../SSC/Src/NRMK_Indy_Tool.c **** #endif
+ 250:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 251:../SSC/Src/NRMK_Indy_Tool.c ****     *pInputSize = InputSize;
+ 612              	 .loc 1 251 0
+ 613 0148 7B68     	 ldr r3,[r7,#4]
+ 614 014a BA8B     	 ldrh r2,[r7,#28]
+ 615 014c 1A80     	 strh r2,[r3]
+ 252:../SSC/Src/NRMK_Indy_Tool.c ****     *pOutputSize = OutputSize;
+ 616              	 .loc 1 252 0
+ 617 014e 3B68     	 ldr r3,[r7]
+ 618 0150 7A8B     	 ldrh r2,[r7,#26]
+ 619 0152 1A80     	 strh r2,[r3]
+ 253:../SSC/Src/NRMK_Indy_Tool.c ****     return result;
+ 620              	 .loc 1 253 0
+ 621 0154 FB8B     	 ldrh r3,[r7,#30]
+ 254:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 622              	 .loc 1 254 0
+ 623 0156 1846     	 mov r0,r3
+ 624 0158 2437     	 adds r7,r7,#36
+ 625              	.LCFI33:
+ 626              	 .cfi_def_cfa_offset 12
+ 627 015a BD46     	 mov sp,r7
+ 628              	.LCFI34:
+ 629              	 .cfi_def_cfa_register 13
+ 630              	 
+ 631 015c 90BD     	 pop {r4,r7,pc}
+ 632              	.L33:
+ 633 015e 00BF     	 .align 2
+ 634              	.L32:
+ 635 0160 00000000 	 .word sRxPDOassign
+ 636 0164 00000000 	 .word sTxPDOassign
+ 637              	 .cfi_endproc
+ 638              	.LFE714:
+ 640              	 .section .text.APPL_InputMapping,"ax",%progbits
+ 641              	 .align 2
+ 642              	 .global APPL_InputMapping
+ 643              	 .thumb
+ 644              	 .thumb_func
+ 646              	APPL_InputMapping:
+ 647              	.LFB715:
+ 255:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 256:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 257:../SSC/Src/NRMK_Indy_Tool.c **** /**
+ 258:../SSC/Src/NRMK_Indy_Tool.c **** \param      pData  pointer to input process data
+ 259:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 260:../SSC/Src/NRMK_Indy_Tool.c **** \brief      This function will copies the inputs from the local memory to the ESC memory
+ 261:../SSC/Src/NRMK_Indy_Tool.c ****             to the hardware
+ 262:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 263:../SSC/Src/NRMK_Indy_Tool.c **** void APPL_InputMapping(UINT16* pData)
+ 264:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 648              	 .loc 1 264 0
+ 649              	 .cfi_startproc
+ 650              	 
+ 651              	 
+ 652              	 
+ 653 0000 80B4     	 push {r7}
+ 654              	.LCFI35:
+ 655              	 .cfi_def_cfa_offset 4
+ 656              	 .cfi_offset 7,-4
+ 657 0002 85B0     	 sub sp,sp,#20
+ 658              	.LCFI36:
+ 659              	 .cfi_def_cfa_offset 24
+ 660 0004 00AF     	 add r7,sp,#0
+ 661              	.LCFI37:
+ 662              	 .cfi_def_cfa_register 7
+ 663 0006 7860     	 str r0,[r7,#4]
+ 265:../SSC/Src/NRMK_Indy_Tool.c **** 	pdo_in_process=1;
+ 664              	 .loc 1 265 0
+ 665 0008 794B     	 ldr r3,.L35
+ 666 000a 0122     	 movs r2,#1
+ 667 000c 1A70     	 strb r2,[r3]
+ 266:../SSC/Src/NRMK_Indy_Tool.c **** 	UINT8 *pTmpData = (UINT8 *)pData;
+ 668              	 .loc 1 266 0
+ 669 000e 7B68     	 ldr r3,[r7,#4]
+ 670 0010 FB60     	 str r3,[r7,#12]
+ 267:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 268:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.IStatus & 0xFF);
+ 671              	 .loc 1 268 0
+ 672 0012 FB68     	 ldr r3,[r7,#12]
+ 673 0014 5A1C     	 adds r2,r3,#1
+ 674 0016 FA60     	 str r2,[r7,#12]
+ 675 0018 764A     	 ldr r2,.L35+4
+ 676 001a 9278     	 ldrb r2,[r2,#2]
+ 677 001c 1A70     	 strb r2,[r3]
+ 269:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.IButton & 0xFF);
+ 678              	 .loc 1 269 0
+ 679 001e FB68     	 ldr r3,[r7,#12]
+ 680 0020 5A1C     	 adds r2,r3,#1
+ 681 0022 FA60     	 str r2,[r7,#12]
+ 682 0024 734A     	 ldr r2,.L35+4
+ 683 0026 D278     	 ldrb r2,[r2,#3]
+ 684 0028 1A70     	 strb r2,[r3]
+ 270:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 271:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Fx & 0xFF) >> 0;
+ 685              	 .loc 1 271 0
+ 686 002a FB68     	 ldr r3,[r7,#12]
+ 687 002c 5A1C     	 adds r2,r3,#1
+ 688 002e FA60     	 str r2,[r7,#12]
+ 689 0030 704A     	 ldr r2,.L35+4
+ 690 0032 9288     	 ldrh r2,[r2,#4]
+ 691 0034 D2B2     	 uxtb r2,r2
+ 692 0036 1A70     	 strb r2,[r3]
+ 272:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Fx & 0xFF00) >> 8;
+ 693              	 .loc 1 272 0
+ 694 0038 FB68     	 ldr r3,[r7,#12]
+ 695 003a 5A1C     	 adds r2,r3,#1
+ 696 003c FA60     	 str r2,[r7,#12]
+ 697 003e 6D4A     	 ldr r2,.L35+4
+ 698 0040 9288     	 ldrh r2,[r2,#4]
+ 699 0042 12B2     	 sxth r2,r2
+ 700 0044 02F47F42 	 and r2,r2,#65280
+ 701 0048 1212     	 asrs r2,r2,#8
+ 702 004a D2B2     	 uxtb r2,r2
+ 703 004c 1A70     	 strb r2,[r3]
+ 273:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Fy & 0xFF) >> 0;
+ 704              	 .loc 1 273 0
+ 705 004e FB68     	 ldr r3,[r7,#12]
+ 706 0050 5A1C     	 adds r2,r3,#1
+ 707 0052 FA60     	 str r2,[r7,#12]
+ 708 0054 674A     	 ldr r2,.L35+4
+ 709 0056 D288     	 ldrh r2,[r2,#6]
+ 710 0058 D2B2     	 uxtb r2,r2
+ 711 005a 1A70     	 strb r2,[r3]
+ 274:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Fy & 0xFF00) >> 8;
+ 712              	 .loc 1 274 0
+ 713 005c FB68     	 ldr r3,[r7,#12]
+ 714 005e 5A1C     	 adds r2,r3,#1
+ 715 0060 FA60     	 str r2,[r7,#12]
+ 716 0062 644A     	 ldr r2,.L35+4
+ 717 0064 D288     	 ldrh r2,[r2,#6]
+ 718 0066 12B2     	 sxth r2,r2
+ 719 0068 02F47F42 	 and r2,r2,#65280
+ 720 006c 1212     	 asrs r2,r2,#8
+ 721 006e D2B2     	 uxtb r2,r2
+ 722 0070 1A70     	 strb r2,[r3]
+ 275:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Fz & 0xFF) >> 0;
+ 723              	 .loc 1 275 0
+ 724 0072 FB68     	 ldr r3,[r7,#12]
+ 725 0074 5A1C     	 adds r2,r3,#1
+ 726 0076 FA60     	 str r2,[r7,#12]
+ 727 0078 5E4A     	 ldr r2,.L35+4
+ 728 007a 1289     	 ldrh r2,[r2,#8]
+ 729 007c D2B2     	 uxtb r2,r2
+ 730 007e 1A70     	 strb r2,[r3]
+ 276:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Fz & 0xFF00) >> 8;
+ 731              	 .loc 1 276 0
+ 732 0080 FB68     	 ldr r3,[r7,#12]
+ 733 0082 5A1C     	 adds r2,r3,#1
+ 734 0084 FA60     	 str r2,[r7,#12]
+ 735 0086 5B4A     	 ldr r2,.L35+4
+ 736 0088 1289     	 ldrh r2,[r2,#8]
+ 737 008a 12B2     	 sxth r2,r2
+ 738 008c 02F47F42 	 and r2,r2,#65280
+ 739 0090 1212     	 asrs r2,r2,#8
+ 740 0092 D2B2     	 uxtb r2,r2
+ 741 0094 1A70     	 strb r2,[r3]
+ 277:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 278:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Tx & 0xFF) >> 0;
+ 742              	 .loc 1 278 0
+ 743 0096 FB68     	 ldr r3,[r7,#12]
+ 744 0098 5A1C     	 adds r2,r3,#1
+ 745 009a FA60     	 str r2,[r7,#12]
+ 746 009c 554A     	 ldr r2,.L35+4
+ 747 009e 5289     	 ldrh r2,[r2,#10]
+ 748 00a0 D2B2     	 uxtb r2,r2
+ 749 00a2 1A70     	 strb r2,[r3]
+ 279:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Tx & 0xFF00) >> 8;
+ 750              	 .loc 1 279 0
+ 751 00a4 FB68     	 ldr r3,[r7,#12]
+ 752 00a6 5A1C     	 adds r2,r3,#1
+ 753 00a8 FA60     	 str r2,[r7,#12]
+ 754 00aa 524A     	 ldr r2,.L35+4
+ 755 00ac 5289     	 ldrh r2,[r2,#10]
+ 756 00ae 12B2     	 sxth r2,r2
+ 757 00b0 02F47F42 	 and r2,r2,#65280
+ 758 00b4 1212     	 asrs r2,r2,#8
+ 759 00b6 D2B2     	 uxtb r2,r2
+ 760 00b8 1A70     	 strb r2,[r3]
+ 280:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Ty & 0xFF) >> 0;
+ 761              	 .loc 1 280 0
+ 762 00ba FB68     	 ldr r3,[r7,#12]
+ 763 00bc 5A1C     	 adds r2,r3,#1
+ 764 00be FA60     	 str r2,[r7,#12]
+ 765 00c0 4C4A     	 ldr r2,.L35+4
+ 766 00c2 9289     	 ldrh r2,[r2,#12]
+ 767 00c4 D2B2     	 uxtb r2,r2
+ 768 00c6 1A70     	 strb r2,[r3]
+ 281:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Ty & 0xFF00) >> 8;
+ 769              	 .loc 1 281 0
+ 770 00c8 FB68     	 ldr r3,[r7,#12]
+ 771 00ca 5A1C     	 adds r2,r3,#1
+ 772 00cc FA60     	 str r2,[r7,#12]
+ 773 00ce 494A     	 ldr r2,.L35+4
+ 774 00d0 9289     	 ldrh r2,[r2,#12]
+ 775 00d2 12B2     	 sxth r2,r2
+ 776 00d4 02F47F42 	 and r2,r2,#65280
+ 777 00d8 1212     	 asrs r2,r2,#8
+ 778 00da D2B2     	 uxtb r2,r2
+ 779 00dc 1A70     	 strb r2,[r3]
+ 282:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Tz & 0xFF) >> 0;
+ 780              	 .loc 1 282 0
+ 781 00de FB68     	 ldr r3,[r7,#12]
+ 782 00e0 5A1C     	 adds r2,r3,#1
+ 783 00e2 FA60     	 str r2,[r7,#12]
+ 784 00e4 434A     	 ldr r2,.L35+4
+ 785 00e6 D289     	 ldrh r2,[r2,#14]
+ 786 00e8 D2B2     	 uxtb r2,r2
+ 787 00ea 1A70     	 strb r2,[r3]
+ 283:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_Raw_Tz & 0xFF00) >> 8;
+ 788              	 .loc 1 283 0
+ 789 00ec FB68     	 ldr r3,[r7,#12]
+ 790 00ee 5A1C     	 adds r2,r3,#1
+ 791 00f0 FA60     	 str r2,[r7,#12]
+ 792 00f2 404A     	 ldr r2,.L35+4
+ 793 00f4 D289     	 ldrh r2,[r2,#14]
+ 794 00f6 12B2     	 sxth r2,r2
+ 795 00f8 02F47F42 	 and r2,r2,#65280
+ 796 00fc 1212     	 asrs r2,r2,#8
+ 797 00fe D2B2     	 uxtb r2,r2
+ 798 0100 1A70     	 strb r2,[r3]
+ 284:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 285:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_OverloadStatus & 0xFF);
+ 799              	 .loc 1 285 0
+ 800 0102 FB68     	 ldr r3,[r7,#12]
+ 801 0104 5A1C     	 adds r2,r3,#1
+ 802 0106 FA60     	 str r2,[r7,#12]
+ 803 0108 3A4A     	 ldr r2,.L35+4
+ 804 010a 127C     	 ldrb r2,[r2,#16]
+ 805 010c 1A70     	 strb r2,[r3]
+ 286:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.FT_ErrorFlag & 0xFF);
+ 806              	 .loc 1 286 0
+ 807 010e FB68     	 ldr r3,[r7,#12]
+ 808 0110 5A1C     	 adds r2,r3,#1
+ 809 0112 FA60     	 str r2,[r7,#12]
+ 810 0114 374A     	 ldr r2,.L35+4
+ 811 0116 527C     	 ldrb r2,[r2,#17]
+ 812 0118 1A70     	 strb r2,[r3]
+ 287:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 288:../SSC/Src/NRMK_Indy_Tool.c ****     *pTmpData++ = (HRI_IN0x6000.Analog_In1 & 0xFF) >> 0;
+ 813              	 .loc 1 288 0
+ 814 011a FB68     	 ldr r3,[r7,#12]
+ 815 011c 5A1C     	 adds r2,r3,#1
+ 816 011e FA60     	 str r2,[r7,#12]
+ 817 0120 344A     	 ldr r2,.L35+4
+ 818 0122 528A     	 ldrh r2,[r2,#18]
+ 819 0124 D2B2     	 uxtb r2,r2
+ 820 0126 1A70     	 strb r2,[r3]
+ 289:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.Analog_In1 & 0xFF00) >> 8;
+ 821              	 .loc 1 289 0
+ 822 0128 FB68     	 ldr r3,[r7,#12]
+ 823 012a 5A1C     	 adds r2,r3,#1
+ 824 012c FA60     	 str r2,[r7,#12]
+ 825 012e 314A     	 ldr r2,.L35+4
+ 826 0130 528A     	 ldrh r2,[r2,#18]
+ 827 0132 120A     	 lsrs r2,r2,#8
+ 828 0134 92B2     	 uxth r2,r2
+ 829 0136 D2B2     	 uxtb r2,r2
+ 830 0138 1A70     	 strb r2,[r3]
+ 290:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 291:../SSC/Src/NRMK_Indy_Tool.c ****     *pTmpData++ = (HRI_IN0x6000.Analog_In2 & 0xFF) >> 0;
+ 831              	 .loc 1 291 0
+ 832 013a FB68     	 ldr r3,[r7,#12]
+ 833 013c 5A1C     	 adds r2,r3,#1
+ 834 013e FA60     	 str r2,[r7,#12]
+ 835 0140 2C4A     	 ldr r2,.L35+4
+ 836 0142 928A     	 ldrh r2,[r2,#20]
+ 837 0144 D2B2     	 uxtb r2,r2
+ 838 0146 1A70     	 strb r2,[r3]
+ 292:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.Analog_In2 & 0xFF00) >> 8;
+ 839              	 .loc 1 292 0
+ 840 0148 FB68     	 ldr r3,[r7,#12]
+ 841 014a 5A1C     	 adds r2,r3,#1
+ 842 014c FA60     	 str r2,[r7,#12]
+ 843 014e 294A     	 ldr r2,.L35+4
+ 844 0150 928A     	 ldrh r2,[r2,#20]
+ 845 0152 120A     	 lsrs r2,r2,#8
+ 846 0154 92B2     	 uxth r2,r2
+ 847 0156 D2B2     	 uxtb r2,r2
+ 848 0158 1A70     	 strb r2,[r3]
+ 293:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 294:../SSC/Src/NRMK_Indy_Tool.c ****     *pTmpData++ = (HRI_IN0x6000.Rx485_Rx_Word1 & 0xFF) >> 0;
+ 849              	 .loc 1 294 0
+ 850 015a FB68     	 ldr r3,[r7,#12]
+ 851 015c 5A1C     	 adds r2,r3,#1
+ 852 015e FA60     	 str r2,[r7,#12]
+ 853 0160 244A     	 ldr r2,.L35+4
+ 854 0162 9269     	 ldr r2,[r2,#24]
+ 855 0164 D2B2     	 uxtb r2,r2
+ 856 0166 1A70     	 strb r2,[r3]
+ 295:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.Rx485_Rx_Word1 & 0xFF00) >> 8;
+ 857              	 .loc 1 295 0
+ 858 0168 FB68     	 ldr r3,[r7,#12]
+ 859 016a 5A1C     	 adds r2,r3,#1
+ 860 016c FA60     	 str r2,[r7,#12]
+ 861 016e 214A     	 ldr r2,.L35+4
+ 862 0170 9269     	 ldr r2,[r2,#24]
+ 863 0172 02F47F42 	 and r2,r2,#65280
+ 864 0176 120A     	 lsrs r2,r2,#8
+ 865 0178 D2B2     	 uxtb r2,r2
+ 866 017a 1A70     	 strb r2,[r3]
+ 296:../SSC/Src/NRMK_Indy_Tool.c ****     *pTmpData++ = (HRI_IN0x6000.Rx485_Rx_Word1 & 0xFF0000) >> 16;
+ 867              	 .loc 1 296 0
+ 868 017c FB68     	 ldr r3,[r7,#12]
+ 869 017e 5A1C     	 adds r2,r3,#1
+ 870 0180 FA60     	 str r2,[r7,#12]
+ 871 0182 1C4A     	 ldr r2,.L35+4
+ 872 0184 9269     	 ldr r2,[r2,#24]
+ 873 0186 02F47F02 	 and r2,r2,#16711680
+ 874 018a 120C     	 lsrs r2,r2,#16
+ 875 018c D2B2     	 uxtb r2,r2
+ 876 018e 1A70     	 strb r2,[r3]
+ 297:../SSC/Src/NRMK_Indy_Tool.c ****     *pTmpData++ = (HRI_IN0x6000.Rx485_Rx_Word1 & 0xFF000000) >> 24;
+ 877              	 .loc 1 297 0
+ 878 0190 FB68     	 ldr r3,[r7,#12]
+ 879 0192 5A1C     	 adds r2,r3,#1
+ 880 0194 FA60     	 str r2,[r7,#12]
+ 881 0196 174A     	 ldr r2,.L35+4
+ 882 0198 9269     	 ldr r2,[r2,#24]
+ 883 019a 120E     	 lsrs r2,r2,#24
+ 884 019c D2B2     	 uxtb r2,r2
+ 885 019e 1A70     	 strb r2,[r3]
+ 298:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 299:../SSC/Src/NRMK_Indy_Tool.c ****     *pTmpData++ = (HRI_IN0x6000.Rx485_Rx_Word2 & 0xFF) >> 0;
+ 886              	 .loc 1 299 0
+ 887 01a0 FB68     	 ldr r3,[r7,#12]
+ 888 01a2 5A1C     	 adds r2,r3,#1
+ 889 01a4 FA60     	 str r2,[r7,#12]
+ 890 01a6 134A     	 ldr r2,.L35+4
+ 891 01a8 D269     	 ldr r2,[r2,#28]
+ 892 01aa D2B2     	 uxtb r2,r2
+ 893 01ac 1A70     	 strb r2,[r3]
+ 300:../SSC/Src/NRMK_Indy_Tool.c **** 	*pTmpData++ = (HRI_IN0x6000.Rx485_Rx_Word2 & 0xFF00) >> 8;
+ 894              	 .loc 1 300 0
+ 895 01ae FB68     	 ldr r3,[r7,#12]
+ 896 01b0 5A1C     	 adds r2,r3,#1
+ 897 01b2 FA60     	 str r2,[r7,#12]
+ 898 01b4 0F4A     	 ldr r2,.L35+4
+ 899 01b6 D269     	 ldr r2,[r2,#28]
+ 900 01b8 02F47F42 	 and r2,r2,#65280
+ 901 01bc 120A     	 lsrs r2,r2,#8
+ 902 01be D2B2     	 uxtb r2,r2
+ 903 01c0 1A70     	 strb r2,[r3]
+ 301:../SSC/Src/NRMK_Indy_Tool.c ****     *pTmpData++ = (HRI_IN0x6000.Rx485_Rx_Word2 & 0xFF0000) >> 16;
+ 904              	 .loc 1 301 0
+ 905 01c2 FB68     	 ldr r3,[r7,#12]
+ 906 01c4 5A1C     	 adds r2,r3,#1
+ 907 01c6 FA60     	 str r2,[r7,#12]
+ 908 01c8 0A4A     	 ldr r2,.L35+4
+ 909 01ca D269     	 ldr r2,[r2,#28]
+ 910 01cc 02F47F02 	 and r2,r2,#16711680
+ 911 01d0 120C     	 lsrs r2,r2,#16
+ 912 01d2 D2B2     	 uxtb r2,r2
+ 913 01d4 1A70     	 strb r2,[r3]
+ 302:../SSC/Src/NRMK_Indy_Tool.c ****     *pTmpData++ = (HRI_IN0x6000.Rx485_Rx_Word2 & 0xFF000000) >> 24;
+ 914              	 .loc 1 302 0
+ 915 01d6 FB68     	 ldr r3,[r7,#12]
+ 916 01d8 5A1C     	 adds r2,r3,#1
+ 917 01da FA60     	 str r2,[r7,#12]
+ 918 01dc 054A     	 ldr r2,.L35+4
+ 919 01de D269     	 ldr r2,[r2,#28]
+ 920 01e0 120E     	 lsrs r2,r2,#24
+ 921 01e2 D2B2     	 uxtb r2,r2
+ 922 01e4 1A70     	 strb r2,[r3]
+ 303:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 923              	 .loc 1 303 0
+ 924 01e6 1437     	 adds r7,r7,#20
+ 925              	.LCFI38:
+ 926              	 .cfi_def_cfa_offset 4
+ 927 01e8 BD46     	 mov sp,r7
+ 928              	.LCFI39:
+ 929              	 .cfi_def_cfa_register 13
+ 930              	 
+ 931 01ea 5DF8047B 	 ldr r7,[sp],#4
+ 932              	.LCFI40:
+ 933              	 .cfi_restore 7
+ 934              	 .cfi_def_cfa_offset 0
+ 935 01ee 7047     	 bx lr
+ 936              	.L36:
+ 937              	 .align 2
+ 938              	.L35:
+ 939 01f0 00000000 	 .word pdo_in_process
+ 940 01f4 00000000 	 .word HRI_IN0x6000
+ 941              	 .cfi_endproc
+ 942              	.LFE715:
+ 944              	 .section .text.APPL_OutputMapping,"ax",%progbits
+ 945              	 .align 2
+ 946              	 .global APPL_OutputMapping
+ 947              	 .thumb
+ 948              	 .thumb_func
+ 950              	APPL_OutputMapping:
+ 951              	.LFB716:
+ 304:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 305:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 306:../SSC/Src/NRMK_Indy_Tool.c **** /**
+ 307:../SSC/Src/NRMK_Indy_Tool.c **** \param      pData  pointer to output process data
+ 308:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 309:../SSC/Src/NRMK_Indy_Tool.c **** \brief    This function will copies the outputs from the ESC memory to the local memory
+ 310:../SSC/Src/NRMK_Indy_Tool.c ****             to the hardware
+ 311:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 312:../SSC/Src/NRMK_Indy_Tool.c **** void APPL_OutputMapping(UINT16* pData)
+ 313:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 952              	 .loc 1 313 0
+ 953              	 .cfi_startproc
+ 954              	 
+ 955              	 
+ 956              	 
+ 957 0000 80B4     	 push {r7}
+ 958              	.LCFI41:
+ 959              	 .cfi_def_cfa_offset 4
+ 960              	 .cfi_offset 7,-4
+ 961 0002 85B0     	 sub sp,sp,#20
+ 962              	.LCFI42:
+ 963              	 .cfi_def_cfa_offset 24
+ 964 0004 00AF     	 add r7,sp,#0
+ 965              	.LCFI43:
+ 966              	 .cfi_def_cfa_register 7
+ 967 0006 7860     	 str r0,[r7,#4]
+ 314:../SSC/Src/NRMK_Indy_Tool.c **** 	pdo_in_process=1;
+ 968              	 .loc 1 314 0
+ 969 0008 6A4B     	 ldr r3,.L38
+ 970 000a 0122     	 movs r2,#1
+ 971 000c 1A70     	 strb r2,[r3]
+ 315:../SSC/Src/NRMK_Indy_Tool.c **** 	UINT8 *pTmpData = (UINT8 *)pData;
+ 972              	 .loc 1 315 0
+ 973 000e 7B68     	 ldr r3,[r7,#4]
+ 974 0010 FB60     	 str r3,[r7,#12]
+ 316:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 317:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.ILed		= (UINT8) *pTmpData++;
+ 975              	 .loc 1 317 0
+ 976 0012 FB68     	 ldr r3,[r7,#12]
+ 977 0014 5A1C     	 adds r2,r3,#1
+ 978 0016 FA60     	 str r2,[r7,#12]
+ 979 0018 1A78     	 ldrb r2,[r3]
+ 980 001a 674B     	 ldr r3,.L38+4
+ 981 001c 9A70     	 strb r2,[r3,#2]
+ 318:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.IGripper	= (UINT8) *pTmpData++;
+ 982              	 .loc 1 318 0
+ 983 001e FB68     	 ldr r3,[r7,#12]
+ 984 0020 5A1C     	 adds r2,r3,#1
+ 985 0022 FA60     	 str r2,[r7,#12]
+ 986 0024 1A78     	 ldrb r2,[r3]
+ 987 0026 644B     	 ldr r3,.L38+4
+ 988 0028 DA70     	 strb r2,[r3,#3]
+ 319:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 320:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.FT_ConfigParam  = (unsigned long int)*pTmpData++ << 0;
+ 989              	 .loc 1 320 0
+ 990 002a FB68     	 ldr r3,[r7,#12]
+ 991 002c 5A1C     	 adds r2,r3,#1
+ 992 002e FA60     	 str r2,[r7,#12]
+ 993 0030 1B78     	 ldrb r3,[r3]
+ 994 0032 1A46     	 mov r2,r3
+ 995 0034 604B     	 ldr r3,.L38+4
+ 996 0036 5A60     	 str r2,[r3,#4]
+ 321:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.FT_ConfigParam += (unsigned long int)*pTmpData++ << 8;
+ 997              	 .loc 1 321 0
+ 998 0038 FB68     	 ldr r3,[r7,#12]
+ 999 003a 5A1C     	 adds r2,r3,#1
+ 1000 003c FA60     	 str r2,[r7,#12]
+ 1001 003e 1B78     	 ldrb r3,[r3]
+ 1002 0040 1B02     	 lsls r3,r3,#8
+ 1003 0042 5D4A     	 ldr r2,.L38+4
+ 1004 0044 5268     	 ldr r2,[r2,#4]
+ 1005 0046 1344     	 add r3,r3,r2
+ 1006 0048 5B4A     	 ldr r2,.L38+4
+ 1007 004a 5360     	 str r3,[r2,#4]
+ 322:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.FT_ConfigParam += (unsigned long int)*pTmpData++ << 16;
+ 1008              	 .loc 1 322 0
+ 1009 004c FB68     	 ldr r3,[r7,#12]
+ 1010 004e 5A1C     	 adds r2,r3,#1
+ 1011 0050 FA60     	 str r2,[r7,#12]
+ 1012 0052 1B78     	 ldrb r3,[r3]
+ 1013 0054 1B04     	 lsls r3,r3,#16
+ 1014 0056 584A     	 ldr r2,.L38+4
+ 1015 0058 5268     	 ldr r2,[r2,#4]
+ 1016 005a 1344     	 add r3,r3,r2
+ 1017 005c 564A     	 ldr r2,.L38+4
+ 1018 005e 5360     	 str r3,[r2,#4]
+ 323:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.FT_ConfigParam += (unsigned long int)*pTmpData++ << 24;
+ 1019              	 .loc 1 323 0
+ 1020 0060 FB68     	 ldr r3,[r7,#12]
+ 1021 0062 5A1C     	 adds r2,r3,#1
+ 1022 0064 FA60     	 str r2,[r7,#12]
+ 1023 0066 1B78     	 ldrb r3,[r3]
+ 1024 0068 1B06     	 lsls r3,r3,#24
+ 1025 006a 534A     	 ldr r2,.L38+4
+ 1026 006c 5268     	 ldr r2,[r2,#4]
+ 1027 006e 1344     	 add r3,r3,r2
+ 1028 0070 514A     	 ldr r2,.L38+4
+ 1029 0072 5360     	 str r3,[r2,#4]
+ 324:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 325:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.LED_Mode	= (UINT8) *pTmpData++;
+ 1030              	 .loc 1 325 0
+ 1031 0074 FB68     	 ldr r3,[r7,#12]
+ 1032 0076 5A1C     	 adds r2,r3,#1
+ 1033 0078 FA60     	 str r2,[r7,#12]
+ 1034 007a 1A78     	 ldrb r2,[r3]
+ 1035 007c 4E4B     	 ldr r3,.L38+4
+ 1036 007e 1A72     	 strb r2,[r3,#8]
+ 326:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.LED_G		= (UINT8) *pTmpData++;
+ 1037              	 .loc 1 326 0
+ 1038 0080 FB68     	 ldr r3,[r7,#12]
+ 1039 0082 5A1C     	 adds r2,r3,#1
+ 1040 0084 FA60     	 str r2,[r7,#12]
+ 1041 0086 1A78     	 ldrb r2,[r3]
+ 1042 0088 4B4B     	 ldr r3,.L38+4
+ 1043 008a 5A72     	 strb r2,[r3,#9]
+ 327:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.LED_R		= (UINT8) *pTmpData++;
+ 1044              	 .loc 1 327 0
+ 1045 008c FB68     	 ldr r3,[r7,#12]
+ 1046 008e 5A1C     	 adds r2,r3,#1
+ 1047 0090 FA60     	 str r2,[r7,#12]
+ 1048 0092 1A78     	 ldrb r2,[r3]
+ 1049 0094 484B     	 ldr r3,.L38+4
+ 1050 0096 9A72     	 strb r2,[r3,#10]
+ 328:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.LED_B		= (UINT8) *pTmpData++;
+ 1051              	 .loc 1 328 0
+ 1052 0098 FB68     	 ldr r3,[r7,#12]
+ 1053 009a 5A1C     	 adds r2,r3,#1
+ 1054 009c FA60     	 str r2,[r7,#12]
+ 1055 009e 1A78     	 ldrb r2,[r3]
+ 1056 00a0 454B     	 ldr r3,.L38+4
+ 1057 00a2 DA72     	 strb r2,[r3,#11]
+ 329:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 330:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Analog_Out1  = (unsigned int)*pTmpData++ << 0;
+ 1058              	 .loc 1 330 0
+ 1059 00a4 FB68     	 ldr r3,[r7,#12]
+ 1060 00a6 5A1C     	 adds r2,r3,#1
+ 1061 00a8 FA60     	 str r2,[r7,#12]
+ 1062 00aa 1B78     	 ldrb r3,[r3]
+ 1063 00ac 9AB2     	 uxth r2,r3
+ 1064 00ae 424B     	 ldr r3,.L38+4
+ 1065 00b0 9A81     	 strh r2,[r3,#12]
+ 331:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Analog_Out1 += (unsigned int)*pTmpData++ << 8;
+ 1066              	 .loc 1 331 0
+ 1067 00b2 FB68     	 ldr r3,[r7,#12]
+ 1068 00b4 5A1C     	 adds r2,r3,#1
+ 1069 00b6 FA60     	 str r2,[r7,#12]
+ 1070 00b8 1B78     	 ldrb r3,[r3]
+ 1071 00ba 1902     	 lsls r1,r3,#8
+ 1072 00bc 3E4B     	 ldr r3,.L38+4
+ 1073 00be 9A89     	 ldrh r2,[r3,#12]
+ 1074 00c0 8BB2     	 uxth r3,r1
+ 1075 00c2 1344     	 add r3,r3,r2
+ 1076 00c4 9AB2     	 uxth r2,r3
+ 1077 00c6 3C4B     	 ldr r3,.L38+4
+ 1078 00c8 9A81     	 strh r2,[r3,#12]
+ 332:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 333:../SSC/Src/NRMK_Indy_Tool.c ****     HRI_OUT0x7000.Analog_Out2  = (unsigned int)*pTmpData++ << 0;
+ 1079              	 .loc 1 333 0
+ 1080 00ca FB68     	 ldr r3,[r7,#12]
+ 1081 00cc 5A1C     	 adds r2,r3,#1
+ 1082 00ce FA60     	 str r2,[r7,#12]
+ 1083 00d0 1B78     	 ldrb r3,[r3]
+ 1084 00d2 9AB2     	 uxth r2,r3
+ 1085 00d4 384B     	 ldr r3,.L38+4
+ 1086 00d6 DA81     	 strh r2,[r3,#14]
+ 334:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Analog_Out2 += (unsigned int)*pTmpData++ << 8;
+ 1087              	 .loc 1 334 0
+ 1088 00d8 FB68     	 ldr r3,[r7,#12]
+ 1089 00da 5A1C     	 adds r2,r3,#1
+ 1090 00dc FA60     	 str r2,[r7,#12]
+ 1091 00de 1B78     	 ldrb r3,[r3]
+ 1092 00e0 1902     	 lsls r1,r3,#8
+ 1093 00e2 354B     	 ldr r3,.L38+4
+ 1094 00e4 DA89     	 ldrh r2,[r3,#14]
+ 1095 00e6 8BB2     	 uxth r3,r1
+ 1096 00e8 1344     	 add r3,r3,r2
+ 1097 00ea 9AB2     	 uxth r2,r3
+ 1098 00ec 324B     	 ldr r3,.L38+4
+ 1099 00ee DA81     	 strh r2,[r3,#14]
+ 335:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 336:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Rx485_Tx_Word1  = (unsigned long int)*pTmpData++ << 0;
+ 1100              	 .loc 1 336 0
+ 1101 00f0 FB68     	 ldr r3,[r7,#12]
+ 1102 00f2 5A1C     	 adds r2,r3,#1
+ 1103 00f4 FA60     	 str r2,[r7,#12]
+ 1104 00f6 1B78     	 ldrb r3,[r3]
+ 1105 00f8 1A46     	 mov r2,r3
+ 1106 00fa 2F4B     	 ldr r3,.L38+4
+ 1107 00fc 1A61     	 str r2,[r3,#16]
+ 337:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Rx485_Tx_Word1 += (unsigned long int)*pTmpData++ << 8;
+ 1108              	 .loc 1 337 0
+ 1109 00fe FB68     	 ldr r3,[r7,#12]
+ 1110 0100 5A1C     	 adds r2,r3,#1
+ 1111 0102 FA60     	 str r2,[r7,#12]
+ 1112 0104 1B78     	 ldrb r3,[r3]
+ 1113 0106 1B02     	 lsls r3,r3,#8
+ 1114 0108 2B4A     	 ldr r2,.L38+4
+ 1115 010a 1269     	 ldr r2,[r2,#16]
+ 1116 010c 1344     	 add r3,r3,r2
+ 1117 010e 2A4A     	 ldr r2,.L38+4
+ 1118 0110 1361     	 str r3,[r2,#16]
+ 338:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Rx485_Tx_Word1 += (unsigned long int)*pTmpData++ << 16;
+ 1119              	 .loc 1 338 0
+ 1120 0112 FB68     	 ldr r3,[r7,#12]
+ 1121 0114 5A1C     	 adds r2,r3,#1
+ 1122 0116 FA60     	 str r2,[r7,#12]
+ 1123 0118 1B78     	 ldrb r3,[r3]
+ 1124 011a 1B04     	 lsls r3,r3,#16
+ 1125 011c 264A     	 ldr r2,.L38+4
+ 1126 011e 1269     	 ldr r2,[r2,#16]
+ 1127 0120 1344     	 add r3,r3,r2
+ 1128 0122 254A     	 ldr r2,.L38+4
+ 1129 0124 1361     	 str r3,[r2,#16]
+ 339:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Rx485_Tx_Word1 += (unsigned long int)*pTmpData++ << 24;
+ 1130              	 .loc 1 339 0
+ 1131 0126 FB68     	 ldr r3,[r7,#12]
+ 1132 0128 5A1C     	 adds r2,r3,#1
+ 1133 012a FA60     	 str r2,[r7,#12]
+ 1134 012c 1B78     	 ldrb r3,[r3]
+ 1135 012e 1B06     	 lsls r3,r3,#24
+ 1136 0130 214A     	 ldr r2,.L38+4
+ 1137 0132 1269     	 ldr r2,[r2,#16]
+ 1138 0134 1344     	 add r3,r3,r2
+ 1139 0136 204A     	 ldr r2,.L38+4
+ 1140 0138 1361     	 str r3,[r2,#16]
+ 340:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 341:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Rx485_Tx_Word2  = (unsigned long int)*pTmpData++ << 0;
+ 1141              	 .loc 1 341 0
+ 1142 013a FB68     	 ldr r3,[r7,#12]
+ 1143 013c 5A1C     	 adds r2,r3,#1
+ 1144 013e FA60     	 str r2,[r7,#12]
+ 1145 0140 1B78     	 ldrb r3,[r3]
+ 1146 0142 1A46     	 mov r2,r3
+ 1147 0144 1C4B     	 ldr r3,.L38+4
+ 1148 0146 5A61     	 str r2,[r3,#20]
+ 342:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Rx485_Tx_Word2 += (unsigned long int)*pTmpData++ << 8;
+ 1149              	 .loc 1 342 0
+ 1150 0148 FB68     	 ldr r3,[r7,#12]
+ 1151 014a 5A1C     	 adds r2,r3,#1
+ 1152 014c FA60     	 str r2,[r7,#12]
+ 1153 014e 1B78     	 ldrb r3,[r3]
+ 1154 0150 1B02     	 lsls r3,r3,#8
+ 1155 0152 194A     	 ldr r2,.L38+4
+ 1156 0154 5269     	 ldr r2,[r2,#20]
+ 1157 0156 1344     	 add r3,r3,r2
+ 1158 0158 174A     	 ldr r2,.L38+4
+ 1159 015a 5361     	 str r3,[r2,#20]
+ 343:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Rx485_Tx_Word2 += (unsigned long int)*pTmpData++ << 16;
+ 1160              	 .loc 1 343 0
+ 1161 015c FB68     	 ldr r3,[r7,#12]
+ 1162 015e 5A1C     	 adds r2,r3,#1
+ 1163 0160 FA60     	 str r2,[r7,#12]
+ 1164 0162 1B78     	 ldrb r3,[r3]
+ 1165 0164 1B04     	 lsls r3,r3,#16
+ 1166 0166 144A     	 ldr r2,.L38+4
+ 1167 0168 5269     	 ldr r2,[r2,#20]
+ 1168 016a 1344     	 add r3,r3,r2
+ 1169 016c 124A     	 ldr r2,.L38+4
+ 1170 016e 5361     	 str r3,[r2,#20]
+ 344:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.Rx485_Tx_Word2 += (unsigned long int)*pTmpData++ << 24;
+ 1171              	 .loc 1 344 0
+ 1172 0170 FB68     	 ldr r3,[r7,#12]
+ 1173 0172 5A1C     	 adds r2,r3,#1
+ 1174 0174 FA60     	 str r2,[r7,#12]
+ 1175 0176 1B78     	 ldrb r3,[r3]
+ 1176 0178 1B06     	 lsls r3,r3,#24
+ 1177 017a 0F4A     	 ldr r2,.L38+4
+ 1178 017c 5269     	 ldr r2,[r2,#20]
+ 1179 017e 1344     	 add r3,r3,r2
+ 1180 0180 0D4A     	 ldr r2,.L38+4
+ 1181 0182 5361     	 str r3,[r2,#20]
+ 345:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 346:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.LED_Ring_Dim  = (unsigned int)*pTmpData++ << 0;
+ 1182              	 .loc 1 346 0
+ 1183 0184 FB68     	 ldr r3,[r7,#12]
+ 1184 0186 5A1C     	 adds r2,r3,#1
+ 1185 0188 FA60     	 str r2,[r7,#12]
+ 1186 018a 1B78     	 ldrb r3,[r3]
+ 1187 018c 9AB2     	 uxth r2,r3
+ 1188 018e 0A4B     	 ldr r3,.L38+4
+ 1189 0190 1A83     	 strh r2,[r3,#24]
+ 347:../SSC/Src/NRMK_Indy_Tool.c **** 	HRI_OUT0x7000.LED_Ring_Dim += (unsigned int)*pTmpData++ << 8;
+ 1190              	 .loc 1 347 0
+ 1191 0192 FB68     	 ldr r3,[r7,#12]
+ 1192 0194 5A1C     	 adds r2,r3,#1
+ 1193 0196 FA60     	 str r2,[r7,#12]
+ 1194 0198 1B78     	 ldrb r3,[r3]
+ 1195 019a 1902     	 lsls r1,r3,#8
+ 1196 019c 064B     	 ldr r3,.L38+4
+ 1197 019e 1A8B     	 ldrh r2,[r3,#24]
+ 1198 01a0 8BB2     	 uxth r3,r1
+ 1199 01a2 1344     	 add r3,r3,r2
+ 1200 01a4 9AB2     	 uxth r2,r3
+ 1201 01a6 044B     	 ldr r3,.L38+4
+ 1202 01a8 1A83     	 strh r2,[r3,#24]
+ 348:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 349:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 1203              	 .loc 1 349 0
+ 1204 01aa 1437     	 adds r7,r7,#20
+ 1205              	.LCFI44:
+ 1206              	 .cfi_def_cfa_offset 4
+ 1207 01ac BD46     	 mov sp,r7
+ 1208              	.LCFI45:
+ 1209              	 .cfi_def_cfa_register 13
+ 1210              	 
+ 1211 01ae 5DF8047B 	 ldr r7,[sp],#4
+ 1212              	.LCFI46:
+ 1213              	 .cfi_restore 7
+ 1214              	 .cfi_def_cfa_offset 0
+ 1215 01b2 7047     	 bx lr
+ 1216              	.L39:
+ 1217              	 .align 2
+ 1218              	.L38:
+ 1219 01b4 00000000 	 .word pdo_in_process
+ 1220 01b8 00000000 	 .word HRI_OUT0x7000
+ 1221              	 .cfi_endproc
+ 1222              	.LFE716:
+ 1224              	 .section .text.APPL_Application,"ax",%progbits
+ 1225              	 .align 2
+ 1226              	 .global APPL_Application
+ 1227              	 .thumb
+ 1228              	 .thumb_func
+ 1230              	APPL_Application:
+ 1231              	.LFB717:
+ 350:../SSC/Src/NRMK_Indy_Tool.c **** 
+ 351:../SSC/Src/NRMK_Indy_Tool.c **** /////////////////////////////////////////////////////////////////////////////////////////
+ 352:../SSC/Src/NRMK_Indy_Tool.c **** /**
+ 353:../SSC/Src/NRMK_Indy_Tool.c **** \brief    This function will called from the synchronisation ISR 
+ 354:../SSC/Src/NRMK_Indy_Tool.c ****             or from the mainloop if no synchronisation is supported
+ 355:../SSC/Src/NRMK_Indy_Tool.c **** *////////////////////////////////////////////////////////////////////////////////////////
+ 356:../SSC/Src/NRMK_Indy_Tool.c **** void APPL_Application(void)
+ 357:../SSC/Src/NRMK_Indy_Tool.c **** {
+ 1232              	 .loc 1 357 0
+ 1233              	 .cfi_startproc
+ 1234              	 
+ 1235              	 
+ 1236 0000 80B5     	 push {r7,lr}
+ 1237              	.LCFI47:
+ 1238              	 .cfi_def_cfa_offset 8
+ 1239              	 .cfi_offset 7,-8
+ 1240              	 .cfi_offset 14,-4
+ 1241 0002 00AF     	 add r7,sp,#0
+ 1242              	.LCFI48:
+ 1243              	 .cfi_def_cfa_register 7
+ 358:../SSC/Src/NRMK_Indy_Tool.c **** 	process_app(&HRI_OUT0x7000, &HRI_IN0x6000);
+ 1244              	 .loc 1 358 0
+ 1245 0004 0248     	 ldr r0,.L41
+ 1246 0006 0349     	 ldr r1,.L41+4
+ 1247 0008 FFF7FEFF 	 bl process_app
+ 359:../SSC/Src/NRMK_Indy_Tool.c **** }
+ 1248              	 .loc 1 359 0
+ 1249 000c 80BD     	 pop {r7,pc}
+ 1250              	.L42:
+ 1251 000e 00BF     	 .align 2
+ 1252              	.L41:
+ 1253 0010 00000000 	 .word HRI_OUT0x7000
+ 1254 0014 00000000 	 .word HRI_IN0x6000
+ 1255              	 .cfi_endproc
+ 1256              	.LFE717:
+ 1258              	 .text
+ 1259              	.Letext0:
+ 1260              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 1261              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 1262              	 .file 4 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/CMSIS/Infineon/XMC4800_series/Include/XMC4800.h"
+ 1263              	 .file 5 "../SSC/Src/sdoserv.h"
+ 1264              	 .file 6 "../SSC/Src/objdef.h"
+ 1265              	 .file 7 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/XMCLib/inc/xmc_usic.h"
+ 1266              	 .file 8 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/XMCLib/inc/xmc_can.h"
+ 1267              	 .file 9 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Dave/Generated/CAN_NODE/can_node.h"
+ 1268              	 .file 10 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/XMCLib/inc/xmc_spi.h"
+ 1269              	 .file 11 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/SSC/Src/NRMK_Indy_ToolObjects.h"
+ 1270              	 .file 12 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 1271              	 .file 13 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/CMSIS/Include/core_cm4.h"
+ 1272              	 .file 14 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Libraries/CMSIS/Infineon/XMC4800_series/Include/system_XMC4800.h"
+ 1273              	 .file 15 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/Dave/Generated/CAN_NODE/can_node_extern.h"
+ 1274              	 .file 16 "../SSC/Src/NRMK_Indy_ToolObjects.h"
+ 1275              	 .file 17 "C:/Users/neuromeka/Desktop/Firmwares/WS_GSA56_Interface/GSA56-Interface-V1/main.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 NRMK_Indy_Tool.c
+    {standard input}:24     .data.HRI_OUTProcessDataMapping0x1600:00000000 HRI_OUTProcessDataMapping0x1600
+    {standard input}:21     .data.HRI_OUTProcessDataMapping0x1600:00000000 $d
+    {standard input}:44     .data.HRI_INProcessDataMapping0x1A00:00000000 HRI_INProcessDataMapping0x1A00
+    {standard input}:41     .data.HRI_INProcessDataMapping0x1A00:00000000 $d
+    {standard input}:66     .data.sRxPDOassign:00000000 sRxPDOassign
+    {standard input}:63     .data.sRxPDOassign:00000000 $d
+    {standard input}:74     .data.sTxPDOassign:00000000 sTxPDOassign
+    {standard input}:71     .data.sTxPDOassign:00000000 $d
+    {standard input}:82     .data.HRI_IN0x6000:00000000 HRI_IN0x6000
+    {standard input}:79     .data.HRI_IN0x6000:00000000 $d
+    {standard input}:104    .data.HRI_OUT0x7000:00000000 HRI_OUT0x7000
+    {standard input}:101    .data.HRI_OUT0x7000:00000000 $d
+    {standard input}:120    .text.APPL_AckErrorInd:00000000 $t
+    {standard input}:125    .text.APPL_AckErrorInd:00000000 APPL_AckErrorInd
+    {standard input}:162    .text.APPL_StartMailboxHandler:00000000 $t
+    {standard input}:167    .text.APPL_StartMailboxHandler:00000000 APPL_StartMailboxHandler
+    {standard input}:198    .text.APPL_StopMailboxHandler:00000000 $t
+    {standard input}:203    .text.APPL_StopMailboxHandler:00000000 APPL_StopMailboxHandler
+    {standard input}:228    .text.APPL_StartInputHandler:00000000 $t
+    {standard input}:233    .text.APPL_StartInputHandler:00000000 APPL_StartInputHandler
+    {standard input}:271    .text.APPL_StopInputHandler:00000000 $t
+    {standard input}:276    .text.APPL_StopInputHandler:00000000 APPL_StopInputHandler
+    {standard input}:307    .text.APPL_StartOutputHandler:00000000 $t
+    {standard input}:312    .text.APPL_StartOutputHandler:00000000 APPL_StartOutputHandler
+    {standard input}:343    .text.APPL_StopOutputHandler:00000000 $t
+    {standard input}:348    .text.APPL_StopOutputHandler:00000000 APPL_StopOutputHandler
+    {standard input}:379    .text.APPL_GenerateMapping:00000000 $t
+    {standard input}:384    .text.APPL_GenerateMapping:00000000 APPL_GenerateMapping
+    {standard input}:635    .text.APPL_GenerateMapping:00000160 $d
+    {standard input}:641    .text.APPL_InputMapping:00000000 $t
+    {standard input}:646    .text.APPL_InputMapping:00000000 APPL_InputMapping
+    {standard input}:939    .text.APPL_InputMapping:000001f0 $d
+    {standard input}:945    .text.APPL_OutputMapping:00000000 $t
+    {standard input}:950    .text.APPL_OutputMapping:00000000 APPL_OutputMapping
+    {standard input}:1219   .text.APPL_OutputMapping:000001b4 $d
+    {standard input}:1225   .text.APPL_Application:00000000 $t
+    {standard input}:1230   .text.APPL_Application:00000000 APPL_Application
+    {standard input}:1253   .text.APPL_Application:00000010 $d
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+FWUPDATE_StateTransitionInit
+OBJ_GetObjectHandle
+OBJ_GetEntryOffset
+pdo_in_process
+process_app
