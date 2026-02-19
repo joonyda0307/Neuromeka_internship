@@ -1,0 +1,110 @@
+{
+	"kind" : "toolchains",
+	"toolchains" : 
+	[
+		{
+			"compiler" : 
+			{
+				"id" : "GNU",
+				"implicit" : 
+				{
+					"includeDirectories" : 
+					[
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/include"
+					],
+					"linkDirectories" : 
+					[
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/lib",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/lib",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib"
+					],
+					"linkFrameworkDirectories" : [],
+					"linkLibraries" : 
+					[
+						"gcc",
+						"gcc_s",
+						"c",
+						"gcc",
+						"gcc_s"
+					]
+				},
+				"path" : "C:/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-gcc.exe",
+				"version" : "6.5.0"
+			},
+			"language" : "C",
+			"sourceFileExtensions" : 
+			[
+				"c",
+				"m"
+			]
+		},
+		{
+			"compiler" : 
+			{
+				"id" : "GNU",
+				"implicit" : 
+				{
+					"includeDirectories" : 
+					[
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0/backward",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/include"
+					],
+					"linkDirectories" : 
+					[
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/lib",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/lib",
+						"/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib"
+					],
+					"linkFrameworkDirectories" : [],
+					"linkLibraries" : 
+					[
+						"stdc++",
+						"m",
+						"gcc_s",
+						"gcc",
+						"c",
+						"gcc_s",
+						"gcc"
+					]
+				},
+				"path" : "C:/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-g++.exe",
+				"version" : "6.5.0"
+			},
+			"language" : "CXX",
+			"sourceFileExtensions" : 
+			[
+				"C",
+				"M",
+				"c++",
+				"cc",
+				"cpp",
+				"cxx",
+				"mm",
+				"mpp",
+				"CPP",
+				"ixx",
+				"cppm",
+				"ccm",
+				"cxxm",
+				"c++m"
+			]
+		}
+	],
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 0
+	}
+}

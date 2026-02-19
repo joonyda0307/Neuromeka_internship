@@ -1,0 +1,555 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:200 (message)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      The target system is: Linux -  - x86
+      The host system is: Windows - 10.0.19045 - AMD64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-gcc.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is GNU, found in:
+        C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/3.31.0/CompilerIdC/a.out
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: C:/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-g++.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/3.31.0/CompilerIdCXX/a.out
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/CMakeScratch/TryCompile-9nbihm"
+      binary: "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/CMakeScratch/TryCompile-9nbihm"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/CMakeScratch/TryCompile-9nbihm'
+        
+        Run Build Command(s): C:/msys64/mingw64/bin/ninja.exe -v cmTC_421c0
+        [1/2] C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-gcc.exe   -v -o CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -c "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeCCompilerABI.c"
+        Using built-in specs.
+        COLLECT_GCC=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-gcc
+        Target: i686-unknown-linux-gnu
+        Configured with: /home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/src/gcc/configure --build=x86_64-build_pc-cygwin --host=x86_64-build_pc-cygwin --target=i686-unknown-linux-gnu --prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu --with-sysroot=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-languages=c,c++ --with-arch=i686 --with-pkgversion='crosstool-NG 1.23.0.595-e550d2c' --enable-__cxa_atexit --disable-libmudflap --disable-libgomp --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-libmpx --with-gmp=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpfr=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpc=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-isl=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --enable-lto --with-host-libstdcxx='-static-libgcc -Wl,-Bstatic,-lstdc++,-Bdynamic -lm' --enable-threads=posix --enable-target-optspace --disable-plugin --disable-nls --disable-multilib --with-local-prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-long-long
+        Thread model: posix
+        gcc version 6.5.0 (crosstool-NG 1.23.0.595-e550d2c) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=i686'
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cc1.exe -quiet -v -iprefix /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/ -isysroot /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeCCompilerABI.c -quiet -dumpbase CMakeCCompilerABI.c -mtune=generic -march=i686 -auxbase-strip CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -version -o /cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccBMpnEl.s
+        GNU C11 (crosstool-NG 1.23.0.595-e550d2c) version 6.5.0 (i686-unknown-linux-gnu)
+        	compiled by GNU C version 7.4.0, GMP version 6.1.2, MPFR version 4.0.1, MPC version 1.1.0, isl version 0.15
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/include"
+        ignoring nonexistent directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/include"
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed"
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include
+        End of search list.
+        GNU C11 (crosstool-NG 1.23.0.595-e550d2c) version 6.5.0 (i686-unknown-linux-gnu)
+        	compiled by GNU C version 7.4.0, GMP version 6.1.2, MPFR version 4.0.1, MPC version 1.1.0, isl version 0.15
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        Compiler executable checksum: cc638b8ed6ead684fc535de9ab6c5cb4
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=i686'
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/as.exe -v --32 -o CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o /cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccBMpnEl.s
+        GNU assembler version 2.31.1 (i686-unknown-linux-gnu) using BFD version (crosstool-NG 1.23.0.595-e550d2c) 2.31.1
+        COMPILER_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/
+        LIBRARY_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=i686'
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-gcc.exe  -v -Wl,-v CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -o cmTC_421c0   && cd ."
+        Using built-in specs.
+        COLLECT_GCC=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-gcc
+        COLLECT_LTO_WRAPPER=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe
+        Target: i686-unknown-linux-gnu
+        Configured with: /home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/src/gcc/configure --build=x86_64-build_pc-cygwin --host=x86_64-build_pc-cygwin --target=i686-unknown-linux-gnu --prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu --with-sysroot=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-languages=c,c++ --with-arch=i686 --with-pkgversion='crosstool-NG 1.23.0.595-e550d2c' --enable-__cxa_atexit --disable-libmudflap --disable-libgomp --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-libmpx --with-gmp=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpfr=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpc=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-isl=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --enable-lto --with-host-libstdcxx='-static-libgcc -Wl,-Bstatic,-lstdc++,-Bdynamic -lm' --enable-threads=posix --enable-target-optspace --disable-plugin --disable-nls --disable-multilib --with-local-prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-long-long
+        Thread model: posix
+        gcc version 6.5.0 (crosstool-NG 1.23.0.595-e550d2c) 
+        COMPILER_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/
+        LIBRARY_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_421c0' '-mtune=generic' '-march=i686'
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/collect2.exe -plugin /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll -plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe -plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/cce6YcsJ.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot --eh-frame-hdr -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 -o cmTC_421c0 /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0 -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib -v CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o
+        collect2 version 6.5.0
+        /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/ld -plugin /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll -plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe -plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/cce6YcsJ.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot --eh-frame-hdr -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 -o cmTC_421c0 /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0 -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib -v CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o
+        GNU ld (crosstool-NG 1.23.0.595-e550d2c) 2.31.1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_421c0' '-mtune=generic' '-march=i686'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include]
+        end of search list found
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/include]
+        implicit include dirs: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: 'C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/CMakeScratch/TryCompile-9nbihm']
+        ignore line: []
+        ignore line: [Run Build Command(s): C:/msys64/mingw64/bin/ninja.exe -v cmTC_421c0]
+        ignore line: [[1/2] C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-gcc.exe   -v -o CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -c "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeCCompilerABI.c"]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-gcc]
+        ignore line: [Target: i686-unknown-linux-gnu]
+        ignore line: [Configured with: /home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/src/gcc/configure --build=x86_64-build_pc-cygwin --host=x86_64-build_pc-cygwin --target=i686-unknown-linux-gnu --prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu --with-sysroot=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-languages=c c++ --with-arch=i686 --with-pkgversion='crosstool-NG 1.23.0.595-e550d2c' --enable-__cxa_atexit --disable-libmudflap --disable-libgomp --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-libmpx --with-gmp=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpfr=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpc=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-isl=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --enable-lto --with-host-libstdcxx='-static-libgcc -Wl -Bstatic -lstdc++ -Bdynamic -lm' --enable-threads=posix --enable-target-optspace --disable-plugin --disable-nls --disable-multilib --with-local-prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-long-long]
+        ignore line: [Thread model: posix]
+        ignore line: [gcc version 6.5.0 (crosstool-NG 1.23.0.595-e550d2c) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=i686']
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cc1.exe -quiet -v -iprefix /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/ -isysroot /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeCCompilerABI.c -quiet -dumpbase CMakeCCompilerABI.c -mtune=generic -march=i686 -auxbase-strip CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -version -o /cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccBMpnEl.s]
+        ignore line: [GNU C11 (crosstool-NG 1.23.0.595-e550d2c) version 6.5.0 (i686-unknown-linux-gnu)]
+        ignore line: [	compiled by GNU C version 7.4.0  GMP version 6.1.2  MPFR version 4.0.1  MPC version 1.1.0  isl version 0.15]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/include"]
+        ignore line: [ignoring nonexistent directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/include"]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed"]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include]
+        ignore line: [End of search list.]
+        ignore line: [GNU C11 (crosstool-NG 1.23.0.595-e550d2c) version 6.5.0 (i686-unknown-linux-gnu)]
+        ignore line: [	compiled by GNU C version 7.4.0  GMP version 6.1.2  MPFR version 4.0.1  MPC version 1.1.0  isl version 0.15]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [Compiler executable checksum: cc638b8ed6ead684fc535de9ab6c5cb4]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=i686']
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/as.exe -v --32 -o CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o /cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccBMpnEl.s]
+        ignore line: [GNU assembler version 2.31.1 (i686-unknown-linux-gnu) using BFD version (crosstool-NG 1.23.0.595-e550d2c) 2.31.1]
+        ignore line: [COMPILER_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=i686']
+        ignore line: [[2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-gcc.exe  -v -Wl -v CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -o cmTC_421c0   && cd ."]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-gcc]
+        ignore line: [COLLECT_LTO_WRAPPER=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe]
+        ignore line: [Target: i686-unknown-linux-gnu]
+        ignore line: [Configured with: /home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/src/gcc/configure --build=x86_64-build_pc-cygwin --host=x86_64-build_pc-cygwin --target=i686-unknown-linux-gnu --prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu --with-sysroot=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-languages=c c++ --with-arch=i686 --with-pkgversion='crosstool-NG 1.23.0.595-e550d2c' --enable-__cxa_atexit --disable-libmudflap --disable-libgomp --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-libmpx --with-gmp=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpfr=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpc=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-isl=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --enable-lto --with-host-libstdcxx='-static-libgcc -Wl -Bstatic -lstdc++ -Bdynamic -lm' --enable-threads=posix --enable-target-optspace --disable-plugin --disable-nls --disable-multilib --with-local-prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-long-long]
+        ignore line: [Thread model: posix]
+        ignore line: [gcc version 6.5.0 (crosstool-NG 1.23.0.595-e550d2c) ]
+        ignore line: [COMPILER_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_421c0' '-mtune=generic' '-march=i686']
+        link line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/collect2.exe -plugin /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll -plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe -plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/cce6YcsJ.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot --eh-frame-hdr -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 -o cmTC_421c0 /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0 -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib -v CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/collect2.exe] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll] ==> ignore
+          arg [-plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe] ==> ignore
+          arg [-plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/cce6YcsJ.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [--sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_i386] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib/ld-linux.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_421c0] ==> ignore
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--no-as-needed] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [-lgcc] ==> lib [gcc]
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--no-as-needed] ==> ignore
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+        ignore line: [collect2 version 6.5.0]
+        ignore line: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/ld -plugin /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll -plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe -plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/cce6YcsJ.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot --eh-frame-hdr -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 -o cmTC_421c0 /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0 -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib -v CMakeFiles/cmTC_421c0.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+        linker tool for 'C': /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/bin/ld
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o]
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crti.o]
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o]
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o]
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/lib]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/lib]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib]
+        implicit libs: [gcc;gcc_s;c;gcc;gcc_s]
+        implicit objs: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crti.o;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+        implicit dirs: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/lib;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/lib;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Running the C compiler's linker: "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/bin/ld" "-v"
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Running the C compiler's linker: "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/bin/ld" "-V"
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Running the C compiler's linker: "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/bin/ld" "--version"
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/CMakeScratch/TryCompile-itcxl0"
+      binary: "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/CMakeScratch/TryCompile-itcxl0"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/CMakeScratch/TryCompile-itcxl0'
+        
+        Run Build Command(s): C:/msys64/mingw64/bin/ninja.exe -v cmTC_03c2a
+        [1/2] C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-g++.exe   -v -o CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -c "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp"
+        Using built-in specs.
+        COLLECT_GCC=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-g++
+        Target: i686-unknown-linux-gnu
+        Configured with: /home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/src/gcc/configure --build=x86_64-build_pc-cygwin --host=x86_64-build_pc-cygwin --target=i686-unknown-linux-gnu --prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu --with-sysroot=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-languages=c,c++ --with-arch=i686 --with-pkgversion='crosstool-NG 1.23.0.595-e550d2c' --enable-__cxa_atexit --disable-libmudflap --disable-libgomp --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-libmpx --with-gmp=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpfr=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpc=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-isl=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --enable-lto --with-host-libstdcxx='-static-libgcc -Wl,-Bstatic,-lstdc++,-Bdynamic -lm' --enable-threads=posix --enable-target-optspace --disable-plugin --disable-nls --disable-multilib --with-local-prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-long-long
+        Thread model: posix
+        gcc version 6.5.0 (crosstool-NG 1.23.0.595-e550d2c) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=i686'
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cc1plus.exe -quiet -v -iprefix /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/ -isysroot /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot -D_GNU_SOURCE C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpbase CMakeCXXCompilerABI.cpp -mtune=generic -march=i686 -auxbase-strip CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -version -o /cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccFLeAwo.s
+        GNU C++14 (crosstool-NG 1.23.0.595-e550d2c) version 6.5.0 (i686-unknown-linux-gnu)
+        	compiled by GNU C version 7.4.0, GMP version 6.1.2, MPFR version 4.0.1, MPC version 1.1.0, isl version 0.15
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0"
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu"
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/backward"
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/include"
+        ignoring nonexistent directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/include"
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed"
+        ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/backward
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include
+        End of search list.
+        GNU C++14 (crosstool-NG 1.23.0.595-e550d2c) version 6.5.0 (i686-unknown-linux-gnu)
+        	compiled by GNU C version 7.4.0, GMP version 6.1.2, MPFR version 4.0.1, MPC version 1.1.0, isl version 0.15
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        Compiler executable checksum: a0cc783403d7622548ca1bdb249851e6
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=i686'
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/as.exe -v --32 -o CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o /cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccFLeAwo.s
+        GNU assembler version 2.31.1 (i686-unknown-linux-gnu) using BFD version (crosstool-NG 1.23.0.595-e550d2c) 2.31.1
+        COMPILER_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/
+        LIBRARY_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=i686'
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-g++.exe  -v -Wl,-v CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_03c2a   && cd ."
+        Using built-in specs.
+        COLLECT_GCC=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-g++
+        COLLECT_LTO_WRAPPER=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe
+        Target: i686-unknown-linux-gnu
+        Configured with: /home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/src/gcc/configure --build=x86_64-build_pc-cygwin --host=x86_64-build_pc-cygwin --target=i686-unknown-linux-gnu --prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu --with-sysroot=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-languages=c,c++ --with-arch=i686 --with-pkgversion='crosstool-NG 1.23.0.595-e550d2c' --enable-__cxa_atexit --disable-libmudflap --disable-libgomp --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-libmpx --with-gmp=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpfr=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpc=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-isl=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --enable-lto --with-host-libstdcxx='-static-libgcc -Wl,-Bstatic,-lstdc++,-Bdynamic -lm' --enable-threads=posix --enable-target-optspace --disable-plugin --disable-nls --disable-multilib --with-local-prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-long-long
+        Thread model: posix
+        gcc version 6.5.0 (crosstool-NG 1.23.0.595-e550d2c) 
+        COMPILER_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/
+        LIBRARY_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_03c2a' '-shared-libgcc' '-mtune=generic' '-march=i686'
+         /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/collect2.exe -plugin /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll -plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe -plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccXuwVRE.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot --eh-frame-hdr -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 -o cmTC_03c2a /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0 -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib -v CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o
+        collect2 version 6.5.0
+        /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/ld -plugin /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll -plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe -plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccXuwVRE.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot --eh-frame-hdr -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 -o cmTC_03c2a /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0 -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib -v CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o
+        GNU ld (crosstool-NG 1.23.0.595-e550d2c) 2.31.1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_03c2a' '-shared-libgcc' '-mtune=generic' '-march=i686'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/backward]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include]
+          add: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include]
+        end of search list found
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/backward] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0/backward]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include]
+        collapse include dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/include]
+        implicit include dirs: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include/c++/6.5.0/backward;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/include;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: 'C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build/CMakeFiles/CMakeScratch/TryCompile-itcxl0']
+        ignore line: []
+        ignore line: [Run Build Command(s): C:/msys64/mingw64/bin/ninja.exe -v cmTC_03c2a]
+        ignore line: [[1/2] C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-g++.exe   -v -o CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -c "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp"]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-g++]
+        ignore line: [Target: i686-unknown-linux-gnu]
+        ignore line: [Configured with: /home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/src/gcc/configure --build=x86_64-build_pc-cygwin --host=x86_64-build_pc-cygwin --target=i686-unknown-linux-gnu --prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu --with-sysroot=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-languages=c c++ --with-arch=i686 --with-pkgversion='crosstool-NG 1.23.0.595-e550d2c' --enable-__cxa_atexit --disable-libmudflap --disable-libgomp --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-libmpx --with-gmp=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpfr=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpc=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-isl=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --enable-lto --with-host-libstdcxx='-static-libgcc -Wl -Bstatic -lstdc++ -Bdynamic -lm' --enable-threads=posix --enable-target-optspace --disable-plugin --disable-nls --disable-multilib --with-local-prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-long-long]
+        ignore line: [Thread model: posix]
+        ignore line: [gcc version 6.5.0 (crosstool-NG 1.23.0.595-e550d2c) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=i686']
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cc1plus.exe -quiet -v -iprefix /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/ -isysroot /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot -D_GNU_SOURCE C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpbase CMakeCXXCompilerABI.cpp -mtune=generic -march=i686 -auxbase-strip CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -version -o /cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccFLeAwo.s]
+        ignore line: [GNU C++14 (crosstool-NG 1.23.0.595-e550d2c) version 6.5.0 (i686-unknown-linux-gnu)]
+        ignore line: [	compiled by GNU C version 7.4.0  GMP version 6.1.2  MPFR version 4.0.1  MPC version 1.1.0  isl version 0.15]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0"]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu"]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/backward"]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/include"]
+        ignore line: [ignoring nonexistent directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/include"]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed"]
+        ignore line: [ignoring duplicate directory "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/../../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/i686-unknown-linux-gnu]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include/c++/6.5.0/backward]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/include-fixed]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/include]
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include]
+        ignore line: [End of search list.]
+        ignore line: [GNU C++14 (crosstool-NG 1.23.0.595-e550d2c) version 6.5.0 (i686-unknown-linux-gnu)]
+        ignore line: [	compiled by GNU C version 7.4.0  GMP version 6.1.2  MPFR version 4.0.1  MPC version 1.1.0  isl version 0.15]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [Compiler executable checksum: a0cc783403d7622548ca1bdb249851e6]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=i686']
+        ignore line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/as.exe -v --32 -o CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o /cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccFLeAwo.s]
+        ignore line: [GNU assembler version 2.31.1 (i686-unknown-linux-gnu) using BFD version (crosstool-NG 1.23.0.595-e550d2c) 2.31.1]
+        ignore line: [COMPILER_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=i686']
+        ignore line: [[2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-g++.exe  -v -Wl -v CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_03c2a   && cd ."]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/i686-unknown-linux-gnu-g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe]
+        ignore line: [Target: i686-unknown-linux-gnu]
+        ignore line: [Configured with: /home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/src/gcc/configure --build=x86_64-build_pc-cygwin --host=x86_64-build_pc-cygwin --target=i686-unknown-linux-gnu --prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu --with-sysroot=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-languages=c c++ --with-arch=i686 --with-pkgversion='crosstool-NG 1.23.0.595-e550d2c' --enable-__cxa_atexit --disable-libmudflap --disable-libgomp --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-libmpx --with-gmp=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpfr=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-mpc=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --with-isl=/home/Oliver/workspace/build_gcc6.5/.build/i686-unknown-linux-gnu/buildtools --enable-lto --with-host-libstdcxx='-static-libgcc -Wl -Bstatic -lstdc++ -Bdynamic -lm' --enable-threads=posix --enable-target-optspace --disable-plugin --disable-nls --disable-multilib --with-local-prefix=/home/Oliver/x-tools/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot --enable-long-long]
+        ignore line: [Thread model: posix]
+        ignore line: [gcc version 6.5.0 (crosstool-NG 1.23.0.595-e550d2c) ]
+        ignore line: [COMPILER_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib/:/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_03c2a' '-shared-libgcc' '-mtune=generic' '-march=i686']
+        link line: [ /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/collect2.exe -plugin /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll -plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe -plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccXuwVRE.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot --eh-frame-hdr -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 -o cmTC_03c2a /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0 -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib -v CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/collect2.exe] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll] ==> ignore
+          arg [-plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe] ==> ignore
+          arg [-plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccXuwVRE.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_i386] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib/ld-linux.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_03c2a] ==> ignore
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib]
+          arg [-L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib] ==> dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lc] ==> lib [c]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o]
+          arg [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o] ==> obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+        ignore line: [collect2 version 6.5.0]
+        ignore line: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/bin/ld -plugin /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/cyglto_plugin-0.dll -plugin-opt=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../libexec/gcc/i686-unknown-linux-gnu/6.5.0/lto-wrapper.exe -plugin-opt=-fresolution=/cygdrive/c/Users/NEUROM~1/AppData/Local/Temp/ccXuwVRE.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot --eh-frame-hdr -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 -o cmTC_03c2a /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0 -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib -L/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib -v CMakeFiles/cmTC_03c2a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+        linker tool for 'CXX': /cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/bin/ld
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o]
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crti.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crti.o]
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o]
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o]
+        collapse obj [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../lib/gcc/i686-unknown-linux-gnu/6.5.0/../../../../i686-unknown-linux-gnu/lib] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/lib]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/lib] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/lib]
+        collapse library dir [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/lib] ==> [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib]
+        implicit libs: [stdc++;m;gcc_s;gcc;c;gcc_s;gcc]
+        implicit objs: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crt1.o;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crti.o;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/crtbegin.o;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0/crtend.o;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib/crtn.o]
+        implicit dirs: [/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc/i686-unknown-linux-gnu/6.5.0;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/lib/gcc;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/lib;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/lib;/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/sysroot/usr/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Running the CXX compiler's linker: "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/bin/ld" "-v"
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Running the CXX compiler's linker: "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/bin/ld" "-V"
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:5 (project)"
+    message: |
+      Running the CXX compiler's linker: "/cygdrive/c/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/i686-unknown-linux-gnu/bin/ld" "--version"
+      
+...

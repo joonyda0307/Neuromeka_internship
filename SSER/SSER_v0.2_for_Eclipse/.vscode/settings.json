@@ -1,0 +1,35 @@
+{
+    "cmake.generator": "Ninja",
+    "cmake.configureArgs": [
+        "-DCMAKE_TOOLCHAIN_FILE=${workspaceFolder}/toolchain-linux32.cmake"
+    ],
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.environment": {
+        "NRMK_TOOLCHAIN_PC2": "C:/Program Files (x86)/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin",
+        "NRMK_XENO_PATH": "C:/Program Files (x86)/neuromeka/NRMKPlatformPC2/Drivers/xenomai",
+        "NRMK_ECAT_PATH": "C:/Program Files (x86)/neuromeka/NRMKPlatformPC2/Drivers/ethercat"
+    },
+    "cmake.configureOnOpen": true,
+    "files.associations": {
+        "*.h": "cpp",
+        "*.hpp": "cpp",
+        "vector": "cpp",
+        "array": "cpp",
+        "atomic": "cpp",
+        "chrono": "cpp",
+        "cmath": "cpp",
+        "cstdint": "cpp",
+        "cstdio": "cpp",
+        "cstdlib": "cpp",
+        "cstring": "cpp",
+        "ctime": "cpp",
+        "algorithm": "cpp",
+        "functional": "cpp",
+        "iterator": "cpp",
+        "memory": "cpp",
+        "string": "cpp",
+        "thread": "cpp",
+        "iostream": "cpp",
+        "mutex": "cpp"
+    }
+}

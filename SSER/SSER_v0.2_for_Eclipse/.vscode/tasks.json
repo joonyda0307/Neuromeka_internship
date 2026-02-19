@@ -1,0 +1,70 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake Configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-G", "Ninja",
+                "-DCMAKE_TOOLCHAIN_FILE=${workspaceFolder}/toolchain-linux32.cmake",
+                "-B", "${workspaceFolder}/build",
+                "-S", "${workspaceFolder}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "NRMK_TOOLCHAIN_PC2": "C:/Program Files (x86)/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin",
+                    "NRMK_XENO_PATH": "C:/Program Files (x86)/neuromeka/NRMKPlatformPC2/Drivers/xenomai",
+                    "NRMK_ECAT_PATH": "C:/Program Files (x86)/neuromeka/NRMKPlatformPC2/Drivers/ethercat"
+                }
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "detail": "CMake 프로젝트 구성 (Linux32 크로스빌드)"
+        },
+        {
+            "label": "CMake Build",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build",
+                "--parallel"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "dependsOn": [],
+            "detail": "CMake 프로젝트 빌드"
+        },
+        {
+            "label": "CMake Clean",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build",
+                "--target", "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "detail": "빌드 정리"
+        },
+        {
+            "label": "Full Rebuild",
+            "type": "shell",
+            "dependsOn": ["CMake Configure", "CMake Build"],
+            "dependsOrder": "sequence",
+            "problemMatcher": [],
+            "group": "build",
+            "detail": "Configure 후 빌드"
+        }
+    ]
+}

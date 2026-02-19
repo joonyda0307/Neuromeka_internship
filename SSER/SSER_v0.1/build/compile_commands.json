@@ -1,0 +1,26 @@
+[
+{
+  "directory": "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build",
+  "command": "C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-g++.exe -D_USE_FOC -D__XENO__ -IC:/neuromeka/NRMKPlatformPC2/bin/i686/xenomai/include -IC:/neuromeka/NRMKPlatformPC2/bin/i686/ethercat/include -IC:/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include -IC:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/01_MySDK/include -IC:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1  -Wall  -O3  -g -std=gnu++1z -o CMakeFiles\\SSER.dir\\main.cpp.o -c C:\\Users\\neuromeka\\Desktop\\Softwares\\01_32bit_Linux_Program\\20_SSER\\SSER_v0.1\\main.cpp",
+  "file": "C:\\Users\\neuromeka\\Desktop\\Softwares\\01_32bit_Linux_Program\\20_SSER\\SSER_v0.1\\main.cpp",
+  "output": "CMakeFiles\\SSER.dir\\main.cpp.o"
+},
+{
+  "directory": "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build",
+  "command": "C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-g++.exe -D_USE_FOC -D__XENO__ -IC:/neuromeka/NRMKPlatformPC2/bin/i686/xenomai/include -IC:/neuromeka/NRMKPlatformPC2/bin/i686/ethercat/include -IC:/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include -IC:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/01_MySDK/include -IC:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1  -Wall  -O3  -g -std=gnu++1z -o CMakeFiles\\SSER.dir\\ECS-Synapticon-JD.cpp.o -c C:\\Users\\neuromeka\\Desktop\\Softwares\\01_32bit_Linux_Program\\20_SSER\\SSER_v0.1\\ECS-Synapticon-JD.cpp",
+  "file": "C:\\Users\\neuromeka\\Desktop\\Softwares\\01_32bit_Linux_Program\\20_SSER\\SSER_v0.1\\ECS-Synapticon-JD.cpp",
+  "output": "CMakeFiles\\SSER.dir\\ECS-Synapticon-JD.cpp.o"
+},
+{
+  "directory": "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build",
+  "command": "C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-g++.exe -D_USE_FOC -D__XENO__ -IC:/neuromeka/NRMKPlatformPC2/bin/i686/xenomai/include -IC:/neuromeka/NRMKPlatformPC2/bin/i686/ethercat/include -IC:/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include -IC:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/01_MySDK/include -IC:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1  -Wall  -O3  -g -std=gnu++1z -o CMakeFiles\\SSER.dir\\ECS-ET-3AxisController.cpp.o -c C:\\Users\\neuromeka\\Desktop\\Softwares\\01_32bit_Linux_Program\\20_SSER\\SSER_v0.1\\ECS-ET-3AxisController.cpp",
+  "file": "C:\\Users\\neuromeka\\Desktop\\Softwares\\01_32bit_Linux_Program\\20_SSER\\SSER_v0.1\\ECS-ET-3AxisController.cpp",
+  "output": "CMakeFiles\\SSER.dir\\ECS-ET-3AxisController.cpp.o"
+},
+{
+  "directory": "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1/build",
+  "command": "C:\\neuromeka\\NRMKPlatformPC2\\Drivers\\i686-unknown-linux-gnu\\bin\\i686-unknown-linux-gnu-g++.exe -D_USE_FOC -D__XENO__ -IC:/neuromeka/NRMKPlatformPC2/bin/i686/xenomai/include -IC:/neuromeka/NRMKPlatformPC2/bin/i686/ethercat/include -IC:/neuromeka/NRMKPlatformPC2/Drivers/i686-unknown-linux-gnu/bin/../i686-unknown-linux-gnu/sysroot/usr/include -IC:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/01_MySDK/include -IC:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/20_SSER/SSER_v0.1  -Wall  -O3  -g -std=gnu++1z -o CMakeFiles\\SSER.dir\\ETHObjects.cpp.o -c C:\\Users\\neuromeka\\Desktop\\Softwares\\01_32bit_Linux_Program\\20_SSER\\SSER_v0.1\\ETHObjects.cpp",
+  "file": "C:\\Users\\neuromeka\\Desktop\\Softwares\\01_32bit_Linux_Program\\20_SSER\\SSER_v0.1\\ETHObjects.cpp",
+  "output": "CMakeFiles\\SSER.dir\\ETHObjects.cpp.o"
+}
+]

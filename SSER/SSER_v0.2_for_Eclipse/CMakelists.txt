@@ -1,0 +1,85 @@
+cmake_minimum_required(VERSION 3.10)
+
+#######################################################################################
+# 프로젝트 이름 및 설정
+# project(SSER)
+# project(GSA56_state_test)
+project(GSA56_PDO_MONITOR)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED True) 
+
+# Sysroot 경로 설정
+set(NRMK_TOOL_CHAIN_PATH "$ENV{NRMK_TOOLCHAIN_PC2}")  
+set(SYSROOT_PATH "${NRMK_TOOL_CHAIN_PATH}/../i686-unknown-linux-gnu/sysroot") 
+
+#######################################################################################
+# Header 경로 설정
+set(NRMK_PC2_INC
+    $ENV{NRMK_XENO_PATH}/include
+    $ENV{NRMK_ECAT_PATH}/include
+    ${SYSROOT_PATH}/usr/include
+    ${PROJECT_SOURCE_DIR}
+)
+
+#######################################################################################
+# 소스 파일 추가
+set(SOURCES
+    # ${PROJECT_SOURCE_DIR}/main.cpp
+    # ${PROJECT_SOURCE_DIR}/main_gsa56_test.cpp
+    ${PROJECT_SOURCE_DIR}/main_pdo_monitor.cpp
+    ${PROJECT_SOURCE_DIR}/ECS-Synapticon-JD.cpp 
+    ${PROJECT_SOURCE_DIR}/ECS-ET-3AxisController.cpp 
+    ${PROJECT_SOURCE_DIR}/ECS-NRMK-IOModule.cpp
+    ${PROJECT_SOURCE_DIR}/SCurveProfile.cpp
+)
+
+
+#######################################################################################
+# 실행 파일 생성
+add_executable(${PROJECT_NAME} ${SOURCES})
+
+# for test
+# main.cpp 대신 main_state_test.cpp 사용
+# add_executable(sser_state_test ${SOURCES})
+
+#######################################################################################
+# 헤더 및 라이브러리 경로 추가
+target_include_directories(${PROJECT_NAME}
+    PRIVATE 
+        ${NRMK_PC2_INC}
+)
+
+
+# 라이브러리 경로 추가
+target_link_directories(${PROJECT_NAME}
+    PRIVATE
+        ${SYSROOT_PATH}/lib
+        $ENV{NRMK_ECAT_PATH}/lib/
+        $ENV{NRMK_XENO_PATH}/lib/
+)
+
+# 라이브러리 링크
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+        native
+        xenomai
+        rtdm
+        ethercat_rtdm
+        pthread
+)
+
+#######################################################################################
+# 전처리기 정의
+add_definitions(-D__XENO__ -D_USE_FOC)
+add_compile_options(-Wall -O3)
+add_link_options(-m32)
+
+#######################################################################################
+# 컴파일러 및 링크 플래그 설정
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall  -O3 ")
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -m32 ")
+
+#######################################################################################
+# 디버그 정보 출력
+message(STATUS "NRMK_PC2_INC: ${NRMK_PC2_INC}")
+message(STATUS "Library paths: ${CMAKE_LIBRARY_PATH}") 

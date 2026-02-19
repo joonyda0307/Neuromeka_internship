@@ -1,0 +1,35 @@
+{
+    "configurations": [
+        {
+            "name": "Linux32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${env:NRMK_XENO_PATH}/include",
+                "${env:NRMK_ECAT_PATH}/include",
+                "${env:NRMK_TOOLCHAIN_PC2}/../i686-unknown-linux-gnu/sysroot/usr/include",
+                "C:/Users/neuromeka/Desktop/Softwares/01_32bit_Linux_Program/01_MySDK/include"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "compilerPath": "${env:NRMK_TOOLCHAIN_PC2}/i686-unknown-linux-gnu-g++.exe",
+            "cStandard": "c11",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "linux-gcc-x86"
+        },
+        {
+            "name": "Win32",
+            "includePath": [
+                "${workspaceFolder}/**"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ]
+        }
+    ],
+    "version": 4
+}
