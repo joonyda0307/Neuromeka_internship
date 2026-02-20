@@ -142,7 +142,7 @@ void ECS_ET_3AXIS_CONTROLLER::setup(void)
     slave_setup_data.sync_info = NULL;  // Use slave's default PDO mapping (v0.1 compatible)
     
     // GSA56 uses FreeRun mode (no DC Sync required)
-    slave_setup_data.dc_sync_enabled = false;
+    // slave_setup_data.dc_sync_enabled = false;
 
     // initialize slave setup data
     ec_slave.init_setup_data(slave_setup_data);
@@ -233,18 +233,18 @@ void ECS_ET_3AXIS_CONTROLLER::decode_pdo_tx_data(void)
     //       Convert to rad, rad/s, Nm for internal use
     
     // Motor 1
-    axis_state[0].q = tx_pdo.PositionActualValue1 / 10000.0f;   // 0.1mrad -> rad
-    axis_state[0].v = tx_pdo.VelocityActualValue1 / 10000.0f;   // 0.1mrad/s -> rad/s
+    axis_state[0].q = tx_pdo.PositionActualValue1 / 100000.0f;   // 0.01 mrad -> rad
+    axis_state[0].v = tx_pdo.VelocityActualValue1 / 100000.0f;   // 0.01 mrad/s -> rad/s
     axis_state[0].t = tx_pdo.TorqueActualValue1 / 1000.0f;     // mNm -> Nm
 
     // Motor 2
-    axis_state[1].q = tx_pdo.PositionActualValue2 / 10000.0f;
-    axis_state[1].v = tx_pdo.VelocityActualValue2 / 10000.0f;
+    axis_state[1].q = tx_pdo.PositionActualValue2 / 100000.0f;
+    axis_state[1].v = tx_pdo.VelocityActualValue2 / 100000.0f;
     axis_state[1].t = tx_pdo.TorqueActualValue2 / 1000.0f;
 
     // Motor 3
-    axis_state[2].q = tx_pdo.PositionActualValue3 / 10000.0f;
-    axis_state[2].v = tx_pdo.VelocityActualValue3 / 10000.0f;
+    axis_state[2].q = tx_pdo.PositionActualValue3 / 100000.0f;
+    axis_state[2].v = tx_pdo.VelocityActualValue3 / 100000.0f;
     axis_state[2].t = tx_pdo.TorqueActualValue3 / 1000.0f;
     
     // Parse CiA402 StatusWord for each axis
@@ -286,8 +286,8 @@ void ECS_ET_3AXIS_CONTROLLER::update_MIT_Command(int axis, float q_d, float v_d,
     //   Torque:   Nm -> int16 * 1000 (mNm resolution)
     //   Kp/Kd:    float -> uint32 (no conversion, direct integer value)
     
-    int32_t q_scaled = (int32_t)(q_d * 10000.0f);
-    int32_t v_scaled = (int32_t)(v_d * 10000.0f);
+    int32_t q_scaled = (int32_t)(q_d * 100000.0f);
+    int32_t v_scaled = (int32_t)(v_d * 100000.0f);
     int16_t t_scaled = (int16_t)(t_d * 1000.0f);
     uint32_t kp_uint = (uint32_t)kp;  // Direct integer cast (e.g., 50.0f -> 50)
     uint32_t kd_uint = (uint32_t)kd;  // Direct integer cast (e.g., 10.0f -> 10)

@@ -18,7 +18,7 @@ Neuromeka 인턴십 기간 동안 진행한 Endtool Board 펌웨어 개발 및 �
 - CiA402 상태머신, MIT 제어, DI/DO PDO, CAN timeout fault 처리까지 확장된 이력이 문서화되어 있습니다.
 
 ### 개발 툴/환경 근거
-- DAVE IDE를 통한 개발 환경에서 펌우에 개발을 진행합니다.
+- DAVE IDE를 통한 개발 환경에서 펌웨어 개발을 진행합니다.
 - `SSC`, `dmcan.c`, `gsa56_state_machine.c`, `main.c`로 EtherCAT SSC + CAN 제어가 함께 구성됩니다.
 
 ### 핵심 서브폴더
@@ -87,3 +87,13 @@ Neuromeka 인턴십 기간 동안 진행한 Endtool Board 펌웨어 개발 및 �
 - 일부 대용량 파일은 Git LFS 포인터로 보관되어 있어 원본 내용을 바로 열람하지 못할 수 있습니다.
 - 버전별 `Debug`, `build`, `hex`, `firmware` 폴더에는 실행/빌드 산출물이 포함되어 있습니다.
 - 루트 README는 "폴더 인덱스/문서 내비게이션" 용도로 유지하며, 상세 실행법은 각 폴더 README를 우선 기준으로 사용합니다.
+- 개인 노트북 PC 기준 실제 작업 폴더와 셋팅된 환경은 아래와 같습니다.
+
+  DAVE firmware 개발 폴더 : C:\Users\neuromeka\WS_GSA56_Interface  
+  
+  >(DAVE IDE 실행하면 워크스페스 자용연결 되어있음.)
+
+  SSER eclipse workspace : C:\Program Files (x86)\neuromeka\NRMKPlatformPC2\example\workspace\SSER_v0.2  
+  
+  
+  >(NRMKFoundation 개발자 권한 실행 후 eclipse 실행하면 자동 연결.)

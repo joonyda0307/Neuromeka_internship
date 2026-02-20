@@ -435,7 +435,7 @@ int main(int argc, char **argv)
 	printf("\n[Startup] Applying FREE_TO_MOVE mode...\n");
 	set_ctrl_mode_and_gain(ECS_SYNAPTICON_JD::FREE_TO_MOVE);
 	for(int i=0;i<3;i++)
-		ecs_et.update_MIT_Command(i, 0.0, 0.0, 0.0, 0.0, 1);
+		ecs_et.update_MIT_Command(i, 0.0, 0.0, 0.0, 0.0, 7);
 	ecs_et.rx_pdo.DO = 0x01;  // LED 1 on (FREE mode)
 	printf("[Startup] FREE_TO_MOVE applied. Press 'f'=FREE, 's'=STOP, 'r'=Reset, 'q'=Quit\n");
 	printf("          Or use hardware buttons: SW1=FREE, SW2=STOP, SW3=Reset\n");
@@ -522,7 +522,7 @@ int main(int argc, char **argv)
 			{
 				set_ctrl_mode_and_gain(ECS_SYNAPTICON_JD::FREE_TO_MOVE);
 				for(int i=0;i<3;i++)
-					ecs_et.update_MIT_Command(i, ecs_et.axis_state[i].q, 0.0,0.0,0.0,1) ;
+					ecs_et.update_MIT_Command(i, ecs_et.axis_state[i].q, 0.0,0.0,0.0,7) ;
 				ecs_et.rx_pdo.DO = 0x01; 		// LED 1 on (FREE mode)
 				printf("\n FREE to move ! \n");
 			}
